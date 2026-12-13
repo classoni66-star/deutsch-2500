@@ -3,86 +3,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>16-Week German B1 Sprint | Goethe Exam Trainer</title>
+  <title>DeutschTutor B1 — Interactive German Course</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-alt: #273549;
-      --text: #f8fafc;
+      --bg: #0b1120;
+      --card: #162032;
+      --card-alt: #1e293b;
+      --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #f59e0b;
-      --accent-hover: #d97706;
+      --accent-dark: #b45309;
       --green: #10b981;
       --red: #ef4444;
-      --border: #334155;
+      --blue: #38bdf8;
+      --border: #2d3b55;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      padding: 16px;
-      max-width: 720px;
+      line-height: 1.55;
+      padding: 14px;
+      max-width: 760px;
       margin: 0 auto;
     }
     header {
-      text-align: center;
-      padding: 12px 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
-    header h1 { font-size: 1.4rem; color: var(--accent); }
-    header p { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
-    .stats-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .stat {
-      background: var(--card);
-      padding: 12px;
-      border-radius: 10px;
-      text-align: center;
-      border: 1px solid var(--border);
-    }
-    .stat strong { display: block; font-size: 1.2rem; color: var(--accent); }
-    .stat span { font-size: 0.75rem; color: var(--muted); }
-    .progress-wrap {
-      background: var(--card);
-      border-radius: 999px;
-      height: 10px;
-      overflow: hidden;
-      margin-bottom: 18px;
-      border: 1px solid var(--border);
-    }
-    .progress-fill {
-      background: linear-gradient(90deg, #ef4444, #f59e0b, #10b981);
-      height: 100%;
-      width: 0%;
-      transition: width 0.3s ease;
-    }
+    header h1 { font-size: 1.25rem; color: var(--accent); }
+    header span { font-size: 0.8rem; color: var(--muted); background: var(--card); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); }
     nav {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 6px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     nav button {
       background: var(--card);
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 10px 6px;
+      padding: 10px 4px;
       border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 700;
       cursor: pointer;
     }
     nav button.active {
       background: var(--accent);
-      color: #0f172a;
+      color: #0b1120;
       border-color: var(--accent);
     }
     .panel { display: none; }
@@ -98,189 +72,224 @@
       display: inline-block;
       background: var(--card-alt);
       color: var(--accent);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 6px;
       margin-bottom: 8px;
+      text-transform: uppercase;
     }
-    h2 { font-size: 1.1rem; margin-bottom: 8px; }
-    p.desc { color: var(--muted); font-size: 0.92rem; margin-bottom: 12px; }
+    h2 { font-size: 1.12rem; margin-bottom: 8px; color: #fff; }
+    h3 { font-size: 0.98rem; margin: 12px 0 6px; color: var(--blue); }
+    p { font-size: 0.93rem; margin-bottom: 10px; color: #cbd5e1; }
+    .rule-box {
+      background: var(--bg);
+      border-left: 3px solid var(--accent);
+      padding: 12px;
+      border-radius: 6px;
+      margin: 10px 0;
+      font-size: 0.9rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.85rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 7px 8px;
+      text-align: left;
+    }
+    th { background: var(--card-alt); color: var(--accent); }
     .btn {
       display: inline-block;
       width: 100%;
-      padding: 12px;
+      padding: 11px;
       border: none;
       border-radius: 8px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
-      margin-top: 6px;
+      margin-top: 8px;
     }
-    .btn-primary { background: var(--accent); color: #0f172a; }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-green { background: var(--green); color: #0f172a; }
+    .btn-primary { background: var(--accent); color: #0b1120; }
+    .btn-green { background: var(--green); color: #0b1120; }
     .btn-red { background: var(--red); color: #fff; }
-    .btn-outline {
-      background: transparent;
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { width: auto; padding: 5px 10px; font-size: 0.78rem; margin-top: 0; }
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--card-alt);
       color: var(--text);
       border: 1px solid var(--border);
+      padding: 11px 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      cursor: pointer;
     }
+    .option-btn.correct { background: rgba(16, 185, 129, 0.2); border-color: var(--green); color: #6ee7b7; }
+    .option-btn.wrong { background: rgba(239, 68, 68, 0.2); border-color: var(--red); color: #fca5a5; }
+    .feedback {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin-top: 8px;
+      display: none;
+    }
+    .feedback.ok { display: block; background: rgba(16, 185, 129, 0.15); border: 1px solid var(--green); color: #a7f3d0; }
+    .feedback.err { display: block; background: rgba(239, 68, 68, 0.15); border: 1px solid var(--red); color: #fecaca; }
+    .word-bank, .answer-zone {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px;
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+    .chip {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .chip.selected { opacity: 0.35; pointer-events: none; }
+    .lesson-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .lesson-pill {
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .lesson-pill.active { background: var(--blue); color: #0b1120; font-weight: 700; border-color: var(--blue); }
     .flashcard {
       text-align: center;
-      padding: 24px 16px;
-      background: var(--card-alt);
+      padding: 20px 14px;
+      background: var(--bg);
       border-radius: 10px;
-      margin: 12px 0;
+      margin: 10px 0;
     }
-    .flashcard .de-word { font-size: 1.45rem; font-weight: 700; margin-bottom: 8px; }
-    .flashcard .en-word { font-size: 1.1rem; color: var(--green); margin-top: 10px; }
-    .flashcard .ex-sentence { font-size: 0.9rem; color: var(--muted); font-style: italic; margin-top: 8px; }
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
     textarea {
       width: 100%;
-      min-height: 130px;
+      min-height: 110px;
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 10px;
-      font-size: 0.95rem;
-      margin-top: 10px;
-      resize: vertical;
-    }
-    .meta-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-    .syllabus-item {
-      padding: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    .syllabus-item:last-child { border-bottom: none; }
-    .syllabus-item.current {
-      background: rgba(245, 158, 11, 0.1);
-      border-left: 3px solid var(--accent);
-      border-radius: 6px;
-    }
-    .checklist label {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 0;
       font-size: 0.92rem;
-      cursor: pointer;
+      margin-top: 8px;
     }
-    input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
-    footer {
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 24px;
-      padding-bottom: 20px;
+    .template-box {
+      background: var(--bg);
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      margin-top: 8px;
+      border: 1px solid var(--border);
     }
   </style>
 </head>
 <body>
 
 <header>
-  <h1>🇩🇪 16-Week German B1 Sprint</h1>
-  <p>From Scratch to Goethe-Zertifikat B1 in 112 Days</p>
+  <h1>🇩🇪 DeutschTutor B1</h1>
+  <span id="xp-badge">XP: 0 • Streak: Day 1</span>
 </header>
 
-<div class="stats-bar">
-  <div class="stat"><strong id="stat-day">Day 1</strong><span>of 112 Days</span></div>
-  <div class="stat"><strong id="stat-level">A1.1</strong><span>Current Phase</span></div>
-  <div class="stat"><strong id="stat-done">0</strong><span>Days Logged</span></div>
-</div>
-
-<div class="progress-wrap">
-  <div class="progress-fill" id="progress-bar"></div>
-</div>
-
 <nav>
-  <button class="active" onclick="switchTab('today', this)">Today</button>
-  <button onclick="switchTab('vocab', this)">Vocab SRS</button>
-  <button onclick="switchTab('exam', this)">Exam Lab</button>
-  <button onclick="switchTab('roadmap', this)">16 Weeks</button>
+  <button class="active" onclick="switchTab('lessons', this)">1. Lessons</button>
+  <button onclick="switchTab('builder', this)">2. Sentences</button>
+  <button onclick="switchTab('reading', this)">3. Lesen</button>
+  <button onclick="switchTab('vocab', this)">4. Vocab</button>
+  <button onclick="switchTab('exam', this)">5. Exam Lab</button>
 </nav>
 
-<!-- TODAY PANEL -->
-<section id="today" class="panel active">
+<!-- TAB 1: INTERACTIVE GRAMMAR LESSONS -->
+<section id="lessons" class="panel active">
+  <div class="lesson-nav" id="lesson-pills"></div>
+  <div class="card" id="lesson-content"></div>
+</section>
+
+<!-- TAB 2: SENTENCE BUILDER (WORD ORDER TRAINER) -->
+<section id="builder" class="panel">
   <div class="card">
-    <span class="badge" id="today-badge">WEEK 1 • 3.5 HRS/DAY</span>
-    <h2 id="today-skill">Grammar + Vocabulary</h2>
-    <p class="desc" id="today-focus">Pronunciation, articles (der/die/das), nominative/accusative, present tense.</p>
-    <div class="checklist" id="daily-tasks">
-      <label><input type="checkbox" onchange="saveChecks()" /> 60m Core Grammar & Sentence Drills</label>
-      <label><input type="checkbox" onchange="saveChecks()" /> 45m Active Listening + Shadowing Aloud</label>
-      <label><input type="checkbox" onchange="saveChecks()" /> 45m Reading & B1 Connector Extraction</label>
-      <label><input type="checkbox" onchange="saveChecks()" /> 30m Speaking / Writing Output Practice</label>
-      <label><input type="checkbox" onchange="saveChecks()" /> 20m Spaced-Repetition Vocabulary Review</label>
+    <span class="badge">WORD ORDER & SYNTAX DRILL</span>
+    <h2>Build the German Sentence</h2>
+    <p id="builder-en" style="color:var(--accent); font-weight:600;"></p>
+    <p id="builder-hint" style="font-size:0.84rem; color:var(--muted);"></p>
+    <div class="answer-zone" id="answer-zone"></div>
+    <div class="word-bank" id="word-bank"></div>
+    <div id="builder-feedback" class="feedback"></div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
+      <button class="btn btn-outline" onclick="resetBuilder()">Clear Words</button>
+      <button class="btn btn-primary" onclick="checkBuilder()">Check Sentence</button>
     </div>
-    <button class="btn btn-green" id="complete-btn" onclick="markDayComplete()">✅ Mark Today Complete</button>
+    <button class="btn btn-outline" id="next-sentence-btn" style="display:none;" onclick="loadBuilder()">Next Sentence →</button>
   </div>
 </section>
 
-<!-- VOCAB SRS PANEL -->
+<!-- TAB 3: GOETHE B1 READING COMPREHENSION -->
+<section id="reading" class="panel">
+  <div class="card">
+    <span class="badge" id="read-tag">GOETHE B1 LESEN PRACTICE</span>
+    <h2 id="read-title"></h2>
+    <button class="btn btn-outline btn-sm" onclick="speakText(document.getElementById('read-passage').innerText)">🔊 Listen to Text</button>
+    <div class="rule-box" id="read-passage" style="margin-top:10px; line-height:1.65;"></div>
+    <h3 id="read-question"></h3>
+    <div id="read-options"></div>
+    <div id="read-feedback" class="feedback"></div>
+    <button class="btn btn-primary" onclick="loadReading()">Next Reading Passage →</button>
+  </div>
+</section>
+
+<!-- TAB 4: CONTEXT VOCABULARY + AUDIO -->
 <section id="vocab" class="panel">
   <div class="card">
-    <span class="badge" id="card-level">B1 ESSENTIAL</span>
-    <h2>Active Recall & Audio Trainer</h2>
+    <span class="badge" id="vocab-cat">B1 CONNECTOR</span>
+    <h2>Learn Words in Real Sentences</h2>
     <div class="flashcard">
-      <div class="de-word" id="card-de">obwohl</div>
-      <button class="btn btn-outline" style="width:auto; padding:6px 14px; font-size:0.82rem;" onclick="speakGerman()">🔊 Listen (DE)</button>
-      <div id="card-back" style="display:none;">
-        <div class="en-word" id="card-en">although</div>
-        <div class="ex-sentence" id="card-ex">"Ich lerne jeden Tag, obwohl ich müde bin."</div>
+      <div id="vocab-de" style="font-size:1.4rem; font-weight:700; margin-bottom:8px;"></div>
+      <button class="btn btn-outline btn-sm" onclick="speakVocab()">🔊 Hear Pronunciation</button>
+      <div id="vocab-back" style="display:none; margin-top:14px;">
+        <div id="vocab-en" style="color:var(--green); font-size:1.1rem; font-weight:700;"></div>
+        <div id="vocab-ex" style="color:#cbd5e1; font-size:0.92rem; margin-top:6px;"></div>
+        <div id="vocab-ex-en" style="color:var(--muted); font-size:0.84rem; font-style:italic;"></div>
       </div>
     </div>
-    <button class="btn btn-primary" id="reveal-btn" onclick="revealCard()">Show Meaning & Example</button>
-    <div class="btn-row" id="grade-row" style="display:none;">
-      <button class="btn btn-red" onclick="gradeCard(false)">❌ Still Learning</button>
-      <button class="btn btn-green" onclick="gradeCard(true)">✅ Mastered</button>
+    <button class="btn btn-primary" id="vocab-reveal" onclick="revealVocab()">Reveal Meaning & Usage</button>
+    <div id="vocab-grade" style="display:none; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
+      <button class="btn btn-red" onclick="gradeVocab(false)">Practice Again</button>
+      <button class="btn btn-green" onclick="gradeVocab(true)">I Know This (+10 XP)</button>
     </div>
   </div>
 </section>
 
-<!-- EXAM LAB PANEL -->
+<!-- TAB 5: GOETHE EXAM WRITING & SPEAKING LAB -->
 <section id="exam" class="panel">
   <div class="card">
-    <span class="badge">GOETHE B1 SIMULATION</span>
-    <h2>Schreiben & Sprechen Prompt</h2>
-    <p class="desc" id="exam-prompt"></p>
-    <button class="btn btn-outline" onclick="newPrompt()">🔄 New Exam Prompt</button>
-    <textarea id="exam-draft" placeholder="Write your German response here (aim for 80–120 words for Schreiben Teil 1/2, or outline your 3-minute Sprechen talk)..." oninput="updateWordCount()"></textarea>
-    <div class="meta-row">
-      <span id="word-count">Words: 0</span>
-      <span id="timer-display">Timer: 20:00</span>
-    </div>
-    <div class="btn-row">
-      <button class="btn btn-primary" onclick="toggleTimer()" id="timer-btn">▶ Start 20m Timer</button>
-      <button class="btn btn-outline" onclick="clearDraft()">Clear</button>
-    </div>
-  </div>
-</section>
-
-<!-- ROADMAP PANEL -->
-<section id="roadmap" class="panel">
-  <div class="card">
-    <h2>16-Week Syllabus Overview</h2>
-    <div id="syllabus-list"></div>
-    <button class="btn btn-outline" style="margin-top:14px; color:var(--red);" onclick="resetProgress()">Reset Start Date & Progress</button>
-  </div>
-</section>
-
-<footer>
-  Target: ≥ 60% in Lesen, Hören, Schreiben & Sprechen • Saved locally on your device
-</footer>
-
-<script>
-  const CURRICULUM = [
-    { start: 1, end: 2, level: "A1.1", hours: "3.5 hrs/day", focus: "Pronunciation, articles (der/die/das), nominative & accusative cases, present tense verbs, numbers & time." },
-    { start: 3, end: 4, level: "A1.2", hours: "3.5 hrs/day", focus: "Modal verbs (können, müssen, wollen), separable verbs, dative basics, prepositions, daily routines & shopping." },
-    { start: 5, end: 6, level: "A2.1", hours: "4.0 hrs/day", focus: "Perfekt (spoken past), Präteritum (sein/haben/modals), subordinating conjunctions (weil, dass, wenn)." },
+    <span class="badge">SCHREIBEN & SPRECHEN LAB</span>
+    <h2>Goethe B1 Prompt & High-Scoring Templates</h2>
+    <p id="exam-prompt" style="color:#fff; font-weight:600;"></p>
+    <button class="btn btn-outline btn-sm" onclick="newExamPrompt()">🔄 Switch Prompt</button>
