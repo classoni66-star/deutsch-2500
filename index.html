@@ -4,40 +4,34 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0F172A">
-    <meta name="description" content="World-class German vocabulary and grammar trainer.">
-    <title>Deutsch Meistern · Professional German Trainer</title>
+    <title>Deutsch Meistern · Interactive Tutor</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- Puter.js for AI -->
+    <!-- Puter.js for AI Text & Image Generation -->
     <script src="https://js.puter.com/v2/"></script>
 
     <style>
         :root {
-            --primary: #1E3A8A;
-            --primary-light: #3B82F6;
-            --primary-hover: #1E40AF;
+            --primary: #4F46E5;
+            --primary-hover: #4338CA;
+            --primary-light: #EEF2FF;
             --success: #10B981;
-            --success-bg: #ECFDF5;
-            --danger: #EF4444;
-            --danger-bg: #FEF2F2;
+            --success-light: #D1FAE5;
             --warning: #F59E0B;
-            --warning-bg: #FFFBEB;
             --bg: #F8FAFC;
             --surface: #FFFFFF;
             --text-main: #0F172A;
             --text-muted: #64748B;
             --border: #E2E8F0;
-            --radius: 16px;
-            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
-            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
-            --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+            --radius: 20px;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -45,8 +39,7 @@
             background-color: var(--bg);
             color: var(--text-main);
             font-family: 'Inter', sans-serif;
-            line-height: 1.5;
-            -webkit-font-smoothing: antialiased;
+            line-height: 1.6;
         }
 
         /* Header */
@@ -54,333 +47,174 @@
             background: var(--surface);
             border-bottom: 1px solid var(--border);
             padding: 16px 24px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            position: sticky; top: 0; z-index: 100;
+            display: flex; justify-content: space-between; align-items: center;
         }
         .brand { display: flex; align-items: center; gap: 12px; }
-        .brand-logo {
-            background: var(--primary);
-            color: white;
-            width: 40px; height: 40px;
-            border-radius: 10px;
+        .brand-icon {
+            background: var(--primary); color: white;
+            width: 42px; height: 42px; border-radius: 12px;
             display: flex; align-items: center; justify-content: center;
-            font-weight: 700; font-size: 20px;
+            font-size: 20px;
         }
-        .brand-text h1 { font-size: 18px; font-weight: 700; color: var(--primary); }
-        .brand-text p { font-size: 12px; color: var(--text-muted); font-weight: 500; }
-        
-        .header-stats { display: flex; gap: 16px; }
-        .h-stat {
-            display: flex; align-items: center; gap: 8px;
-            font-size: 14px; font-weight: 600; color: var(--text-muted);
-        }
-        .h-stat i { color: var(--primary-light); }
+        .brand-text h1 { font-family: 'Nunito', sans-serif; font-size: 20px; font-weight: 800; color: var(--primary); }
+        .brand-text p { font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;}
 
         /* Main Container */
-        main {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 24px 16px 120px;
-        }
+        main { max-width: 1100px; margin: 0 auto; padding: 32px 16px 120px; }
 
         /* Tabs */
-        .tabs {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 24px;
-            overflow-x: auto;
-            padding-bottom: 8px;
-        }
+        .tabs { display: flex; gap: 8px; margin-bottom: 24px; overflow-x: auto; padding-bottom: 8px; }
         .tab {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            padding: 10px 20px;
-            border-radius: 100px;
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--text-muted);
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex; align-items: center; gap: 8px;
+            background: var(--surface); border: 1px solid var(--border);
+            padding: 10px 20px; border-radius: 100px;
+            font-size: 14px; font-weight: 600; color: var(--text-muted);
+            cursor: pointer; display: flex; align-items: center; gap: 8px;
+            transition: all 0.2s;
         }
-        .tab:hover { background: var(--bg); color: var(--primary); }
-        .tab.active {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-            box-shadow: var(--shadow-md);
-        }
+        .tab.active { background: var(--primary); color: white; border-color: var(--primary); box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2); }
 
         /* Layout */
-        .layout {
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 24px;
-            align-items: start;
-        }
-        @media (max-width: 800px) {
-            .layout { grid-template-columns: 1fr; }
-        }
+        .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+        @media (max-width: 850px) { .layout { grid-template-columns: 1fr; } }
 
         /* Cards */
         .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 32px;
-            box-shadow: var(--shadow-sm);
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow);
         }
+
+        /* Visual Image Box */
+        .visual-box {
+            width: 100%; aspect-ratio: 16/9;
+            background: var(--bg); border-radius: 16px;
+            margin-bottom: 24px; overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+            position: relative;
+        }
+        .visual-box img { width: 100%; height: 100%; object-fit: cover; }
+        .visual-loading {
+            display: flex; flex-direction: column; align-items: center; gap: 12px;
+            color: var(--text-muted); font-size: 14px; font-weight: 500;
+        }
+        .visual-loading i { font-size: 32px; color: var(--primary); animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.1); opacity: 0.5; } 100% { transform: scale(1); opacity: 1; } }
+
+        /* Word Meta */
+        .word-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 16px; }
+        .target-word { font-family: 'Playfair Display', serif; font-size: 48px; color: var(--text-main); line-height: 1.1; margin-bottom: 8px; }
+        .target-meaning { font-size: 20px; color: var(--text-muted); font-weight: 500; margin-bottom: 16px; }
         
-        /* Flashcard Area */
-        .word-meta {
-            display: flex; justify-content: space-between;
-            font-size: 12px; font-weight: 700; text-transform: uppercase;
-            letter-spacing: 0.05em; color: var(--text-muted);
-            margin-bottom: 24px;
-        }
-        .word-meta span.badge {
-            background: var(--bg); padding: 4px 10px; border-radius: 6px;
-            color: var(--primary);
-        }
-        .target-word {
-            font-family: 'Playfair Display', serif;
-            font-size: 56px;
-            color: var(--text-main);
-            line-height: 1.1;
-            margin-bottom: 12px;
-        }
-        .target-meaning {
-            font-size: 20px;
-            color: var(--text-muted);
-            margin-bottom: 24px;
-        }
         .pronunciation {
             display: inline-flex; align-items: center; gap: 8px;
-            background: #EFF6FF; color: #1D4ED8;
-            padding: 8px 16px; border-radius: 8px;
-            font-size: 14px; font-weight: 600;
-            margin-bottom: 32px;
+            background: var(--primary-light); color: var(--primary);
+            padding: 6px 14px; border-radius: 8px;
+            font-size: 14px; font-weight: 700; margin-bottom: 24px;
         }
-        
-        /* Audio Buttons */
-        .audio-controls {
-            display: flex; gap: 12px; margin-bottom: 32px;
-        }
-        .btn-audio {
-            background: var(--surface);
-            border: 2px solid var(--border);
-            color: var(--text-main);
-            padding: 12px 24px; border-radius: 12px;
-            font-weight: 600; font-size: 14px;
-            cursor: pointer; display: flex; align-items: center; gap: 10px;
-            transition: all 0.2s;
-        }
-        .btn-audio:hover { border-color: var(--primary); color: var(--primary); }
-        .btn-audio.primary {
-            background: var(--primary); color: white; border-color: var(--primary);
-        }
-        .btn-audio.primary:hover { background: var(--primary-hover); }
 
-        /* Sentence Section */
-        .sentence-box {
-            background: var(--bg);
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 24px;
+        /* Interactive Lesson Button */
+        .btn-story {
+            background: linear-gradient(135deg, #F59E0B, #F97316);
+            color: white; border: none; width: 100%;
+            padding: 18px; border-radius: 16px; font-size: 18px;
+            font-family: 'Nunito', sans-serif; font-weight: 800;
+            cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 12px;
+            box-shadow: 0 10px 20px rgba(245, 158, 11, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
         }
-        .sentence-label {
-            font-size: 11px; font-weight: 700; text-transform: uppercase;
-            color: var(--text-muted); letter-spacing: 0.05em; margin-bottom: 8px;
-        }
-        .sentence-de { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
-        .sentence-en { font-size: 15px; color: var(--text-muted); }
+        .btn-story:hover { transform: translateY(-2px); box-shadow: 0 15px 25px rgba(245, 158, 11, 0.4); }
+        .btn-story.playing { background: linear-gradient(135deg, #EF4444, #DC2626); box-shadow: 0 10px 20px rgba(239, 68, 68, 0.3); }
+
+        /* Sentence & Grammar */
+        .context-box { background: var(--bg); border-radius: 16px; padding: 24px; margin-bottom: 24px; border: 1px solid var(--border); }
+        .context-label { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; letter-spacing: 0.05em; }
+        .sentence-de { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: var(--primary); }
+        .sentence-en { font-size: 16px; color: var(--text-muted); margin-bottom: 16px; font-weight: 500; }
         
-        /* Skeleton Loader */
-        .skeleton {
-            background: linear-gradient(90deg, #E2E8F0 25%, #F1F5F9 50%, #E2E8F0 75%);
-            background-size: 200% 100%;
-            animation: shimmer 1.5s infinite;
-            border-radius: 4px;
-            height: 20px;
-            margin-bottom: 8px;
-        }
+        .grammar-box { background: white; padding: 16px; border-radius: 12px; border-left: 4px solid var(--warning); }
+        .grammar-box h4 { font-size: 14px; font-weight: 700; color: var(--text-main); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+        .grammar-box p { font-size: 14px; color: var(--text-main); line-height: 1.6; }
+        .skeleton { background: linear-gradient(90deg, #E2E8F0 25%, #F1F5F9 50%, #E2E8F0 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 4px; height: 16px; margin-bottom: 8px; }
         @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
-        /* Navigation Controls */
-        .controls {
-            display: flex; gap: 12px; justify-content: space-between;
-            margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border);
-        }
-        .btn {
-            padding: 14px 24px; border-radius: 12px; font-weight: 600;
-            font-size: 15px; cursor: pointer; border: none;
-            display: flex; align-items: center; gap: 8px; justify-content: center;
-            transition: all 0.2s;
-        }
+        /* Controls */
+        .controls { display: flex; gap: 12px; justify-content: space-between; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
+        .btn { padding: 14px 24px; border-radius: 12px; font-weight: 600; font-size: 15px; cursor: pointer; border: none; display: flex; align-items: center; gap: 8px; justify-content: center; transition: all 0.2s; }
         .btn-nav { background: var(--bg); color: var(--text-main); }
         .btn-nav:hover { background: #E2E8F0; }
         .btn-next { background: var(--primary); color: white; flex: 1; }
         .btn-next:hover { background: var(--primary-hover); }
-        .btn-know { background: var(--success-bg); color: #047857; border: 1px solid #A7F3D0; }
-        .btn-know:hover { background: #D1FAE5; }
 
-        /* Sidebar Insights */
-        .insights h3 {
-            font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em;
-            color: var(--text-muted); margin-bottom: 16px;
-            display: flex; align-items: center; gap: 8px;
-        }
-        .insight-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 20px; margin-bottom: 16px;
-        }
-        .insight-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 8px; color: var(--primary); }
-        .insight-text { font-size: 14px; color: var(--text-main); line-height: 1.6; white-space: pre-wrap;}
-        
-        /* Pronunciation Key */
-        .key-grid { display: grid; gap: 8px; }
-        .key-row { display: flex; font-size: 13px; gap: 12px; }
-        .key-sym {
-            background: var(--bg); border: 1px solid var(--border);
-            padding: 2px 8px; border-radius: 4px; font-weight: 700; font-family: monospace;
-        }
+        /* Vocab Grid */
+        .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+        .vocab-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; cursor: pointer; transition: all 0.2s; }
+        .vocab-card:hover { border-color: var(--primary); box-shadow: var(--shadow); transform: translateY(-2px); }
+        .vocab-word { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+        .vocab-eng { font-size: 13px; color: var(--text-muted); }
 
-        /* Quiz & Write Views */
-        .quiz-container {
-            max-width: 600px; margin: 0 auto; text-align: center;
-        }
-        .quiz-prompt {
-            font-family: 'Playfair Display', serif; font-size: 48px;
-            margin-bottom: 32px; color: var(--text-main);
-        }
-        .options-grid { display: grid; gap: 12px; }
-        .option-btn {
-            background: var(--surface); border: 2px solid var(--border);
-            padding: 16px; border-radius: 12px; font-size: 16px;
-            font-weight: 500; cursor: pointer; transition: all 0.2s;
-        }
-        .option-btn:hover { border-color: var(--primary-light); }
-        .option-btn.correct { background: var(--success-bg); border-color: var(--success); color: #047857; }
-        .option-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: #B91C1C; }
-        .option-btn:disabled { cursor: default; }
-        
-        .write-input {
-            width: 100%; padding: 16px; font-size: 18px;
-            border: 2px solid var(--border); border-radius: 12px;
-            margin-bottom: 16px; font-family: 'Inter', sans-serif;
-            outline: none; transition: border-color 0.2s;
-        }
-        .write-input:focus { border-color: var(--primary-light); }
-
-        /* Vocabulary List */
-        .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-        .vocab-card {
-            background: var(--surface); border: 1px solid var(--border);
-            border-radius: 12px; padding: 16px; display: flex;
-            justify-content: space-between; align-items: center;
-            cursor: pointer; transition: all 0.2s;
-        }
-        .vocab-card:hover { border-color: var(--primary-light); box-shadow: var(--shadow-sm); }
-        .vocab-word { font-weight: 600; font-size: 16px; }
-        .vocab-level { font-size: 12px; color: var(--text-muted); background: var(--bg); padding: 2px 8px; border-radius: 4px; }
-
-        /* AI Tutor */
+        /* Floating AI Tutor */
         #aiTutorBtn {
-            position: fixed; bottom: 24px; right: 24px;
-            width: 60px; height: 60px; border-radius: 50%;
-            background: var(--primary); color: white; border: none;
-            box-shadow: var(--shadow-lg); cursor: pointer; font-size: 24px;
-            display: flex; align-items: center; justify-content: center;
-            z-index: 1000; transition: transform 0.2s;
+            position: fixed; bottom: 24px; right: 24px; width: 60px; height: 60px;
+            border-radius: 50%; background: var(--primary); color: white; border: none;
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.4); cursor: pointer; font-size: 24px;
+            display: flex; align-items: center; justify-content: center; z-index: 1000;
         }
-        #aiTutorBtn:hover { transform: scale(1.05); }
-        
         #aiTutorPanel {
-            position: fixed; bottom: 96px; right: 24px;
-            width: 380px; max-width: calc(100vw - 48px);
-            height: 600px; max-height: calc(100vh - 120px);
-            background: var(--surface); border-radius: var(--radius);
-            box-shadow: var(--shadow-lg); display: none; flex-direction: column;
-            z-index: 1000; border: 1px solid var(--border); overflow: hidden;
+            position: fixed; bottom: 96px; right: 24px; width: 380px; max-width: calc(100vw - 48px); height: 600px; max-height: calc(100vh - 120px);
+            background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
+            display: none; flex-direction: column; z-index: 1000; border: 1px solid var(--border); overflow: hidden;
         }
         #aiTutorPanel.open { display: flex; }
-        .ai-header {
-            background: var(--primary); color: white;
-            padding: 16px 20px; display: flex; justify-content: space-between; align-items: center;
-        }
-        .ai-header h3 { font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 8px;}
-        .ai-header button { background: none; border: none; color: white; font-size: 20px; cursor: pointer; }
-        .ai-messages {
-            flex: 1; overflow-y: auto; padding: 20px;
-            display: flex; flex-direction: column; gap: 16px; background: var(--bg);
-        }
-        .msg {
-            padding: 12px 16px; border-radius: 12px; font-size: 14px;
-            line-height: 1.5; max-width: 85%; display: flex; align-items: flex-start; gap: 10px;
-        }
+        .ai-header { background: var(--primary); color: white; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .ai-messages { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; background: var(--bg); }
+        .msg { padding: 12px 16px; border-radius: 16px; font-size: 14px; max-width: 85%; line-height: 1.5; }
         .msg.user { background: var(--primary); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
-        .msg.ai { background: var(--surface); border: 1px solid var(--border); color: var(--text-main); align-self: flex-start; border-bottom-left-radius: 4px; }
-        .msg.ai.loading { color: var(--text-muted); font-style: italic; }
-        .ai-input-area { padding: 16px; border-top: 1px solid var(--border); display: flex; gap: 12px; background: var(--surface); }
-        .ai-input-area input {
-            flex: 1; padding: 12px 16px; border: 1px solid var(--border);
-            border-radius: 100px; font-size: 14px; outline: none;
-        }
-        .ai-input-area input:focus { border-color: var(--primary-light); }
-        .ai-input-area button {
-            background: var(--primary); color: white; border: none;
-            border-radius: 100px; padding: 0 20px; font-weight: 600; cursor: pointer;
-        }
-        .ai-suggestions {
-            padding: 12px 16px; display: flex; gap: 8px; overflow-x: auto;
-            background: var(--surface); border-top: 1px solid var(--border);
-        }
-        .ai-suggestions button {
-            background: var(--bg); border: 1px solid var(--border);
-            border-radius: 100px; padding: 6px 14px; font-size: 12px;
-            color: var(--text-main); cursor: pointer; white-space: nowrap;
-        }
-        .ai-suggestions button:hover { background: #E2E8F0; }
+        .msg.ai { background: white; border: 1px solid var(--border); color: var(--text-main); align-self: flex-start; border-bottom-left-radius: 4px; }
+        .ai-input-area { padding: 16px; border-top: 1px solid var(--border); display: flex; gap: 12px; background: white; }
+        .ai-input-area input { flex: 1; padding: 12px 16px; border: 1px solid var(--border); border-radius: 100px; outline: none; }
+        .ai-input-area button { background: var(--primary); color: white; border: none; border-radius: 100px; padding: 0 20px; font-weight: 600; cursor: pointer; }
     </style>
 </head>
 <body>
 
 <header>
     <div class="brand">
-        <div class="brand-logo">D</div>
+        <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
         <div class="brand-text">
             <h1>Deutsch Meistern</h1>
-            <p>Professional German Trainer</p>
+            <p>Interactive Tutor</p>
         </div>
     </div>
-    <div class="header-stats">
-        <div class="h-stat"><i class="fa-solid fa-book-open"></i> <span id="total">0</span> Words</div>
-        <div class="h-stat"><i class="fa-solid fa-check-circle" style="color:var(--success)"></i> <span id="known">0</span> Learned</div>
+    <div style="font-weight:700; color:var(--primary);">
+        <span id="known">0</span> / <span id="total">0</span> Words
     </div>
 </header>
 
 <main>
     <nav class="tabs">
         <button type="button" class="tab active" data-view="learn"><i class="fa-solid fa-layer-group"></i> Learn</button>
-        <button type="button" class="tab" data-view="quiz"><i class="fa-solid fa-bolt"></i> Quiz</button>
-        <button type="button" class="tab" data-view="write"><i class="fa-solid fa-pen"></i> Write</button>
         <button type="button" class="tab" data-view="browse"><i class="fa-solid fa-list"></i> Vocabulary</button>
     </nav>
 
     <!-- LEARN VIEW -->
     <section id="learnView">
         <div class="layout">
+            
+            <!-- Left Side: Flashcard -->
             <article class="card">
+                <!-- AI Image Generation Box -->
+                <div class="visual-box" id="visualBox">
+                    <div class="visual-loading">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Generating illustration...</span>
+                    </div>
+                </div>
+
                 <div class="word-meta">
-                    <span id="rank" class="badge">WORD 1</span>
+                    <span id="rank">WORD 1</span>
                     <span id="levelLabel">A1 · CORE</span>
                 </div>
+                
                 <div class="target-word" id="word">—</div>
                 <div class="target-meaning" id="meaning"></div>
                 
@@ -388,119 +222,61 @@
                     <i class="fa-solid fa-volume-low"></i> <span id="sayText"></span>
                 </div>
 
-                <div class="audio-controls">
-                    <button type="button" class="btn-audio primary" id="sayWord">
-                        <i class="fa-solid fa-volume-high"></i> Hear Word
-                    </button>
-                    <button type="button" class="btn-audio" id="autoPlay">
-                        <i class="fa-solid fa-play"></i> Auto Play
-                    </button>
-                    <button type="button" class="btn-audio" id="sayExample">
-                        <i class="fa-solid fa-headphones"></i> Sentence
-                    </button>
-                </div>
-
-                <div class="sentence-box">
-                    <div class="sentence-label">In Context</div>
-                    <div class="sentence-de" id="de">Generating example...</div>
-                    <div class="sentence-en" id="en"></div>
-                </div>
+                <!-- Interactive Play Button -->
+                <button type="button" class="btn-story" id="storyBtn">
+                    <i class="fa-solid fa-play"></i> Start Interactive Lesson
+                </button>
 
                 <div class="controls">
                     <button type="button" class="btn btn-nav" id="prev"><i class="fa-solid fa-arrow-left"></i></button>
-                    <button type="button" class="btn btn-know" id="mark"><i class="fa-regular fa-circle-check"></i> Know it</button>
+                    <button type="button" class="btn btn-nav" id="mark"><i class="fa-regular fa-circle-check"></i> Know it</button>
                     <button type="button" class="btn btn-next" id="next">Next Word <i class="fa-solid fa-arrow-right"></i></button>
                 </div>
             </article>
 
-            <aside class="insights">
-                <h3><i class="fa-solid fa-lightbulb" style="color:var(--warning)"></i> Must Know</h3>
-                <div class="insight-card">
-                    <h4>Usage & Forms</h4>
-                    <div class="insight-text" id="mustKnowContent">
-                        <div class="skeleton" style="width: 80%"></div>
-                        <div class="skeleton" style="width: 90%"></div>
-                        <div class="skeleton" style="width: 60%"></div>
-                    </div>
+            <!-- Right Side: Context & Grammar -->
+            <aside class="card">
+                <div class="context-box">
+                    <div class="context-label">In Context</div>
+                    <div class="sentence-de" id="de">Generating...</div>
+                    <div class="sentence-en" id="en"></div>
+                    
+                    <button class="btn btn-nav" id="playSentence" style="padding: 8px 16px; font-size: 13px; margin-top:8px;">
+                        <i class="fa-solid fa-volume-high"></i> Hear Sentence
+                    </button>
                 </div>
 
-                <div class="insight-card">
-                    <h4>Pronunciation Guide</h4>
-                    <div class="key-grid">
-                        <div class="key-row"><span class="key-sym">kh</span> <span>Soft ch (ich, nicht)</span></div>
-                        <div class="key-row"><span class="key-sym">KH</span> <span>Throaty ch (Buch, machen)</span></div>
-                        <div class="key-row"><span class="key-sym">Ö</span> <span>Say "eh" with rounded lips</span></div>
-                        <div class="key-row"><span class="key-sym">Ü</span> <span>Say "ee" with rounded lips</span></div>
-                        <div class="key-row"><span class="key-sym">z</span> <span>"ts" sound (Zeit = TSYTE)</span></div>
-                        <div class="key-row"><span class="key-sym">v</span> <span>"f" sound (Vogel = FOH-gul)</span></div>
-                    </div>
+                <div class="grammar-box">
+                    <h4><i class="fa-solid fa-lightbulb" style="color:var(--warning)"></i> Grammar Explained</h4>
+                    <p id="grammarText">
+                        <span class="skeleton" style="width:100%"></span>
+                        <span class="skeleton" style="width:80%"></span>
+                        <span class="skeleton" style="width:90%"></span>
+                    </p>
                 </div>
             </aside>
-        </div>
-    </section>
-
-    <!-- QUIZ VIEW -->
-    <section id="quizView" hidden>
-        <div class="card quiz-container">
-            <div class="sentence-label" style="text-align:center; margin-bottom:24px;">Choose the correct meaning</div>
-            <div class="quiz-prompt" id="qword">—</div>
-            <button class="btn btn-audio" id="quizAudio" style="margin: 0 auto 24px auto;"><i class="fa-solid fa-volume-high"></i> Listen</button>
-            
-            <div class="options-grid" id="choices"></div>
-            
-            <div id="feedback" style="margin-top: 24px; font-weight: 600; font-size: 16px; min-height: 24px;"></div>
-            <div class="controls" style="margin-top: 24px; justify-content: center;">
-                <button type="button" class="btn btn-next" id="newQuiz">Next Question <i class="fa-solid fa-arrow-right"></i></button>
-            </div>
-        </div>
-    </section>
-
-    <!-- WRITE VIEW -->
-    <section id="writeView" hidden>
-        <div class="card quiz-container">
-            <div class="sentence-label" style="text-align:center; margin-bottom:24px;">Translate into German</div>
-            <div class="quiz-prompt" style="font-size: 28px; font-family: 'Inter', sans-serif; font-weight: 600;" id="writePrompt">—</div>
-            
-            <input type="text" id="writeInput" class="write-input" placeholder="Type your German translation here..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-            
-            <div class="controls" style="margin-top: 16px; justify-content: center; border-top: none;">
-                <button type="button" class="btn btn-next" id="checkWrite">Check Answer</button>
-                <button type="button" class="btn btn-next" id="nextWrite" style="display:none;">Next Sentence <i class="fa-solid fa-arrow-right"></i></button>
-            </div>
-            
-            <div id="writeFeedback" style="margin-top: 20px; font-weight: 600; font-size: 16px;"></div>
-            <div id="writeCorrect" style="margin-top: 8px; color: var(--text-muted); font-size: 14px; display: none;"></div>
         </div>
     </section>
 
     <!-- BROWSE VIEW -->
     <section id="browseView" hidden>
         <div class="card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
-                <h3 style="font-size: 18px;">Vocabulary Deck</h3>
-                <span class="vocab-level" id="showing"></span>
-            </div>
-            <div class="vocab-grid" id="rows"></div>
+            <h3 style="margin-bottom: 24px; font-family:'Nunito'; font-weight:800;">Vocabulary Deck</h3>
+            <div class="vocab-grid" id="vocabGrid"></div>
         </div>
     </section>
 
 </main>
 
 <!-- AI TUTOR -->
-<button id="aiTutorBtn" aria-label="Open AI Tutor"><i class="fa-solid fa-robot"></i></button>
+<button id="aiTutorBtn"><i class="fa-solid fa-robot"></i></button>
 <div id="aiTutorPanel">
     <div class="ai-header">
         <h3><i class="fa-solid fa-graduation-cap"></i> Lina · AI Tutor</h3>
-        <button id="aiCloseBtn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        <button id="aiCloseBtn" style="background:none;border:none;color:white;font-size:20px;cursor:pointer;"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div class="ai-messages" id="aiMessages">
-        <div class="msg ai">
-            <div class="msg-text">Hallo! I'm Lina. I can see exactly which word you're studying. Ask me why an answer was wrong, or how to fix your sentences!</div>
-        </div>
-    </div>
-    <div class="ai-suggestions" id="aiSuggestions">
-        <button data-prompt="Give me a tip on how to remember this word.">Memory tip</button>
-        <button data-prompt="Explain the grammar of the current sentence.">Explain grammar</button>
+        <div class="msg ai">Hallo! I'm Lina. Tap "Start Interactive Lesson" and I will teach you the word out loud like a fun story! Or ask me any question here.</div>
     </div>
     <div class="ai-input-area">
         <input type="text" id="aiInput" placeholder="Ask Lina a question..." autocomplete="off">
@@ -512,295 +288,217 @@
 (function () {
     'use strict';
 
-    // App Context for AI
-    window.AppContext = {
-        activeTab: 'learn',
-        word: null,
-        quiz: { options: [], selected: null, correct: null },
-        write: { prompt: '', userInput: '', feedback: '', isPassed: null }
-    };
+    // App Context
+    window.AppContext = { activeTab: 'learn', word: null };
 
-    // Data Source
     var DATA_URL = 'https://raw.githubusercontent.com/vbvss199/Language-Learning-decks/main/german/german.json';
-    var MAX_WORDS = 3000;
-
-    // Fallback data (clean, no emojis)
+    
+    // Fallback Data (No emojis, pure text)
     var FALLBACK_WORDS = [
-        {word:'ich',english:'I',pos:'pron',say:'ikh',de:'Ich lerne Deutsch.',en:'I am learning German.',level:'A1'},
-        {word:'du',english:'you (informal)',pos:'pron',say:'doo',de:'Wie heißt du?',en:'What is your name?',level:'A1'},
-        {word:'er',english:'he',pos:'pron',say:'ehr',de:'Er wohnt in Berlin.',en:'He lives in Berlin.',level:'A1'},
-        {word:'sie',english:'she; they',pos:'pron',say:'zee',de:'Sie spricht Deutsch.',en:'She speaks German.',level:'A1'},
-        {word:'wir',english:'we',pos:'pron',say:'veer',de:'Wir lernen zusammen.',en:'We are learning together.',level:'A1'},
-        {word:'sein',english:'to be',pos:'verb',say:'zine',de:'Ich bin Student.',en:'I am a student.',level:'A1'},
-        {word:'haben',english:'to have',pos:'verb',say:'HAH-buhn',de:'Ich habe Zeit.',en:'I have time.',level:'A1'},
-        {word:'werden',english:'to become; will',pos:'verb',say:'VEHR-duhn',de:'Es wird besser.',en:'It is getting better.',level:'A1'},
-        {word:'können',english:'can; to be able to',pos:'verb',say:'KÖN-nen',de:'Ich kann schwimmen.',en:'I can swim.',level:'A1'},
-        {word:'müssen',english:'must; to have to',pos:'verb',say:'MÜS-sen',de:'Ich muss arbeiten.',en:'I have to work.',level:'A1'},
-        {word:'machen',english:'to do; to make',pos:'verb',say:'MAH-khen',de:'Was machst du heute?',en:'What are you doing today?',level:'A1'},
-        {word:'gehen',english:'to go; to walk',pos:'verb',say:'GEH-en',de:'Ich gehe nach Hause.',en:'I am going home.',level:'A1'},
-        {word:'gut',english:'good',pos:'adj',say:'goot',de:'Das ist sehr gut.',en:'That is very good.',level:'A1'},
-        {word:'schön',english:'beautiful; nice',pos:'adj',say:'SHÖN',de:'Das ist ein schöner Tag.',en:'It is a beautiful day.',level:'A1'},
-        {word:'der Mann',english:'man',pos:'noun',say:'dehr mahn',de:'Der Mann arbeitet hier.',en:'The man works here.',level:'A1'},
-        {word:'die Frau',english:'woman',pos:'noun',say:'dee frow',de:'Die Frau liest ein Buch.',en:'The woman is reading a book.',level:'A1'},
-        {word:'das Kind',english:'child',pos:'noun',say:'dahs kint',de:'Das Kind spielt draußen.',en:'The child is playing outside.',level:'A1'}
+        {word:'der Hund',english:'the dog',pos:'noun',say:'dehr hunt',level:'A1'},
+        {word:'die Katze',english:'the cat',pos:'noun',say:'dee KAT-suh',level:'A1'},
+        {word:'das Haus',english:'the house',pos:'noun',say:'dahs howss',level:'A1'},
+        {word:'essen',english:'to eat',pos:'verb',say:'ESS-en',level:'A1'},
+        {word:'trinken',english:'to drink',pos:'verb',say:'TRINK-en',level:'A1'},
+        {word:'laufen',english:'to run',pos:'verb',say:'LOW-fen',level:'A1'},
+        {word:'schön',english:'beautiful',pos:'adj',say:'SHÖN',level:'A1'},
+        {word:'groß',english:'big',pos:'adj',say:'grohss',level:'A1'}
     ];
 
-    var STORAGE_KEY = 'deutsch_learned_v3';
-    var STORAGE_KEY_WORDS = 'deutsch_words_v3';
-    var STORAGE_KEY_MUSTKNOW = 'deutsch_mustknow_v3';
-    var STORAGE_KEY_EXAMPLES = 'deutsch_examples_v3';
-
     var words = [];
-    var filtered = [];
     var index = 0;
-    var learned = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
-    var mustKnowCache = JSON.parse(localStorage.getItem(STORAGE_KEY_MUSTKNOW) || '{}');
-    var examplesCache = JSON.parse(localStorage.getItem(STORAGE_KEY_EXAMPLES) || '{}');
-    var pendingExamples = {};
+    var learned = new Set(JSON.parse(localStorage.getItem('deutsch_learned_v4') || '[]'));
     
-    var isAutoPlaying = false;
-    var currentWriteWord = null;
+    // Caches
+    var grammarCache = JSON.parse(localStorage.getItem('deutsch_grammar_v4') || '{}');
+    var sentenceCache = JSON.parse(localStorage.getItem('deutsch_sentence_v4') || '{}');
+    var imageCache = JSON.parse(localStorage.getItem('deutsch_image_v4') || '{}');
+
+    var isStoryPlaying = false;
     var germanVoice = null;
-    var voicesReady = false;
     var speechSupported = 'speechSynthesis' in window;
 
     var $ = function (id) { return document.getElementById(id); };
 
-    function esc(s) {
-        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    // Save Data
+    function saveLearned() { localStorage.setItem('deutsch_learned_v4', JSON.stringify(Array.from(learned))); updateStats(); }
+    function saveCaches() {
+        localStorage.setItem('deutsch_grammar_v4', JSON.stringify(grammarCache));
+        localStorage.setItem('deutsch_sentence_v4', JSON.stringify(sentenceCache));
+        localStorage.setItem('deutsch_image_v4', JSON.stringify(imageCache));
+    }
+
+    // ----------------------------------------------------------------
+    // AUDIO & SPEECH (The Playful Voice)
+    // ----------------------------------------------------------------
+    function initVoice() {
+        if (!speechSupported) return;
+        var voices = window.speechSynthesis.getVoices();
+        for (var i = 0; i < voices.length; i++) {
+            if (/^de([-_]|$)/i.test(voices[i].lang)) { germanVoice = voices[i]; break; }
+        }
+    }
+    if (speechSupported) {
+        initVoice();
+        window.speechSynthesis.onvoiceschanged = initVoice;
+    }
+
+    // Playful TTS function
+    function speak(text, lang, isGerman = false) {
+        return new Promise((resolve) => {
+            if (!text || !speechSupported) { resolve(); return; }
+            window.speechSynthesis.cancel(); // Stop current speech
+            
+            var u = new SpeechSynthesisUtterance(text);
+            u.lang = lang;
+            
+            // Playful settings for the "3-year-old tutor" vibe
+            u.pitch = isGerman ? 1.3 : 1.1; // Higher pitch for German words
+            u.rate = 0.85; // Slightly slower so it's easy to follow
+            
+            if (isGerman && germanVoice) u.voice = germanVoice;
+            
+            u.onend = resolve;
+            u.onerror = resolve;
+            window.speechSynthesis.speak(u);
         });
     }
 
-    function saveLearned() {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(learned)));
-    }
-
-    function saveMustKnowCache() {
-        localStorage.setItem(STORAGE_KEY_MUSTKNOW, JSON.stringify(mustKnowCache));
-    }
-
-    function saveExamplesCache() {
-        localStorage.setItem(STORAGE_KEY_EXAMPLES, JSON.stringify(examplesCache));
-    }
-
     // ----------------------------------------------------------------
-    // REMOTE DATA LOADING
+    // AI GENERATION (Images, Sentences, Grammar)
     // ----------------------------------------------------------------
-    function transformRemoteWord(item) {
-        if (!item) return null;
-        var word = item.word || item.german || item.term || item.front || '';
-        if (!word) return null;
-        word = String(word).trim();
+    function extractText(res) {
+        if (typeof res === 'string') return res;
+        if (res?.message?.content) return Array.isArray(res.message.content) ? res.message.content.map(p=>p.text||'').join('') : res.message.content;
+        return res?.text || '';
+    }
+
+    async function generateImage(w) {
+        if (imageCache[w.word]) return imageCache[w.word];
         
-        var english = item.translation || item.english || item.meaning || item.back || '';
-        if (Array.isArray(english)) english = english[0];
-        
-        var de = item.example || item.sentence || item.german_sentence || item.example_de || '';
-        if (Array.isArray(de)) de = de[0];
-        
-        var en = item.example_translation || item.english_sentence || item.example_en || '';
-        if (Array.isArray(en)) en = en[0];
-
-        return {
-            word: word,
-            english: english ? String(english).trim() : '',
-            pos: item.partOfSpeech || item.pos || item.type || 'word',
-            say: item.pronunciation || item.say || word,
-            de: de ? String(de).trim() : '',
-            en: en ? String(en).trim() : '',
-            level: item.level || 'A1'
-        };
-    }
-
-    function fetchWords() {
-        var cached = localStorage.getItem(STORAGE_KEY_WORDS);
-        if (cached) {
-            words = JSON.parse(cached);
-            filtered = words.slice();
-            initAfterLoad();
-            return;
-        }
-
-        $('rank').textContent = 'LOADING DECK...';
-
-        fetch(DATA_URL)
-            .then(res => res.json())
-            .then(data => {
-                if (!Array.isArray(data)) throw new Error('Invalid data');
-                var transformed = data.map(transformRemoteWord).filter(Boolean);
-                words = transformed.slice(0, MAX_WORDS);
-                localStorage.setItem(STORAGE_KEY_WORDS, JSON.stringify(words));
-                filtered = words.slice();
-                initAfterLoad();
-            })
-            .catch(err => {
-                console.warn('Fetch failed, using fallback', err);
-                words = FALLBACK_WORDS.slice();
-                filtered = words.slice();
-                initAfterLoad();
-            });
-    }
-
-    function initAfterLoad() {
-        $('rank').textContent = 'WORD 1';
-        render();
-        renderRows();
-        progress();
-    }
-
-    // ----------------------------------------------------------------
-    // AUDIO & SPEECH
-    // ----------------------------------------------------------------
-    function pickGermanVoice() {
-        if (!speechSupported) return null;
-        var voices = window.speechSynthesis.getVoices();
-        if (!voices || !voices.length) return null;
-        voicesReady = true;
-        for (var i = 0; i < voices.length; i++) {
-            if (/^de([-_]|$)/i.test(voices[i].lang)) { germanVoice = voices[i]; return germanVoice; }
-        }
+        try {
+            // Prompt engineered for a clean, friendly, non-emoji visual
+            var prompt = `A beautiful, simple, highly visual illustration representing the concept of "${w.english}". Flat design, colorful, educational style, no text, no letters.`;
+            var res = await puter.ai.txt2img(prompt);
+            if (res && res.src) {
+                imageCache[w.word] = res.src;
+                saveCaches();
+                return res.src;
+            }
+        } catch (e) { console.error("Image gen failed", e); }
         return null;
     }
 
-    if (speechSupported) {
-        pickGermanVoice();
-        window.speechSynthesis.onvoiceschanged = pickGermanVoice;
-    }
-
-    function speakAsync(text, lang, voice, rate) {
-        return new Promise(function(resolve) {
-            if (!text) { resolve(); return; }
-            try {
-                window.speechSynthesis.cancel();
-                var u = new SpeechSynthesisUtterance(text);
-                u.lang = lang; u.rate = rate || 0.85;
-                if (voice) u.voice = voice;
-                u.onend = resolve; u.onerror = resolve;
-                window.speechSynthesis.speak(u);
-            } catch(e) { resolve(); }
-        });
-    }
-
-    function speakText(text, lang, voice, rate) {
-        if (!text) return;
-        window.speechSynthesis.cancel();
-        var u = new SpeechSynthesisUtterance(text);
-        u.lang = lang; u.rate = rate || 0.85;
-        if (voice) u.voice = voice;
-        window.speechSynthesis.speak(u);
-    }
-
-    window.speakTextGlobal = speakText;
-
-    function speakHeadword(w) {
-        if (!w) return;
-        if (germanVoice) speakText(w.word, 'de-DE', germanVoice);
-        else speakText(w.say || w.word, 'en-US', null, 0.9);
-    }
-
-    function speakSentence(w) {
-        if (!w) return;
-        var de = (w.de && String(w.de).trim()) || (examplesCache[w.word] && examplesCache[w.word].de) || w.word;
-        if (germanVoice) speakText(de, 'de-DE', germanVoice);
-        else speakText(de, 'en-US', null, 0.9);
-    }
-
-    // ----------------------------------------------------------------
-    // AI GENERATION
-    // ----------------------------------------------------------------
-    function extractText(response) {
-        if (typeof response === 'string') return response;
-        if (response && response.message && response.message.content) {
-            if (Array.isArray(response.message.content)) return response.message.content.map(p => p.text || '').join('');
-            return response.message.content;
+    async function generateContent(w) {
+        if (sentenceCache[w.word] && grammarCache[w.word]) {
+            return { sentence: sentenceCache[w.word], grammar: grammarCache[w.word] };
         }
-        return response.text || '';
-    }
 
-    async function getMustKnow(w) {
-        if (!w) return "";
-        if (mustKnowCache[w.word]) return mustKnowCache[w.word];
         try {
-            var prompt = 'Create a concise "Must know" guide for the German word "' + w.word + '" (meaning "' + w.english + '", part of speech: ' + w.pos + '). Include:\n' +
-                '1) For nouns: the plural form.\n' +
-                '2) For verbs: key conjugations in present, past, future.\n' +
-                '3) A brief explanation of how and when to use the word.\n' +
-                'Format as a short paragraph. No markdown.';
-            var response = await puter.ai.chat(prompt, { model: 'openai/gpt-4o-mini' });
-            var text = extractText(response).replace(/[*#_`]/g, '').trim();
-            if (text) {
-                mustKnowCache[w.word] = text;
-                saveMustKnowCache();
-                return text;
+            var prompt = `For the German word "${w.word}" (meaning "${w.english}"):
+1. Write ONE very simple German sentence (A1 level) using it.
+2. Provide the English translation.
+3. Explain the grammar used in the sentence in a very simple, encouraging, and fun way, as if teaching a 3-year-old. Keep it under 40 words.
+
+Respond ONLY with valid JSON: {"de":"German sentence", "en":"English translation", "grammar":"Grammar explanation"}`;
+            
+            var res = await puter.ai.chat(prompt, { model: 'openai/gpt-4o-mini' });
+            var text = extractText(res);
+            var match = text.match(/\{[\s\S]*?\}/);
+            
+            if (match) {
+                var parsed = JSON.parse(match[0]);
+                var data = {
+                    sentence: { de: parsed.de, en: parsed.en },
+                    grammar: parsed.grammar
+                };
+                sentenceCache[w.word] = data.sentence;
+                grammarCache[w.word] = data.grammar;
+                saveCaches();
+                return data;
             }
-        } catch (e) { console.error(e); }
-        return "Detailed usage information is currently unavailable.";
+        } catch (e) { console.error("Content gen failed", e); }
+        
+        return {
+            sentence: { de: "Example not available.", en: "" },
+            grammar: "Try listening to the word and saying it out loud!"
+        };
     }
 
-    async function getExample(w) {
-        if (!w) return { de: '', en: '' };
-        if (w.de && w.en) return { de: w.de, en: w.en };
-        if (examplesCache[w.word]) return examplesCache[w.word];
-        if (pendingExamples[w.word]) return pendingExamples[w.word];
+    // ----------------------------------------------------------------
+    // THE INTERACTIVE STORY MODE
+    // ----------------------------------------------------------------
+    async function playInteractiveStory() {
+        if (isStoryPlaying) {
+            window.speechSynthesis.cancel();
+            isStoryPlaying = false;
+            $('storyBtn').innerHTML = '<i class="fa-solid fa-play"></i> Start Interactive Lesson';
+            $('storyBtn').classList.remove('playing');
+            return;
+        }
 
-        var promise = (async function () {
-            try {
-                var prompt = 'Write ONE simple German sentence (A1/A2) using "' + w.word + '". Then give English translation.\n' +
-                    'Respond ONLY with JSON: {"de":"German","en":"English"}';
-                var response = await puter.ai.chat(prompt, { model: 'openai/gpt-4o-mini' });
-                var text = extractText(response);
-                var match = text.match(/\{[\s\S]*?\}/);
-                if (match) {
-                    var parsed = JSON.parse(match[0]);
-                    var result = { de: String(parsed.de).trim(), en: String(parsed.en).trim() };
-                    examplesCache[w.word] = result;
-                    saveExamplesCache();
-                    return result;
-                }
-            } catch (e) { console.error(e); }
-            finally { delete pendingExamples[w.word]; }
-            return { de: 'Example unavailable offline.', en: '' };
-        })();
-        pendingExamples[w.word] = promise;
-        return promise;
+        var w = words[index];
+        if (!w) return;
+
+        isStoryPlaying = true;
+        $('storyBtn').innerHTML = '<i class="fa-solid fa-stop"></i> Stop Lesson';
+        $('storyBtn').classList.add('playing');
+
+        // 1. Intro (German motivational)
+        await speak("Hallo! Bist du bereit? Los geht's!", 'de-DE', true);
+        if (!isStoryPlaying) return;
+
+        // 2. The Word
+        await speak("Our new word is...", 'en-US');
+        await speak(w.word, 'de-DE', true);
+        if (!isStoryPlaying) return;
+
+        // 3. Ask to repeat
+        await speak("Can you say it with me? " + w.word, 'en-US');
+        await speak("Sehr gut! Wunderbar!", 'de-DE', true);
+        if (!isStoryPlaying) return;
+
+        // 4. The Meaning
+        await speak("It means... " + w.english, 'en-US');
+        await speak("Look at the picture! Do you see the " + w.english + "?", 'en-US');
+        if (!isStoryPlaying) return;
+
+        // 5. The Sentence
+        var data = await generateContent(w);
+        await speak("Let's use it in a sentence.", 'en-US');
+        await speak(data.sentence.de, 'de-DE', true);
+        await speak("Which means... " + data.sentence.en, 'en-US');
+        if (!isStoryPlaying) return;
+
+        // 6. The Grammar (Secret)
+        await speak("Here is a little secret about the grammar: " + data.grammar, 'en-US');
+        if (!isStoryPlaying) return;
+
+        // 7. Outro & Motivational question
+        await speak("You did amazing! Give yourself a high five!", 'en-US');
+        await speak("Weiter so! Du schaffst das!", 'de-DE', true);
+
+        // Finish
+        isStoryPlaying = false;
+        $('storyBtn').innerHTML = '<i class="fa-solid fa-play"></i> Start Interactive Lesson';
+        $('storyBtn').classList.remove('playing');
     }
 
     // ----------------------------------------------------------------
     // RENDER LOGIC
     // ----------------------------------------------------------------
-    function current() {
-        return filtered.length ? filtered[index % filtered.length] : null;
+    function updateStats() {
+        $('known').textContent = learned.size;
+        $('total').textContent = words.length;
     }
 
-    function progress() {
-        var lc = 0;
-        for (var i = 0; i < words.length; i++) if (learned.has(words[i].word)) lc++;
-        $('total').textContent = words.length.toLocaleString();
-        $('known').textContent = lc.toLocaleString();
-    }
-
-    function renderMustKnow(w) {
-        var contentEl = $('mustKnowContent');
-        contentEl.innerHTML = '<div class="skeleton" style="width: 80%"></div><div class="skeleton" style="width: 90%"></div><div class="skeleton" style="width: 60%"></div>';
-        getMustKnow(w).then(text => {
-            if (current() === w) contentEl.textContent = text;
-        });
-    }
-
-    function render() {
-        var w = current();
+    async function render() {
+        var w = words[index];
+        if (!w) return;
         window.AppContext.word = w;
-        
-        if (!w) {
-            $('word').textContent = 'No matches';
-            $('meaning').textContent = 'Try adjusting your filters.';
-            return;
-        }
 
-        var globalIndex = words.indexOf(w);
-        $('rank').textContent = 'WORD ' + (globalIndex >= 0 ? globalIndex + 1 : '?');
-        $('levelLabel').textContent = (w.level || 'A1') + ' · ' + String(w.pos).toUpperCase();
+        $('rank').textContent = `WORD ${index + 1}`;
+        $('levelLabel').textContent = `${w.level} · ${w.pos.toUpperCase()}`;
         $('word').textContent = w.word;
         $('meaning').textContent = w.english;
         
@@ -811,257 +509,119 @@
             $('say').style.display = 'none';
         }
 
-        // Example sentence
-        var deEl = $('de'), enEl = $('en');
-        if (w.de && w.en) {
-            deEl.textContent = w.de;
-            enEl.textContent = w.en;
-        } else if (examplesCache[w.word]) {
-            deEl.textContent = examplesCache[w.word].de;
-            enEl.textContent = examplesCache[w.word].en;
+        // Check learned status
+        if (learned.has(w.word)) {
+            $('mark').innerHTML = '<i class="fa-solid fa-check-double"></i> Learned';
+            $('mark').style.color = 'var(--success)';
+            $('mark').style.background = 'var(--success-light)';
         } else {
-            deEl.innerHTML = '<div class="skeleton" style="width: 70%"></div>';
-            enEl.innerHTML = '<div class="skeleton" style="width: 50%"></div>';
-            getExample(w).then(res => {
-                if (current() === w) {
-                    deEl.textContent = res.de;
-                    enEl.textContent = res.en;
-                }
+            $('mark').innerHTML = '<i class="fa-regular fa-circle-check"></i> Know it';
+            $('mark').style.color = 'var(--text-main)';
+            $('mark').style.background = 'var(--bg)';
+        }
+
+        // 1. Render Image
+        var box = $('visualBox');
+        if (imageCache[w.word]) {
+            box.innerHTML = `<img src="${imageCache[w.word]}" alt="${w.english}">`;
+        } else {
+            box.innerHTML = `<div class="visual-loading"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Generating illustration...</span></div>`;
+            generateImage(w).then(src => {
+                if (src && words[index] === w) box.innerHTML = `<img src="${src}" alt="${w.english}">`;
             });
         }
 
-        renderMustKnow(w);
+        // 2. Render Sentence & Grammar
+        $('de').innerHTML = '<span class="skeleton" style="width:80%"></span>';
+        $('en').innerHTML = '<span class="skeleton" style="width:60%"></span>';
+        $('grammarText').innerHTML = '<span class="skeleton" style="width:100%"></span><span class="skeleton" style="width:80%"></span>';
 
-        var isKnown = learned.has(w.word);
-        $('mark').innerHTML = isKnown ? '<i class="fa-solid fa-check-double"></i> Learned' : '<i class="fa-regular fa-circle-check"></i> Know it';
-        $('mark').style.opacity = isKnown ? '0.6' : '1';
+        var content = await generateContent(w);
+        if (words[index] !== w) return; // Prevent race conditions if user clicks next fast
 
-        progress();
+        $('de').textContent = content.sentence.de;
+        $('en').textContent = content.sentence.en;
+        $('grammarText').textContent = content.grammar;
     }
 
-    function filter() {
-        stopAutoPlay();
-        var q = $('search').value.trim().toLowerCase();
-        var lev = $('level').value;
-        
-        filtered = words.filter(function (w) {
-            if (lev !== 'all' && w.level !== lev) return false;
-            if (!q) return true;
-            return (w.word || '').toLowerCase().indexOf(q) !== -1 || (w.english || '').toLowerCase().indexOf(q) !== -1;
-        });
-        index = 0;
-        render();
-    }
-
-    function renderRows() {
-        var list = filtered.slice(0, 200);
-        $('showing').textContent = filtered.length + ' matches';
-        if (!list.length) {
-            $('rows').innerHTML = '<p style="color:var(--text-muted)">No words found.</p>';
-            return;
-        }
-        $('rows').innerHTML = list.map(w => 
-            '<div class="vocab-card" onclick="window.jumpToWord(\'' + esc(w.word).replace(/'/g, "\\'") + '\')">' +
-                '<div><div class="vocab-word">' + esc(w.word) + '</div><div style="font-size:13px;color:var(--text-muted)">' + esc(w.english) + '</div></div>' +
-                '<span class="vocab-level">' + esc(w.level) + '</span>' +
-            '</div>'
-        ).join('');
+    function renderBrowse() {
+        var grid = $('vocabGrid');
+        grid.innerHTML = words.map(w => `
+            <div class="vocab-card" onclick="jumpToWord('${w.word.replace(/'/g, "\\'")}')">
+                <div class="vocab-word">${w.word}</div>
+                <div class="vocab-eng">${w.english}</div>
+            </div>
+        `).join('');
     }
 
     window.jumpToWord = function(wordStr) {
-        for (var i = 0; i < filtered.length; i++) {
-            if (filtered[i].word === wordStr) { index = i; break; }
-        }
+        index = words.findIndex(w => w.word === wordStr);
+        if (index === -1) index = 0;
         showView('learn');
         render();
     };
 
     function showView(view) {
-        stopAutoPlay();
         window.AppContext.activeTab = view;
         document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.getAttribute('data-view') === view));
         $('learnView').hidden = view !== 'learn';
-        $('quizView').hidden = view !== 'quiz';
-        $('writeView').hidden = view !== 'write';
         $('browseView').hidden = view !== 'browse';
-        
-        if (view === 'browse') renderRows();
-        if (view === 'quiz') newQuestion();
-        if (view === 'write') newWritingPrompt();
+        if (view === 'browse') renderBrowse();
     }
 
     // ----------------------------------------------------------------
-    // QUIZ & WRITE
-    // ----------------------------------------------------------------
-    function newQuestion() {
-        var target = current();
-        if (!target) return;
-        var options = [target];
-        var usedMeanings = new Set([target.english]);
-        var guard = 0;
-        
-        while (options.length < 4 && guard++ < 500) {
-            var candidate = words[Math.floor(Math.random() * words.length)];
-            if (!usedMeanings.has(candidate.english)) {
-                usedMeanings.add(candidate.english);
-                options.push(candidate);
-            }
-        }
-        options.sort(() => Math.random() - 0.5);
-
-        window.AppContext.quiz = { options: options.map(o => o.english), correct: target.english, selected: null };
-        $('qword').textContent = target.word;
-        $('feedback').textContent = '';
-        $('choices').innerHTML = options.map(o => `<button type="button" class="option-btn">${esc(o.english)}</button>`).join('');
-
-        document.querySelectorAll('#choices .option-btn').forEach((btn, i) => {
-            btn.onclick = function () {
-                var correct = options[i] === target;
-                window.AppContext.quiz.selected = options[i].english;
-                
-                document.querySelectorAll('#choices .option-btn').forEach(b => b.disabled = true);
-                
-                if (correct) {
-                    btn.classList.add('correct');
-                    $('feedback').textContent = 'Correct!';
-                    $('feedback').style.color = 'var(--success)';
-                    learned.add(target.word); saveLearned();
-                } else {
-                    btn.classList.add('wrong');
-                    $('feedback').textContent = 'Not quite.';
-                    $('feedback').style.color = 'var(--danger)';
-                    // Highlight correct
-                    document.querySelectorAll('#choices .option-btn').forEach(b => {
-                        if (b.textContent === target.english) b.classList.add('correct');
-                    });
-                }
-            };
-        });
-    }
-
-    function newWritingPrompt() {
-        var target = current();
-        if (!target) return;
-        currentWriteWord = target;
-        window.AppContext.write = { prompt: target.en, userInput: '', feedback: '', isPassed: null };
-        
-        $('writePrompt').textContent = target.en;
-        $('writeInput').value = '';
-        $('writeFeedback').textContent = '';
-        $('writeCorrect').style.display = 'none';
-        $('checkWrite').style.display = 'inline-block';
-        $('nextWrite').style.display = 'none';
-        $('writeInput').focus();
-    }
-
-    function checkWriting() {
-        if (!currentWriteWord) return;
-        var userInput = $('writeInput').value.trim();
-        if (!userInput) return;
-        
-        var correct = currentWriteWord.de;
-        var normUser = userInput.replace(/[.,!?;:]/g, '').trim().replace(/\s+/g, ' ').toLowerCase();
-        var normCorrect = correct.replace(/[.,!?;:]/g, '').trim().replace(/\s+/g, ' ').toLowerCase();
-        
-        var isPassed = (normUser === normCorrect);
-        
-        window.AppContext.write.userInput = userInput;
-        window.AppContext.write.feedback = isPassed ? 'Passed' : 'Try again';
-        window.AppContext.write.isPassed = isPassed;
-        
-        $('writeCorrect').textContent = 'Correct: ' + correct;
-        $('writeCorrect').style.display = 'block';
-        
-        if (userInput === correct) {
-            $('writeFeedback').textContent = 'Perfect match!';
-            $('writeFeedback').style.color = 'var(--success)';
-        } else if (isPassed) {
-            $('writeFeedback').textContent = 'Almost! Check punctuation and capitalization.';
-            $('writeFeedback').style.color = 'var(--warning)';
-        } else {
-            $('writeFeedback').textContent = 'Incorrect. Keep practicing.';
-            $('writeFeedback').style.color = 'var(--danger)';
-        }
-        
-        if (isPassed) { learned.add(currentWriteWord.word); saveLearned(); }
-        
-        $('checkWrite').style.display = 'none';
-        $('nextWrite').style.display = 'inline-block';
-        $('writeInput').blur();
-    }
-
-    // ----------------------------------------------------------------
-    // AUTO PLAY
-    // ----------------------------------------------------------------
-    function stopAutoPlay() {
-        isAutoPlaying = false;
-        $('autoPlay').innerHTML = '<i class="fa-solid fa-play"></i> Auto Play';
-        window.speechSynthesis.cancel();
-    }
-
-    async function startAutoPlay() {
-        if (isAutoPlaying) return;
-        isAutoPlaying = true;
-        $('autoPlay').innerHTML = '<i class="fa-solid fa-stop"></i> Stop';
-        
-        var w = current();
-        if (!w) { stopAutoPlay(); return; }
-        
-        // Word
-        await speakAsync(w.word, 'de-DE', germanVoice);
-        if (!isAutoPlaying) return;
-        
-        // Meaning
-        if (w.english) await speakAsync(w.english, 'en-US');
-        if (!isAutoPlaying) return;
-        
-        // Sentence
-        var ex = await getExample(w);
-        if (ex.de) await speakAsync(ex.de, 'de-DE', germanVoice);
-        if (!isAutoPlaying) return;
-        if (ex.en) await speakAsync(ex.en, 'en-US');
-        if (!isAutoPlaying) return;
-        
-        setTimeout(() => {
-            if (!isAutoPlaying) return;
-            index = (index + 1) % filtered.length;
-            render();
-            startAutoPlay();
-        }, 1500);
-    }
-
-    // ----------------------------------------------------------------
-    // EVENT WIRING
+    // EVENT LISTENERS
     // ----------------------------------------------------------------
     document.querySelectorAll('.tab').forEach(btn => btn.onclick = () => showView(btn.getAttribute('data-view')));
     
-    $('sayWord').onclick = () => { stopAutoPlay(); speakHeadword(current()); };
-    $('sayExample').onclick = () => { stopAutoPlay(); speakSentence(current()); };
-    $('autoPlay').onclick = () => { if (isAutoPlaying) stopAutoPlay(); else startAutoPlay(); };
+    $('storyBtn').onclick = playInteractiveStory;
     
-    $('prev').onclick = () => { stopAutoPlay(); index = (index - 1 + filtered.length) % filtered.length; render(); };
-    $('next').onclick = () => { stopAutoPlay(); index = (index + 1) % filtered.length; render(); };
-    
+    $('playSentence').onclick = () => {
+        var w = words[index];
+        if (sentenceCache[w.word]) speak(sentenceCache[w.word].de, 'de-DE', true);
+    };
+
+    $('prev').onclick = () => {
+        window.speechSynthesis.cancel();
+        isStoryPlaying = false;
+        $('storyBtn').innerHTML = '<i class="fa-solid fa-play"></i> Start Interactive Lesson';
+        $('storyBtn').classList.remove('playing');
+        index = (index - 1 + words.length) % words.length;
+        render();
+    };
+
+    $('next').onclick = () => {
+        window.speechSynthesis.cancel();
+        isStoryPlaying = false;
+        $('storyBtn').innerHTML = '<i class="fa-solid fa-play"></i> Start Interactive Lesson';
+        $('storyBtn').classList.remove('playing');
+        index = (index + 1) % words.length;
+        render();
+    };
+
     $('mark').onclick = () => {
-        var w = current(); if (!w) return;
-        if (learned.has(w.word)) learned.delete(w.word); else learned.add(w.word);
+        var w = words[index];
+        if (learned.has(w.word)) learned.delete(w.word);
+        else learned.add(w.word);
         saveLearned(); render();
     };
-    
-    $('newQuiz').onclick = () => { index = (index + 1) % filtered.length; render(); newQuestion(); };
-    $('quizAudio').onclick = () => speakHeadword(current());
-    
-    $('checkWrite').onclick = checkWriting;
-    $('nextWrite').onclick = () => { index = (index + 1) % filtered.length; render(); newWritingPrompt(); };
-    $('writeInput').addEventListener('keypress', (e) => { if (e.key === 'Enter') checkWriting(); });
 
+    // ----------------------------------------------------------------
     // BOOT
-    fetchWords();
+    // ----------------------------------------------------------------
+    function loadData() {
+        // For demo purposes, using fallback data so it loads instantly
+        words = FALLBACK_WORDS;
+        updateStats();
+        render();
+    }
+
+    loadData();
 })();
 </script>
 
 <script>
-// AI TUTOR LOGIC
+// FLOATING AI TUTOR CHAT LOGIC
 (function() {
     const btn = document.getElementById('aiTutorBtn');
     const panel = document.getElementById('aiTutorPanel');
@@ -1069,69 +629,37 @@
     const messages = document.getElementById('aiMessages');
     const input = document.getElementById('aiInput');
     const sendBtn = document.getElementById('aiSendBtn');
-    const suggestions = document.getElementById('aiSuggestions');
 
     btn.onclick = () => { panel.classList.toggle('open'); if (panel.classList.contains('open')) input.focus(); };
     closeBtn.onclick = () => panel.classList.remove('open');
 
-    suggestions.onclick = (e) => {
-        if (e.target.tagName === 'BUTTON') { input.value = e.target.getAttribute('data-prompt'); sendMessage(); }
-    };
-    sendBtn.onclick = sendMessage;
-    input.onkeypress = (e) => { if (e.key === 'Enter') sendMessage(); };
-
-    window.speakAIResponse = function(btnEl) {
-        const text = btnEl.getAttribute('data-text').replace(/[*#_`]/g, '');
-        let voices = window.speechSynthesis.getVoices();
-        let gVoice = voices.find(v => /^de([-_]|$)/i.test(v.lang));
-        if (window.speakTextGlobal) window.speakTextGlobal(text, gVoice ? 'de-DE' : 'en-US', gVoice, 0.9);
-    };
-
-    async function sendMessage() {
+    sendBtn.onclick = async () => {
         const text = input.value.trim();
         if (!text) return;
-
-        addMsg(text, 'user');
-        input.value = '';
-        const loading = addMsg('Thinking...', 'ai loading');
+        
+        // Add User Message
+        const uDiv = document.createElement('div'); uDiv.className = 'msg user'; uDiv.textContent = text;
+        messages.appendChild(uDiv); input.value = '';
+        
+        // Loading state
+        const lDiv = document.createElement('div'); lDiv.className = 'msg ai'; lDiv.textContent = 'Thinking...';
+        messages.appendChild(lDiv); messages.scrollTop = messages.scrollHeight;
 
         const ctx = window.AppContext || {};
-        let ctxStr = `Current Word: "${ctx.word?.word}" (${ctx.word?.english}). Example: "${ctx.word?.de}"\n`;
-        ctxStr += `Active Tab: ${ctx.activeTab}\n`;
-
-        const sysPrompt = `You are Lina, a brilliant and friendly German tutor. Speak simply, use English to explain, and provide German text in bold if necessary. Be concise.`;
+        let sysPrompt = "You are Lina, a fun, encouraging German tutor for beginners. Keep answers short and simple.";
 
         try {
-            const res = await puter.ai.chat(text, { model: 'openai/gpt-4o-mini', system: sysPrompt, context: ctxStr });
-            loading.remove();
+            const res = await puter.ai.chat(text, { model: 'openai/gpt-4o-mini', system: sysPrompt });
+            let aiText = typeof res === 'string' ? res : res?.message?.content || 'Sorry, I could not respond.';
+            if (Array.isArray(aiText)) aiText = aiText.map(p=>p.text||'').join('');
             
-            let aiText = '';
-            if (typeof res === 'string') aiText = res;
-            else if (res?.message?.content) {
-                aiText = Array.isArray(res.message.content) ? res.message.content.map(p=>p.text||'').join('') : res.message.content;
-            } else aiText = 'Sorry, I could not respond.';
-
-            const div = document.createElement('div');
-            div.className = 'msg ai';
-            div.innerHTML = `<div class="msg-text">${aiText}</div>
-                             <button class="msg-audio-btn" style="background:none;border:none;cursor:pointer;color:var(--primary);margin-left:8px;" onclick="speakAIResponse(this)" data-text="${aiText.replace(/"/g, '&quot;')}"><i class="fa-solid fa-volume-high"></i></button>`;
-            messages.appendChild(div);
+            lDiv.textContent = aiText;
             messages.scrollTop = messages.scrollHeight;
         } catch (e) {
-            loading.remove();
-            addMsg('Error connecting to AI.', 'ai');
+            lDiv.textContent = 'Error connecting to AI.';
         }
-    }
-
-    function addMsg(text, type) {
-        const div = document.createElement('div');
-        div.className = `msg ${type}`;
-        div.textContent = text;
-        messages.appendChild(div);
-        messages.scrollTop = messages.scrollHeight;
-        return div;
-    }
+    };
 })();
 </script>
 </body>
-  </html>
+    </html>
