@@ -781,4 +781,380 @@ document.getElementById('rate-slider').addEventListener('input', e => {
   document.getElementById('rate-value').textContent = state.settings.rate.toFixed(2);
   saveSettings();
 });
-document.getElementById('
+document.getElementById('pause-input').addEventListener('change', e => {
+  state.settings.pause = parseInt(e.target.value, 10) || 0;
+  saveSettings();
+});
+document.getElementById('repeat-input').addEventListener('change', e => {
+  state.settings.repeat = Math.max(1, parseInt(e.target.value, 10) || 1);
+  saveSettings();
+});
+document.getElementById('german-voice').addEventListener('change', e => {
+  state.settings.germanVoiceURI = e.target.value;
+  saveSettings();
+});
+document.getElementById('english-voice').addEventListener('change', e => {
+  state.settings.englishVoiceURI = e.target.value;
+  saveSettings();
+});
+document.getElementById('test-german-btn').addEventListener('click', () => speak('Guten Tag. Wie geht es Ihnen?', 'de'));
+document.getElementById('test-english-btn').addEventListener('click', () => speak('Good day. How are you?', 'en'));
+
+/* ============================================================
+   BROWSE
+   ============================================================ */
+function renderBrowse(){
+  const q = document.getElementById('search-input').value.trim().toLowerCase();
+  const learned = getLearned();
+  const list = document.getElementById('browse-list');
+  const filtered = state.entries.filter(e => {
+    if (!q) return true;
+    return (e.word || '').toLowerCase().includes(q) ||
+           (e.translation || '').toLowerCase().includes(q) ||
+           (e.germanSentence || '').toLowerCase().includes(q);
+  });
+
+  if (!filtered.length) {
+    list.innerHTML = '<div class="empty-state">No matches.</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(e => {
+    const idx = state.entries.indexOf(e);
+    const isLearned = learned.has(wordKey(e));
+    return `<div class="browse-item" data-idx="${idx}">
+      <div class="bw">${esc(e.word)} ${e.gender ? `<span style="color:var(--muted);font-weight:400;font-size:12px">${esc(e.gender)}</span>` : ''}</div>
+      <div class="bt">${esc(e.translation)}</div>
+      <div class="blearned">${isLearned ? '✓' : ''}</div>
+    </div>`;
+  }).join('');
+
+  list.querySelectorAll('.browse-item').forEach(el => {
+    el.addEventListener('click', () => {
+      const idx = parseInt(el.dataset.idx, 10);
+      // find position in current order
+      const pos = state.order.indexOf(idx);
+      if (pos >= 0) {
+        state.index = pos;
+        updateCard();
+        // switch to study
+        document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+        document.querySelector('.nav button[data-view="study"]').classList.add('active');
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.getElementById('view-study').classList.add('active');
+      }
+    });
+  });
+}
+document.getElementById('search-input').addEventListener('input', renderBrowse);
+
+/* ============================================================
+   IMPORT — PDF via pdf.js
+   ============================================================ */
+let pdfjsLoaded = false;
+function loadPdfJs(){
+  return new Promise((resolve, reject) => {
+    if (pdfjsLoaded) return resolve();
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';
+    s.onload = () => {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+      pdfjsLoaded = true;
+      resolve();
+    };
+    s.onerror = () => reject(new Error('Could not load pdf.js. Are you online?'));
+    document.head.appendChild(s);
+  });
+}
+
+async function extractPdfText(file){
+  await loadPdfJs();
+  const buf = await file.arrayBuffer();
+  const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+  let all = '';
+  for (let i = 1; i <= pdf.numPages; i++) {
+    const page = await pdf.getPage(i);
+    const content = await page.getTextContent();
+    const lines = content.items.map(it => it.str).join(' ');
+    all += lines + '\n';
+  }
+  return all;
+}
+
+/* ============================================================
+   IMPORT — text parsing
+   ============================================================ */
+function endsSentence(line){ return /[.!?]\s*$/.test(line); }
+
+function tryParseHeadword(line){
+  if (!line || line.length > 110) return null;
+  if (!/^[A-Za-zÄÖÜäöüß]/.test(line)) return null;
+  if (endsSentence(line)) return null;
+  if (!/\s/.test(line)) return null;
+
+  // Extract gender/plural markers
+  const markerRe = /\b(m\.|f\.|n\.|pl\.)\s+/g;
+  const markers = [...line.matchAll(markerRe)];
+
+  let word, gender, plural, translation;
+
+  if (markers.length) {
+    const last = markers[markers.length - 1];
+    const cut = last.index + last[0].length;
+    let germanPart = line.substring(0, last.index).trim();
+    // gender from last marker
+    gender = last[1];
+    // plural in parens
+    const pluralM = germanPart.match(/\(([^)]+)\)/);
+    plural = pluralM ? pluralM[1] : '';
+    // base word = first word without markers
+    const cleaned = germanPart.replace(/\b(?:m\.|f\.|n\.|pl\.)/g, '').replace(/\([^)]*\)/g, '');
+    const firstWord = cleaned.split(/[\s,]+/).filter(Boolean)[0];
+    if (!firstWord) return null;
+    word = firstWord;
+    translation = line.substring(cut).trim();
+  } else {
+    // No gender marker: split on first space
+    const m = line.match(/^(\S+)\s+(.+)$/);
+    if (!m) return null;
+    word = m[1];
+    gender = '';
+    plural = '';
+    translation = m[2].trim();
+  }
+
+  if (!translation) return null;
+  // Translation shouldn't look like a sentence fragment
+  if (translation.length > 90) return null;
+
+  return { word, gender, plural, translation };
+}
+
+function parseTextToEntries(rawText){
+  // Normalize: split into lines, drop empties, strip page noise
+  let lines = rawText
+    .split(/\r?\n/)
+    .map(l => l.replace(/\s+/g, ' ').trim())
+    .filter(l => l.length > 0);
+
+  // Remove page markers like "===== Page 9 ====="
+  lines = lines.filter(l => !/^=+\s*Page\s+\d+\s*=+$/i.test(l));
+
+  const entries = [];
+  const seen = new Set();
+  let i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+    const hw = tryParseHeadword(line);
+    if (!hw) { i++; continue; }
+
+    // Collect following lines until next headword or 4 lines max
+    const follow = [];
+    let j = i + 1;
+    while (j < lines.length && follow.length < 4) {
+      if (tryParseHeadword(lines[j]) && follow.length >= 1) break;
+      follow.push(lines[j]);
+      j++;
+      // Stop after we have 2 sentence-ending lines
+      if (follow.length >= 2 && endsSentence(follow[follow.length-1]) && endsSentence(follow[follow.length-2])) break;
+    }
+
+    // Join and split sentences
+    const joined = follow.join(' ').trim();
+    const sentences = joined.split(/(?<=[.!?])\s+/).filter(s => s.trim().length > 3);
+
+    const entry = {
+      word: hw.word,
+      gender: hw.gender,
+      plural: hw.plural,
+      translation: hw.translation,
+      germanSentence: sentences[0] || '',
+      englishSentence: sentences[1] || ''
+    };
+
+    const key = wordKey(entry);
+    if (!seen.has(key)) {
+      seen.add(key);
+      entries.push(entry);
+    }
+
+    i = j;
+  }
+
+  return entries;
+}
+
+/* ============================================================
+   IMPORT — UI handlers
+   ============================================================ */
+const dropzone = document.getElementById('pdf-dropzone');
+const pdfInput = document.getElementById('pdf-input');
+
+dropzone.addEventListener('click', () => pdfInput.click());
+dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('drag'); });
+dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag'));
+dropzone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropzone.classList.remove('drag');
+  const file = e.dataTransfer.files[0];
+  if (file) handlePdfFile(file);
+});
+pdfInput.addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (file) handlePdfFile(file);
+});
+
+async function handlePdfFile(file){
+  if (!file.name.toLowerCase().endsWith('.pdf')) {
+    setImportStatus('Please drop a .pdf file.', 'error');
+    return;
+  }
+  setImportStatus('Loading pdf.js and extracting text…', '');
+  try {
+    const text = await extractPdfText(file);
+    if (!text || text.length < 200) {
+      setImportStatus('Extracted text is too short. The PDF may be image-based (OCR required).', 'error');
+      return;
+    }
+    const entries = parseTextToEntries(text);
+    if (entries.length < 10) {
+      setImportStatus(`Only found ${entries.length} entries. The text format may differ. Try the paste option to inspect.`, 'error');
+      return;
+    }
+    state.entries = entries;
+    saveEntries();
+    rebuildOrder();
+    renderBrowse();
+    setImportStatus(`✓ Imported ${entries.length} entries from "${file.name}". Reload the Study tab to see them.`, 'success');
+  } catch (err) {
+    setImportStatus('PDF extraction failed: ' + err.message + ' — try the text paste option instead.', 'error');
+  }
+}
+
+document.getElementById('parse-text-btn').addEventListener('click', () => {
+  const txt = document.getElementById('text-paste').value;
+  if (!txt.trim()) { setImportStatus('Paste text first.', 'error'); return; }
+  const entries = parseTextToEntries(txt);
+  if (entries.length < 3) {
+    setImportStatus(`Only found ${entries.length} entries. Check that the text follows the "headword line / German sentence / English sentence" format.`, 'error');
+    return;
+  }
+  state.entries = entries;
+  saveEntries();
+  rebuildOrder();
+  renderBrowse();
+  setImportStatus(`✓ Parsed ${entries.length} entries from pasted text.`, 'success');
+});
+
+document.getElementById('json-input').addEventListener('change', async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    const text = await file.text();
+    const arr = JSON.parse(text);
+    if (!Array.isArray(arr)) throw new Error('Expected a JSON array');
+    state.entries = arr;
+    saveEntries();
+    rebuildOrder();
+    renderBrowse();
+    setImportStatus(`✓ Imported ${arr.length} entries from JSON.`, 'success');
+  } catch (err) {
+    setImportStatus('JSON import failed: ' + err.message, 'error');
+  }
+});
+
+document.getElementById('download-json-btn').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(state.entries, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'german-2001-entries.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+document.getElementById('reset-data-btn').addEventListener('click', () => {
+  if (!confirm('Reset to the starter dataset? Your imported entries will be lost.')) return;
+  state.entries = fromStarterRows(STARTER);
+  saveEntries();
+  rebuildOrder();
+  renderBrowse();
+  setImportStatus('Reset to starter dataset.', 'success');
+});
+
+document.getElementById('download-html-btn').addEventListener('click', () => {
+  // Bake data into a copy of the current HTML
+  const html = document.documentElement.outerHTML;
+  const dataTag = `<script>window.__BAKED_DATA__=${JSON.stringify(state.entries)};<\/script>`;
+  const out = html.replace('</body>', dataTag + '</body>');
+  const blob = new Blob([out], { type: 'text/html' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'german-2001-offline.html';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('Downloaded offline copy with ' + state.entries.length + ' entries baked in');
+});
+
+function setImportStatus(msg, kind){
+  const el = document.getElementById('import-status');
+  el.textContent = msg;
+  el.className = 'show ' + (kind || '');
+}
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function esc(s){
+  return String(s ?? '').replace(/[&<>"']/g, c =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function toast(msg){
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 1800);
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+(function init(){
+  // Theme
+  const savedTheme = localStorage.getItem('g2001_theme') || 'light';
+  document.documentElement.dataset.theme = savedTheme;
+  document.getElementById('theme-btn').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+  // Data
+  loadEntries();
+  loadSettings();
+
+  // Settings UI
+  document.getElementById('rate-slider').value = state.settings.rate;
+  document.getElementById('rate-value').textContent = state.settings.rate.toFixed(2);
+  document.getElementById('pause-input').value = state.settings.pause;
+  document.getElementById('repeat-input').value = state.settings.repeat;
+
+  // Voices
+  loadVoices();
+  // Some browsers need a delay
+  setTimeout(() => { if (!voices.length) { voices = synth.getVoices(); populateVoices(); } }, 500);
+
+  // Build order + card
+  rebuildOrder();
+
+  // Banner about starter dataset
+  if (state.entries.length <= 100) {
+    const banner = document.createElement('div');
+    banner.className = 'import-box';
+    banner.style.cssText = 'margin-top:18px;border-left:4px solid var(--gold);background:rgba(255,206,0,.1)';
+    banner.innerHTML = '<b>Starter dataset loaded (' + state.entries.length + ' words from the A-section).</b> ' +
+      'Open the <b>Import</b> tab and drop the full PDF to load all 2,001 words. Everything stays on this device.';
+    document.getElementById('study-card').parentNode.insertBefore(banner, document.getElementById('study-card'));
+  }
+})();
+</script>
+</body>
+ </html>
