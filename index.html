@@ -1,295 +1,1188 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DeutschTutor B1 — Interactive German Course</title>
-  <style>
-    :root {
-      --bg: #0b1120;
-      --card: #162032;
-      --card-alt: #1e293b;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #f59e0b;
-      --accent-dark: #b45309;
-      --green: #10b981;
-      --red: #ef4444;
-      --blue: #38bdf8;
-      --border: #2d3b55;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      padding: 14px;
-      max-width: 760px;
-      margin: 0 auto;
-    }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 14px;
-    }
-    header h1 { font-size: 1.25rem; color: var(--accent); }
-    header span { font-size: 0.8rem; color: var(--muted); background: var(--card); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Goethe B1 German Program</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f7f7f9; --surface: #ffffff; --text: #1a1a1f; --muted: #5a5a66;
+    --border: #e4e4e9; --accent: #c8102e; --accent-dark: #8b0a1f;
+    --gold: #ffce00; --code-bg: #1e1e2e; --code-text: #cdd6f4;
+    --sidebar-bg: #141418; --sidebar-text: #b8b8c2;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  [data-theme="dark"] {
+    --bg: #0f0f13; --surface: #1a1a1f; --text: #e8e8ec; --muted: #9a9aa5;
+    --border: #2a2a32; --sidebar-bg: #08080b; --sidebar-text: #8a8a95;
+    --code-bg: #0d0d12; --code-text: #cdd6f4;
+    --shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  code, pre { font-family: "SF Mono", Menlo, Consolas, monospace; }
+
+  /* HEADER */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .header-inner {
+    display: flex; align-items: center; gap: 16px;
+    padding: 10px 20px; max-width: 1400px; margin: 0 auto;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; white-space: nowrap; }
+  .flag { width: 22px; height: 15px; border-radius: 2px; overflow: hidden; display: inline-flex; flex-direction: column; }
+  .flag span { flex: 1; }
+  .flag .b { background: #000; } .flag .r { background: var(--accent); } .flag .g { background: var(--gold); }
+  .header-progress { flex: 1; display: flex; align-items: center; gap: 10px; max-width: 380px; }
+  .progress-track { flex: 1; height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  #progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--gold)); transition: width .3s; }
+  #progress-text { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 70px; }
+  .hbtn {
+    background: var(--bg); border: 1px solid var(--border); color: var(--text);
+    border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 13px;
+  }
+  .hbtn:hover { border-color: var(--accent); }
+
+  /* LAYOUT */
+  .layout { display: grid; grid-template-columns: 250px 1fr; max-width: 1400px; margin: 0 auto; }
+  nav {
+    position: sticky; top: 57px; height: calc(100vh - 57px);
+    overflow-y: auto; background: var(--sidebar-bg); color: var(--sidebar-text);
+    padding: 20px 12px; display: flex; flex-direction: column; gap: 2px;
+  }
+  nav .nav-title { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; padding: 8px 12px 4px; opacity: .5; }
+  nav a {
+    color: var(--sidebar-text); text-decoration: none; padding: 9px 12px;
+    border-radius: 8px; font-size: 14px; transition: all .15s;
+  }
+  nav a:hover { background: rgba(255,255,255,.07); color: #fff; }
+  nav a.active { background: var(--accent); color: #fff; font-weight: 600; }
+
+  main { padding: 32px 40px 100px; min-width: 0; }
+  section { scroll-margin-top: 75px; margin-bottom: 48px; }
+  h1 { font-size: 28px; margin-bottom: 8px; letter-spacing: -.01em; }
+  h2 {
+    font-size: 22px; margin-bottom: 18px; padding-bottom: 10px;
+    border-bottom: 2px solid var(--border); letter-spacing: -.01em;
+  }
+  h3 { font-size: 16px; margin: 22px 0 10px; }
+  p { margin-bottom: 12px; color: var(--text); }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 5px; }
+  .subtitle { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 22px 26px; margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  .muted { color: var(--muted); font-size: 14px; }
+  .warn {
+    background: rgba(200,16,46,.08); border-left: 4px solid var(--accent);
+    padding: 14px 18px; border-radius: 8px; margin: 16px 0; font-size: 14px;
+  }
+  .tip {
+    background: rgba(255,206,0,.12); border-left: 4px solid var(--gold);
+    padding: 14px 18px; border-radius: 8px; margin: 16px 0; font-size: 14px;
+  }
+
+  /* TABLES */
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--bg); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+  tbody tr:hover { background: rgba(0,0,0,.02); }
+  [data-theme="dark"] tbody tr:hover { background: rgba(255,255,255,.03); }
+
+  /* CHECKLISTS */
+  .checklist { list-style: none; margin-left: 0; columns: 2; column-gap: 28px; }
+  .checklist li { margin-bottom: 9px; break-inside: avoid; }
+  @media (max-width: 780px) { .checklist { columns: 1; } }
+  label.check { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; font-size: 14px; }
+  label.check input { margin-top: 3px; accent-color: var(--accent); width: 16px; height: 16px; flex-shrink: 0; }
+  label.check input:checked + span { color: var(--muted); text-decoration: line-through; }
+
+  /* CODE BLOCKS */
+  .codewrap { position: relative; margin: 14px 0 20px; }
+  .codewrap pre {
+    background: var(--code-bg); color: var(--code-text); padding: 18px 20px;
+    border-radius: 10px; overflow-x: auto; font-size: 13px; line-height: 1.55;
+  }
+  .code-actions { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; }
+  .code-actions button {
+    background: rgba(255,255,255,.12); color: #fff; border: none;
+    padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 12px;
+  }
+  .code-actions button:hover { background: var(--accent); }
+
+  /* FLASHCARDS */
+  .flashcard {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 40px 30px; text-align: center; box-shadow: var(--shadow); min-height: 220px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .flashcard .front { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+  .flashcard .answer-en { font-size: 20px; color: var(--accent); margin-top: 12px; font-weight: 600; }
+  .flashcard .answer-ex { font-size: 15px; color: var(--muted); margin-top: 8px; font-style: italic; }
+  .drill-bar { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+  .btn {
+    background: var(--accent); color: #fff; border: none; padding: 11px 22px;
+    border-radius: 9px; cursor: pointer; font-size: 15px; font-weight: 600;
+  }
+  .btn:hover { background: var(--accent-dark); }
+  .btn.secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+  .btn.secondary:hover { border-color: var(--accent); }
+  .hidden { display: none !important; }
+  .drill-progress { text-align: center; color: var(--muted); margin-top: 14px; font-size: 14px; }
+
+  /* FORMS */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-grid .full { grid-column: 1 / -1; }
+  @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .field input, .field textarea, .field select {
+    background: var(--bg); border: 1px solid var(--border); color: var(--text);
+    padding: 9px 12px; border-radius: 8px; font-size: 14px; font-family: inherit;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .field textarea { resize: vertical; min-height: 60px; }
+  .entry-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 20px; margin-bottom: 12px; font-size: 14px;
+  }
+  .entry-card h4 { font-size: 15px; margin-bottom: 6px; color: var(--accent); }
+  .entry-card .kv { margin: 3px 0; }
+  .entry-card .kv b { color: var(--muted); font-weight: 600; }
+  .empty { color: var(--muted); font-style: italic; font-size: 14px; padding: 16px 0; }
+
+  /* MOBILE NAV */
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
     nav {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin-bottom: 16px;
+      position: sticky; top: 57px; height: auto; flex-direction: row;
+      overflow-x: auto; overflow-y: hidden; padding: 10px 12px;
+      white-space: nowrap; gap: 4px;
     }
-    nav button {
-      background: var(--card);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 10px 4px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    nav button.active {
-      background: var(--accent);
-      color: #0b1120;
-      border-color: var(--accent);
-    }
-    .panel { display: none; }
-    .panel.active { display: block; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    .badge {
-      display: inline-block;
-      background: var(--card-alt);
-      color: var(--accent);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      margin-bottom: 8px;
-      text-transform: uppercase;
-    }
-    h2 { font-size: 1.12rem; margin-bottom: 8px; color: #fff; }
-    h3 { font-size: 0.98rem; margin: 12px 0 6px; color: var(--blue); }
-    p { font-size: 0.93rem; margin-bottom: 10px; color: #cbd5e1; }
-    .rule-box {
-      background: var(--bg);
-      border-left: 3px solid var(--accent);
-      padding: 12px;
-      border-radius: 6px;
-      margin: 10px 0;
-      font-size: 0.9rem;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 10px 0;
-      font-size: 0.85rem;
-    }
-    th, td {
-      border: 1px solid var(--border);
-      padding: 7px 8px;
-      text-align: left;
-    }
-    th { background: var(--card-alt); color: var(--accent); }
-    .btn {
-      display: inline-block;
-      width: 100%;
-      padding: 11px;
-      border: none;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      margin-top: 8px;
-    }
-    .btn-primary { background: var(--accent); color: #0b1120; }
-    .btn-green { background: var(--green); color: #0b1120; }
-    .btn-red { background: var(--red); color: #fff; }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-sm { width: auto; padding: 5px 10px; font-size: 0.78rem; margin-top: 0; }
-    .option-btn {
-      display: block;
-      width: 100%;
-      text-align: left;
-      background: var(--card-alt);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 11px 12px;
-      border-radius: 8px;
-      margin-bottom: 8px;
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
-    .option-btn.correct { background: rgba(16, 185, 129, 0.2); border-color: var(--green); color: #6ee7b7; }
-    .option-btn.wrong { background: rgba(239, 68, 68, 0.2); border-color: var(--red); color: #fca5a5; }
-    .feedback {
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      margin-top: 8px;
-      display: none;
-    }
-    .feedback.ok { display: block; background: rgba(16, 185, 129, 0.15); border: 1px solid var(--green); color: #a7f3d0; }
-    .feedback.err { display: block; background: rgba(239, 68, 68, 0.15); border: 1px solid var(--red); color: #fecaca; }
-    .word-bank, .answer-zone {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      min-height: 46px;
-      padding: 10px;
-      background: var(--bg);
-      border: 1px dashed var(--border);
-      border-radius: 8px;
-      margin: 10px 0;
-    }
-    .chip {
-      background: var(--card-alt);
-      border: 1px solid var(--border);
-      color: #fff;
-      padding: 7px 12px;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      cursor: pointer;
-      user-select: none;
-    }
-    .chip.selected { opacity: 0.35; pointer-events: none; }
-    .lesson-nav {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-    }
-    .lesson-pill {
-      white-space: nowrap;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-    .lesson-pill.active { background: var(--blue); color: #0b1120; font-weight: 700; border-color: var(--blue); }
-    .flashcard {
-      text-align: center;
-      padding: 20px 14px;
-      background: var(--bg);
-      border-radius: 10px;
-      margin: 10px 0;
-    }
-    textarea {
-      width: 100%;
-      min-height: 110px;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
-      font-size: 0.92rem;
-      margin-top: 8px;
-    }
-    .template-box {
-      background: var(--bg);
-      padding: 10px;
-      border-radius: 8px;
-      font-size: 0.86rem;
-      margin-top: 8px;
-      border: 1px solid var(--border);
-    }
-  </style>
+    nav .nav-title { display: none; }
+    nav a { font-size: 13px; padding: 7px 11px; flex-shrink: 0; }
+    main { padding: 22px 18px 80px; }
+    .brand { font-size: 13px; }
+    .header-progress { display: none; }
+  }
+</style>
 </head>
 <body>
 
 <header>
-  <h1>🇩🇪 DeutschTutor B1</h1>
-  <span id="xp-badge">XP: 0 • Streak: Day 1</span>
+  <div class="header-inner">
+    <div class="brand"><span class="flag"><span class="b"></span><span class="r"></span><span class="g"></span></span> Goethe B1 Program</div>
+    <div class="header-progress">
+      <div class="progress-track"><div id="progress-fill"></div></div>
+      <span id="progress-text">0%</span>
+    </div>
+    <button class="hbtn" id="theme-toggle" title="Toggle theme">🌙</button>
+    <button class="hbtn" id="reset-btn" title="Reset progress">Reset</button>
+  </div>
 </header>
 
-<nav>
-  <button class="active" onclick="switchTab('lessons', this)">1. Lessons</button>
-  <button onclick="switchTab('builder', this)">2. Sentences</button>
-  <button onclick="switchTab('reading', this)">3. Lesen</button>
-  <button onclick="switchTab('vocab', this)">4. Vocab</button>
-  <button onclick="switchTab('exam', this)">5. Exam Lab</button>
+<div class="layout">
+<nav id="nav">
+  <div class="nav-title">Program</div>
+  <a href="#overview">Overview</a>
+  <a href="#a1">Phase 1 · A1</a>
+  <a href="#a2">Phase 2 · A2</a>
+  <a href="#b1">Phase 3 · B1</a>
+  <div class="nav-title">Tools</div>
+  <a href="#weekly">Weekly Engine</a>
+  <a href="#exam">Exam Guide</a>
+  <a href="#mocklog">Mock Exam Log</a>
+  <a href="#vocab">Vocabulary</a>
+  <a href="#drill">Flashcard Drill</a>
+  <a href="#review">Weekly Review</a>
+  <a href="#scripts">Scripts</a>
 </nav>
 
-<!-- TAB 1: INTERACTIVE GRAMMAR LESSONS -->
-<section id="lessons" class="panel active">
-  <div class="lesson-nav" id="lesson-pills"></div>
-  <div class="card" id="lesson-content"></div>
+<main>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <h1>Goethe B1 German Program</h1>
+  <p class="subtitle">A structured, self-directed path from zero to the Goethe-Zertifikat B1 in ~12 months.</p>
+
+  <div class="card">
+    <h2>How to use this page</h2>
+    <ol>
+      <li><b>Read the phase you are in</b> (A1 → A2 → B1) and tick the grammar boxes as you master them.</li>
+      <li><b>Fill in the Weekly Review</b> every Sunday. Do not skip the speaking box.</li>
+      <li><b>Log every mock exam</b> in the Mock Exam Log.</li>
+      <li><b>Run the Flashcard Drill</b> daily — it shuffles every word on this page.</li>
+      <li><b>Commit the page</b> to git after each review. Your history is your progress record.</li>
+    </ol>
+    <p class="muted">All checkboxes and logs are saved in your browser's localStorage. Nothing is sent anywhere.</p>
+  </div>
+
+  <div class="card">
+    <h2>The Non-Negotiables</h2>
+    <ul>
+      <li><b>Speak in Week 1.</b> Record yourself for 30 seconds. Fluency is a motor skill, not a knowledge base.</li>
+      <li><b>Get writing corrected.</b> Every B1 writing task must be reviewed by a tutor, a tandem partner, or a strict AI prompt.</li>
+      <li><b>Do not skip grammar foundations.</b> B1 exam texts assume you own the cases, conjugation, and clause structure.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Time Commitment</h2>
+    <table>
+      <thead><tr><th>Phase</th><th>Months</th><th>Daily Study</th><th>Weekly Speaking</th></tr></thead>
+      <tbody>
+        <tr><td>A1</td><td>1–3</td><td>45 min</td><td>1 × 30 min</td></tr>
+        <tr><td>A2</td><td>4–8</td><td>45–60 min</td><td>1 × 30 min</td></tr>
+        <tr><td>B1</td><td>9–12</td><td>60 min</td><td>2 × 30 min</td></tr>
+      </tbody>
+    </table>
+    <div class="tip"><b>Reality check:</b> The Goethe-Institut estimates 350–650 lessons from beginner to B1. At one hour a day, that is roughly one year. Daily, short sessions beat weekend cramming.</div>
+  </div>
 </section>
 
-<!-- TAB 2: SENTENCE BUILDER (WORD ORDER TRAINER) -->
-<section id="builder" class="panel">
+<!-- A1 -->
+<section id="a1">
+  <h2>Phase 1 — A1 Foundations (Months 1–3)</h2>
+  <p class="subtitle">Goal: build the grammatical skeleton and survive everyday situations. Target: 800 active words.</p>
+
   <div class="card">
-    <span class="badge">WORD ORDER & SYNTAX DRILL</span>
-    <h2>Build the German Sentence</h2>
-    <p id="builder-en" style="color:var(--accent); font-weight:600;"></p>
-    <p id="builder-hint" style="font-size:0.84rem; color:var(--muted);"></p>
-    <div class="answer-zone" id="answer-zone"></div>
-    <div class="word-bank" id="word-bank"></div>
-    <div id="builder-feedback" class="feedback"></div>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
-      <button class="btn btn-outline" onclick="resetBuilder()">Clear Words</button>
-      <button class="btn btn-primary" onclick="checkBuilder()">Check Sentence</button>
+    <h3>Grammar Checklist</h3>
+    <ul class="checklist">
+      <li><label class="check"><input type="checkbox"><span>Noun gender and definite/indefinite articles</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Nominative and Accusative cases</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Present tense conjugation (regular, irregular, <i>sein</i>, <i>haben</i>)</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Verb-second word order in main clauses</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Yes/No questions and W-questions</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Negation with <i>nicht</i> and <i>kein</i></span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Plural forms of nouns</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Modal verbs (<i>können, müssen, wollen, dürfen</i>)</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Dative case (introduction: <i>mir, dir, ihm, ihr</i>)</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Possessive articles in Nominative and Accusative</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Prepositions of time and place (<i>in, an, auf, um, am</i>)</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Imperative (informal and formal)</span></label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>12-Week Focus Map</h3>
+    <table>
+      <thead><tr><th>Week</th><th>Grammar Focus</th><th>Vocabulary Theme</th><th>Output Task</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Alphabet, sounds, <i>sein</i></td><td>Greetings, countries</td><td>Record a 30-sec self-intro</td></tr>
+        <tr><td>2</td><td>Regular present tense</td><td>Family, numbers 1–100</td><td>Write 5 sentences about family</td></tr>
+        <tr><td>3</td><td>Noun gender, articles</td><td>Food and drink</td><td>Label 10 kitchen items in German</td></tr>
+        <tr><td>4</td><td>Accusative case</td><td>Shopping, prices</td><td>Write a simple shopping list</td></tr>
+        <tr><td>5</td><td><i>haben</i>, <i>es gibt</i></td><td>Home and furniture</td><td>Describe your room in 4 sentences</td></tr>
+        <tr><td>6</td><td>W-questions</td><td>Daily routine, time</td><td>Write your daily schedule</td></tr>
+        <tr><td>7</td><td>Modal verbs</td><td>Hobbies, free time</td><td>Write what you can/cannot do</td></tr>
+        <tr><td>8</td><td>Separable verbs</td><td>Transport, directions</td><td>Write directions to the station</td></tr>
+        <tr><td>9</td><td>Dative (intro)</td><td>People, relationships</td><td>Write 3 sentences with <i>mir/dir</i></td></tr>
+        <tr><td>10</td><td>Possessives</td><td>Body, health</td><td>Describe a minor ailment</td></tr>
+        <tr><td>11</td><td>Perfect tense (intro)</td><td>Weekend activities</td><td>Write 5 sentences about last weekend</td></tr>
+        <tr><td>12</td><td>Review + mini-test</td><td>All A1 themes</td><td>10-min self-recorded monologue</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Pronunciation Drills (daily, 5 min)</h3>
+    <ul>
+      <li><b>Umlauts:</b> <i>ä</i> (like <i>e</i> in "bed"), <i>ö</i> (lips round, say <i>e</i>), <i>ü</i> (lips round, say <i>ee</i>)</li>
+      <li><b>ch:</b> soft after <i>i/e</i> (like <i>h</i> in "hue"), hard after <i>a/o/u</i> (like <i>ch</i> in "loch")</li>
+      <li><b>r:</b> gargle at the back of the throat, not rolled like Spanish</li>
+      <li><b>Final devoicing:</b> <i>Tag</i> sounds like "tak", <i>und</i> like "unt"</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Exit Criteria for A1</h3>
+    <p>You can introduce yourself, ask simple personal questions, order food, ask prices, understand basic directions, write a short correct present-tense sentence, and pass a self-made A1 mini-test.</p>
+  </div>
+</section>
+
+<!-- A2 -->
+<section id="a2">
+  <h2>Phase 2 — A2 Expansion (Months 4–8)</h2>
+  <p class="subtitle">Goal: connect sentences, narrate past events, and handle routine transactions. Target: 1,500 active words.</p>
+
+  <div class="card">
+    <h3>Grammar Checklist</h3>
+    <ul class="checklist">
+      <li><label class="check"><input type="checkbox"><span>Perfect tense (<i>Perfekt</i>) with <i>haben</i> and <i>sein</i></span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Simple past (<i>Präteritum</i>) of <i>sein</i>, <i>haben</i>, modal verbs</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Dative case fully (verbs with dative, dative prepositions)</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Two-way prepositions (<i>Wechselpräpositionen</i>)</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Subordinate clauses with <i>weil, dass, wenn, ob</i></span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Comparative and superlative adjectives</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Reflexive verbs and reflexive pronouns</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Future tense with <i>werden</i> + infinitive</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Relative clauses (introduction)</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Genitive case (recognition and basic production)</span></label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Weekly Rhythm (20 Weeks)</h3>
+    <table>
+      <thead><tr><th>Day</th><th>Task</th></tr></thead>
+      <tbody>
+        <tr><td>Mon</td><td>Vocabulary (15 new words) + 1 grammar exercise</td></tr>
+        <tr><td>Tue</td><td>Listening (10 min podcast) + transcript reading</td></tr>
+        <tr><td>Wed</td><td>Writing (5–8 sentences, past tense)</td></tr>
+        <tr><td>Thu</td><td>Vocabulary review + 1 grammar exercise</td></tr>
+        <tr><td>Fri</td><td>Speaking (record 2 min on a weekly topic)</td></tr>
+        <tr><td>Sat</td><td>Reading (short article, underline unknown words)</td></tr>
+        <tr><td>Sun</td><td>Review week: redo missed exercises, update word list</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Weekly Topics (rotate every 2 weeks)</h3>
+    <p>Work and professions · Health and doctor visits · Travel and booking · Housing and neighborhood · Media and technology · Environment and weather · Celebrations and traditions · Shopping and services · Education and learning · Feelings and opinions</p>
+  </div>
+
+  <div class="card">
+    <h3>Exit Criteria for A2</h3>
+    <p>You can tell a simple story in the past tense, understand the main points of a short clear article, write a personal email of 60–80 words, and pass a self-made A2 mini-test covering <i>Perfekt</i>, dative, and subordinate clauses.</p>
+  </div>
+</section>
+
+<!-- B1 -->
+<section id="b1">
+  <h2>Phase 3 — B1 Independence &amp; Exam Mastery (Months 9–12)</h2>
+  <p class="subtitle">Goal: express opinions, justify positions, and execute all four Goethe B1 modules under time pressure. Target: 2,400 active words.</p>
+
+  <div class="card">
+    <h3>B1 Grammar Priorities</h3>
+    <ul class="checklist">
+      <li><label class="check"><input type="checkbox"><span>Passive voice (<i>werden</i> + past participle)</span></label></li>
+      <li><label class="check"><input type="checkbox"><span><i>Konjunktiv II</i> for polite requests and hypotheticals</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Relative clauses with prepositions</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Connectors: <i>trotzdem, deshalb, einerseits … andererseits, obwohl, während</i></span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Genitive prepositions (<i>wegen, trotz, während</i>)</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Infinitive clauses with <i>zu, um … zu, ohne … zu</i></span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Adjective declension (all cases, with and without articles)</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Temporal clauses: <i>als, wenn, nachdem, bevor, seit</i></span></label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Exam Module Breakdown</h3>
+    <h4 style="margin:14px 0 8px;font-size:14px;">Lesen (65 min)</h4>
+    <table>
+      <thead><tr><th>Part</th><th>Task</th><th>Strategy</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Match headlines to short texts</td><td>Skim for topic; do not read every word</td></tr>
+        <tr><td>2</td><td>Multiple choice on long article</td><td>Read questions first, then scan</td></tr>
+        <tr><td>3</td><td>Match advertisements to situations</td><td>Identify keywords; ignore distractors</td></tr>
+        <tr><td>4</td><td>Opinion texts: who agrees?</td><td>Track each person's position</td></tr>
+        <tr><td>5</td><td>Instructions and rules</td><td>Look for <i>müssen, dürfen, nicht</i></td></tr>
+      </tbody>
+    </table>
+    <h4 style="margin:14px 0 8px;font-size:14px;">Hören (40 min)</h4>
+    <table>
+      <thead><tr><th>Part</th><th>Task</th><th>Strategy</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Short announcements</td><td>Predict context from the question</td></tr>
+        <tr><td>2</td><td>Monologue (radio)</td><td>Take notes on names, numbers, reasons</td></tr>
+        <tr><td>3</td><td>Conversation</td><td>Listen for agreement/disagreement</td></tr>
+        <tr><td>4</td><td>Interview</td><td>Track speaker turns; answer in order</td></tr>
+      </tbody>
+    </table>
+    <h4 style="margin:14px 0 8px;font-size:14px;">Schreiben (60 min)</h4>
+    <table>
+      <thead><tr><th>Task</th><th>Format</th><th>Length</th><th>Time</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Informal email to a friend</td><td>80–100 words</td><td>15 min</td></tr>
+        <tr><td>2</td><td>Formal email/letter</td><td>80–100 words</td><td>15 min</td></tr>
+        <tr><td>3</td><td>Opinion post on a forum</td><td>100–120 words</td><td>30 min</td></tr>
+      </tbody>
+    </table>
+    <div class="tip"><b>Formula for the opinion post:</b> (1) state opinion, (2) give one reason, (3) give a personal example, (4) acknowledge the other side, (5) restate your position.</div>
+    <h4 style="margin:14px 0 8px;font-size:14px;">Sprechen (ca. 15 min, paired)</h4>
+    <table>
+      <thead><tr><th>Part</th><th>Task</th><th>Strategy</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Introduce yourself and ask partner questions</td><td>Prepare 5 personal topics</td></tr>
+        <tr><td>2</td><td>Present a topic (picture or keyword)</td><td>Structure: what, why, example, opinion</td></tr>
+        <tr><td>3</td><td>Plan something with your partner</td><td>Suggest, agree, disagree, compromise</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>12-Week Exam Sprint</h3>
+    <table>
+      <thead><tr><th>Week</th><th>Focus</th><th>Mock Exam?</th></tr></thead>
+      <tbody>
+        <tr><td>1–2</td><td>Passive voice + Lesen Teil 1–2</td><td>No</td></tr>
+        <tr><td>3–4</td><td>Konjunktiv II + Hören Teil 1–2</td><td>Yes (Lesen + Hören only)</td></tr>
+        <tr><td>5–6</td><td>Connectors + Schreiben Task 1</td><td>Yes (Schreiben Task 1)</td></tr>
+        <tr><td>7–8</td><td>Relative clauses + Sprechen Teil 1–2</td><td>Yes (full Sprechen)</td></tr>
+        <tr><td>9–10</td><td>Genitive + full Lesen/Hören mock</td><td>Yes (full exam, timed)</td></tr>
+        <tr><td>11</td><td>Weakness repair</td><td>Redo worst module</td></tr>
+        <tr><td>12</td><td>Full mock exam under real conditions</td><td>Yes (all four modules)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Exit Criteria for B1</h3>
+    <p>You can understand the main points of clear standard speech on familiar topics, deal with most travel situations, write connected text on personal-interest topics, describe experiences and ambitions with brief reasons, and <b>score ≥60% on an official Goethe B1 mock exam</b> in all four modules.</p>
+  </div>
+</section>
+
+<!-- WEEKLY ENGINE -->
+<section id="weekly">
+  <h2>Weekly Engine</h2>
+  <p class="subtitle">Copy this template every week. The discipline is in the filling, not the reading.</p>
+
+  <div class="card">
+    <h3>Weekly Template</h3>
+    <div class="codewrap">
+      <pre id="weekly-template"># Week [N] — [Date Range]
+
+## Phase: [A1 / A2 / B1]
+
+## This Week's Grammar Focus
+- [ ] Topic:
+- [ ] Exercise completed:
+- [ ] Three self-written sentences using the rule:
+  1.
+  2.
+  3.
+
+## Vocabulary Target
+- New words this week: [target: 15–20]
+- Anki/Quizlet drill: [ ] Mon [ ] Tue [ ] Wed [ ] Thu [ ] Fri [ ] Sat [ ] Sun
+
+## Listening
+- Audio source:
+- Gist understood? [ ] Yes [ ] No
+- Detail understood? [ ] Yes [ ] No
+- New words heard:
+
+## Writing (one task this week)
+- Prompt:
+- Word count:
+- Correction received from:
+- Top 3 mistakes:
+  1.
+  2.
+  3.
+
+## Speaking (non-negotiable)
+- Recording length: [target: 2–3 min]
+- Prompt:
+- Self-critique: fluency / pronunciation / grammar
+- Partner or tutor feedback:
+
+## Weekly Review
+- What was easy?
+- What was hard?
+- What will I change next week?
+- Am I on track for my phase exit date? [ ] Yes [ ] No</pre>
+      <div class="code-actions"><button onclick="copyBlock('weekly-template')">Copy</button><button onclick="downloadBlock('weekly-template','week_template.md')">Download</button></div>
     </div>
-    <button class="btn btn-outline" id="next-sentence-btn" style="display:none;" onclick="loadBuilder()">Next Sentence →</button>
+  </div>
+
+  <div class="card">
+    <h3>Week 1 — Worked Example</h3>
+    <div class="codewrap">
+      <pre id="weekly-example"># Week 1 — Example (A1)
+
+## Grammar Focus
+- [x] Alphabet and sounds
+- [x] sein (to be) conjugation
+- [x] Three self-written sentences:
+  1. Ich bin Student.
+  2. Du bist aus Uganda.
+  3. Er ist müde.
+
+## Vocabulary
+- 20 words: greetings, countries, numbers 1–20
+- Drill: Mon ✓ Tue ✓ Wed ✓ Thu ✓ Fri ✓ Sat ✓ Sun ✓
+
+## Listening
+- Source: Coffee Break German Lesson 1
+- Gist: ✓
+- Detail: ✗ (missed numbers 13–19)
+- New words: die Zahl, wie viele
+
+## Writing
+- Prompt: Write 5 sentences introducing yourself.
+- Word count: 28
+- Correction received from: AI tutor prompt
+- Mistakes:
+  1. Forgot verb-second: wrote "Ich bin aus Uganda kommen" ✗
+  2. Used "sie" for a male person (should be "er")
+  3. Missing umlaut in "müde"
+
+## Speaking
+- Recording: 45 seconds (target was 30)
+- Prompt: Introduce yourself (name, country, job, hobby)
+- Self-critique: pronunciation of "ch" in "ich" is too harsh
+- Tutor feedback: "Good rhythm, slow down on numbers."
+
+## Review
+- Easy: greetings
+- Hard: numbers above 12
+- Change: add 5 min of number drilling daily
+- On track: ✓</pre>
+      <div class="code-actions"><button onclick="copyBlock('weekly-example')">Copy</button></div>
+    </div>
   </div>
 </section>
 
-<!-- TAB 3: GOETHE B1 READING COMPREHENSION -->
-<section id="reading" class="panel">
+<!-- EXAM GUIDE -->
+<section id="exam">
+  <h2>Exam Guide</h2>
   <div class="card">
-    <span class="badge" id="read-tag">GOETHE B1 LESEN PRACTICE</span>
-    <h2 id="read-title"></h2>
-    <button class="btn btn-outline btn-sm" onclick="speakText(document.getElementById('read-passage').innerText)">🔊 Listen to Text</button>
-    <div class="rule-box" id="read-passage" style="margin-top:10px; line-height:1.65;"></div>
-    <h3 id="read-question"></h3>
-    <div id="read-options"></div>
-    <div id="read-feedback" class="feedback"></div>
-    <button class="btn btn-primary" onclick="loadReading()">Next Reading Passage →</button>
+    <h3>Exam Format Overview</h3>
+    <table>
+      <thead><tr><th>Module</th><th>Time</th><th>Parts</th><th>Weight</th></tr></thead>
+      <tbody>
+        <tr><td>Lesen</td><td>65 min</td><td>5</td><td>25%</td></tr>
+        <tr><td>Hören</td><td>40 min</td><td>4</td><td>25%</td></tr>
+        <tr><td>Schreiben</td><td>60 min</td><td>3</td><td>25%</td></tr>
+        <tr><td>Sprechen</td><td>15 min</td><td>3</td><td>25%</td></tr>
+      </tbody>
+    </table>
+    <div class="warn"><b>Pass mark:</b> 60% in each module. You must pass all four individually; a strong Lesen score cannot compensate for a failed Sprechen.</div>
+  </div>
+
+  <div class="card">
+    <h3>Official Materials (non-negotiable)</h3>
+    <p>Download the official Goethe B1 <b>Modellsatz</b> and <b>Übungssatz</b> from the Goethe-Institut website. Use one early to diagnose weaknesses and save one for the final timed mock.</p>
+  </div>
+
+  <div class="card">
+    <h3>Diagnostic Protocol (Week 1 of B1 phase)</h3>
+    <ol>
+      <li>Take the Lesen and Hören sections of a mock exam <b>without preparation</b>.</li>
+      <li>Score yourself honestly.</li>
+      <li>Identify your weakest part in each module.</li>
+      <li>Allocate 60% of your study time to those weak parts for the first four weeks.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Writing Correction Checklist</h3>
+    <ul class="checklist">
+      <li><label class="check"><input type="checkbox"><span>Task completion (addressed all points?)</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Connectors (sentences linked, not listed?)</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Verb position in subordinate clauses</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Case endings after prepositions</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Register (formal vs informal)</span></label></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Speaking Practice Prompts</h3>
+    <p>Record yourself answering these, then listen back:</p>
+    <ol>
+      <li><i>Stellen Sie sich vor.</i> (Name, origin, job, hobby, why you are learning German.)</li>
+      <li><i>Was machen Sie in Ihrer Freizeit? Warum?</i></li>
+      <li><i>Beschreiben Sie ein Bild.</i> (Use a random photo; describe people, place, action, opinion.)</li>
+      <li><i>Planen Sie mit Ihrem Partner eine Party.</i> (Suggest, agree, compromise.)</li>
+    </ol>
   </div>
 </section>
 
-<!-- TAB 4: CONTEXT VOCABULARY + AUDIO -->
-<section id="vocab" class="panel">
+<!-- MOCK LOG -->
+<section id="mocklog">
+  <h2>Mock Exam Log</h2>
+  <p class="subtitle">Log every timed mock here. Stored in your browser — export at any time.</p>
+
   <div class="card">
-    <span class="badge" id="vocab-cat">B1 CONNECTOR</span>
-    <h2>Learn Words in Real Sentences</h2>
-    <div class="flashcard">
-      <div id="vocab-de" style="font-size:1.4rem; font-weight:700; margin-bottom:8px;"></div>
-      <button class="btn btn-outline btn-sm" onclick="speakVocab()">🔊 Hear Pronunciation</button>
-      <div id="vocab-back" style="display:none; margin-top:14px;">
-        <div id="vocab-en" style="color:var(--green); font-size:1.1rem; font-weight:700;"></div>
-        <div id="vocab-ex" style="color:#cbd5e1; font-size:0.92rem; margin-top:6px;"></div>
-        <div id="vocab-ex-en" style="color:var(--muted); font-size:0.84rem; font-style:italic;"></div>
+    <div class="form-grid">
+      <div class="field"><label>Date</label><input type="date" id="mock-date"></div>
+      <div class="field"><label>Module</label>
+        <select id="mock-module"><option>Lesen</option><option>Hören</option><option>Schreiben</option><option>Sprechen</option><option>Full Mock</option></select>
+      </div>
+      <div class="field"><label>Score (%)</label><input type="number" id="mock-score" min="0" max="100" placeholder="e.g. 72"></div>
+      <div class="field"><label>Weakest Part</label><input type="text" id="mock-weak" placeholder="e.g. Lesen Teil 3"></div>
+      <div class="field full"><label>Action Taken</label><input type="text" id="mock-action" placeholder="e.g. 30 min daily skimming practice"></div>
+    </div>
+    <div class="drill-bar" style="justify-content:flex-start; margin-top:16px;">
+      <button class="btn" onclick="addMock()">Add Entry</button>
+      <button class="btn secondary" onclick="exportMock()">Export as Markdown</button>
+    </div>
+    <div id="mock-list" style="margin-top:20px;"></div>
+  </div>
+</section>
+
+<!-- VOCAB -->
+<section id="vocab">
+  <h2>Vocabulary — A1 Starter Set</h2>
+  <p class="subtitle">Seed list for Phase 1. Add new words to <code>VOCAB</code> in the page source to grow the drill.</p>
+
+  <div class="card">
+    <h3>Greetings &amp; Introductions</h3>
+    <table>
+      <thead><tr><th>German</th><th>English</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Hallo</td><td>Hello</td><td>Hallo, ich bin Anna.</td></tr>
+        <tr><td>Guten Morgen</td><td>Good morning</td><td>Guten Morgen, Herr Müller.</td></tr>
+        <tr><td>Guten Tag</td><td>Good day</td><td>Guten Tag, wie geht es Ihnen?</td></tr>
+        <tr><td>Guten Abend</td><td>Good evening</td><td>Guten Abend, Frau Schmidt.</td></tr>
+        <tr><td>Tschüss</td><td>Bye</td><td>Tschüss, bis morgen!</td></tr>
+        <tr><td>Auf Wiedersehen</td><td>Goodbye</td><td>Auf Wiedersehen, Herr Weber.</td></tr>
+        <tr><td>der Name</td><td>name</td><td>Mein Name ist Leo.</td></tr>
+        <tr><td>kommen aus</td><td>come from</td><td>Ich komme aus Uganda.</td></tr>
+        <tr><td>wohnen in</td><td>live in</td><td>Ich wohne in Kampala.</td></tr>
+        <tr><td>sprechen</td><td>speak</td><td>Ich spreche Englisch.</td></tr>
+        <tr><td>lernen</td><td>learn</td><td>Ich lerne Deutsch.</td></tr>
+        <tr><td>heißen</td><td>to be called</td><td>Wie heißen Sie?</td></tr>
+        <tr><td>die Sprache</td><td>language</td><td>Deutsch ist eine schöne Sprache.</td></tr>
+        <tr><td>das Land</td><td>country</td><td>Deutschland ist ein Land in Europa.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Numbers 1–12, 20, 100</h3>
+    <table>
+      <thead><tr><th>German</th><th>English</th></tr></thead>
+      <tbody>
+        <tr><td>eins</td><td>one</td></tr><tr><td>zwei</td><td>two</td></tr>
+        <tr><td>drei</td><td>three</td></tr><tr><td>vier</td><td>four</td></tr>
+        <tr><td>fünf</td><td>five</td></tr><tr><td>sechs</td><td>six</td></tr>
+        <tr><td>sieben</td><td>seven</td></tr><tr><td>acht</td><td>eight</td></tr>
+        <tr><td>neun</td><td>nine</td></tr><tr><td>zehn</td><td>ten</td></tr>
+        <tr><td>elf</td><td>eleven</td></tr><tr><td>zwölf</td><td>twelve</td></tr>
+        <tr><td>zwanzig</td><td>twenty</td></tr><tr><td>hundert</td><td>hundred</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Food &amp; Drink</h3>
+    <table>
+      <thead><tr><th>German</th><th>English</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>das Wasser</td><td>water</td><td>Ich möchte Wasser, bitte.</td></tr>
+        <tr><td>das Brot</td><td>bread</td><td>Das Brot ist frisch.</td></tr>
+        <tr><td>der Apfel</td><td>apple</td><td>Der Apfel ist rot.</td></tr>
+        <tr><td>trinken</td><td>drink</td><td>Ich trinke Kaffee.</td></tr>
+        <tr><td>essen</td><td>eat</td><td>Ich esse Reis.</td></tr>
+        <tr><td>die Rechnung</td><td>bill</td><td>Die Rechnung, bitte.</td></tr>
+        <tr><td>der Kaffee</td><td>coffee</td><td>Ich trinke Kaffee am Morgen.</td></tr>
+        <tr><td>das Frühstück</td><td>breakfast</td><td>Das Frühstück ist um acht.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Family</h3>
+    <table>
+      <thead><tr><th>German</th><th>English</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>die Familie</td><td>family</td><td>Meine Familie ist klein.</td></tr>
+        <tr><td>die Mutter</td><td>mother</td><td>Meine Mutter heißt Maria.</td></tr>
+        <tr><td>der Vater</td><td>father</td><td>Mein Vater arbeitet viel.</td></tr>
+        <tr><td>das Kind</td><td>child</td><td>Das Kind spielt.</td></tr>
+        <tr><td>die Schwester</td><td>sister</td><td>Ich habe eine Schwester.</td></tr>
+        <tr><td>der Bruder</td><td>brother</td><td>Mein Bruder ist zehn.</td></tr>
+        <tr><td>die Eltern</td><td>parents</td><td>Meine Eltern wohnen in Berlin.</td></tr>
+        <tr><td>der Sohn</td><td>son</td><td>Mein Sohn ist fünf.</td></tr>
+        <tr><td>die Tochter</td><td>daughter</td><td>Meine Tochter lernt Englisch.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- DRILL -->
+<section id="drill">
+  <h2>Flashcard Drill</h2>
+  <p class="subtitle">Shuffles every word on this page. Click reveal, then mark honestly. Sessions are not saved — daily practice is the point.</p>
+
+  <div class="card">
+    <div id="drill-start">
+      <p style="text-align:center; color:var(--muted);">Ready to drill <b id="vocab-count">0</b> cards.</p>
+      <div class="drill-bar"><button class="btn" onclick="startDrill()">Start Session</button></div>
+    </div>
+
+    <div id="drill-card" class="hidden">
+      <div class="flashcard">
+        <div class="front" id="card-front"></div>
+        <div id="card-answer" class="hidden"></div>
+      </div>
+      <div class="drill-bar" id="reveal-row">
+        <button class="btn" onclick="revealAnswer()">Show Answer</button>
+      </div>
+      <div class="drill-bar hidden" id="rate-row">
+        <button class="btn" style="background:#2e7d32;" onclick="rateCard(true)">Got it ✓</button>
+        <button class="btn" style="background:#8b0a1f;" onclick="rateCard(false)">Missed ✗</button>
+      </div>
+      <div class="drill-progress" id="drill-progress"></div>
+    </div>
+
+    <div id="drill-summary" class="hidden" style="text-align:center;">
+      <h3 style="font-size:20px; margin-bottom:8px;">Session Complete</h3>
+      <p style="font-size:16px;" id="summary-text"></p>
+      <div class="drill-bar"><button class="btn" onclick="startDrill()">Drill Again</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEW -->
+<section id="review">
+  <h2>Weekly Review</h2>
+  <p class="subtitle">Fill this in every Sunday. Saved to your browser. Export the full log whenever you like.</p>
+
+  <div class="card">
+    <div class="form-grid">
+      <div class="field"><label>Week Number</label><input type="number" id="rv-week" min="1" placeholder="e.g. 1"></div>
+      <div class="field"><label>Phase</label>
+        <select id="rv-phase"><option>A1</option><option>A2</option><option>B1</option></select>
+      </div>
+      <div class="field full"><label>Grammar topic &amp; 3 sentences</label><textarea id="rv-grammar" placeholder="Topic: ...&#10;1. ...&#10;2. ...&#10;3. ..."></textarea></div>
+      <div class="field"><label>New words drilled</label><input type="number" id="rv-vocab" min="0" placeholder="e.g. 20"></div>
+      <div class="field"><label>Audio listened to</label><input type="text" id="rv-listen" placeholder="e.g. Coffee Break German L1"></div>
+      <div class="field full"><label>Writing task &amp; who corrected it</label><textarea id="rv-write" placeholder="Prompt: ... / Corrected by: ..."></textarea></div>
+      <div class="field full"><label>Speaking recording (length + prompt)</label><textarea id="rv-speak" placeholder="2 min — Introduce yourself"></textarea></div>
+      <div class="field"><label>What felt easy?</label><input type="text" id="rv-easy"></div>
+      <div class="field"><label>What felt hard?</label><input type="text" id="rv-hard"></div>
+      <div class="field full"><label>What will you change next week?</label><input type="text" id="rv-change"></div>
+    </div>
+    <div class="drill-bar" style="justify-content:flex-start; margin-top:16px;">
+      <button class="btn" onclick="saveReview()">Save Review</button>
+      <button class="btn secondary" onclick="exportReviews()">Export as Markdown</button>
+      <button class="btn secondary" onclick="clearReviews()">Clear All</button>
+    </div>
+    <div id="review-list" style="margin-top:20px;"></div>
+  </div>
+</section>
+
+<!-- SCRIPTS -->
+<section id="scripts">
+  <h2>Python Scripts</h2>
+  <p class="subtitle">Optional command-line companions. Download them, drop them into a <code>scripts/</code> folder, and run locally.</p>
+
+  <div class="card">
+    <h3>flashcard_drill.py</h3>
+    <p class="muted">Reads any markdown file with <code>| German | English | Example |</code> tables and drills you on the terminal.</p>
+    <div class="codewrap">
+      <pre id="script-flash">#!/usr/bin/env python3
+"""Terminal flashcard drill. Usage:
+    python3 scripts/flashcard_drill.py vocabulary/starter_800_a1.md
+"""
+import random, sys
+from pathlib import Path
+
+
+def parse_vocab(path):
+    cards = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if len(cells) < 2:
+            continue
+        if cells[0].lower() == "german" or set(cells[0]) <= {"-", ":"}:
+            continue
+        german, english = cells[0], cells[1]
+        example = cells[2] if len(cells) > 2 else ""
+        if german and english:
+            cards.append({"german": german, "english": english, "example": example})
+    return cards
+
+
+def drill(cards):
+    random.shuffle(cards)
+    print(f"Loaded {len(cards)} cards. Type 'q' to quit.\n")
+    correct = attempted = 0
+    for card in cards:
+        print(f"German:   {card['german']}")
+        input("Press Enter to reveal...")
+        print(f"English:  {card['english']}")
+        if card["example"]:
+            print(f"Example:  {card['example']}")
+        answer = input("Did you know it? (y/n/q): ").strip().lower()
+        if answer == "q":
+            break
+        attempted += 1
+        if answer == "y":
+            correct += 1
+        print("-" * 40)
+    if attempted:
+        pct = correct / attempted * 100
+        print(f"\nSession: {correct}/{attempted} correct ({pct:.0f}%)")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        print("Usage: python3 scripts/flashcard_drill.py <vocab.md>")
+        sys.exit(1)
+    path = Path(sys.argv[1])
+    if not path.exists():
+        print(f"File not found: {path}")
+        sys.exit(1)
+    cards = parse_vocab(path)
+    if not cards:
+        print("No vocabulary cards found.")
+        sys.exit(1)
+    drill(cards)</pre>
+      <div class="code-actions">
+        <button onclick="copyBlock('script-flash')">Copy</button>
+        <button onclick="downloadBlock('script-flash','flashcard_drill.py')">Download</button>
       </div>
     </div>
-    <button class="btn btn-primary" id="vocab-reveal" onclick="revealVocab()">Reveal Meaning & Usage</button>
-    <div id="vocab-grade" style="display:none; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
-      <button class="btn btn-red" onclick="gradeVocab(false)">Practice Again</button>
-      <button class="btn btn-green" onclick="gradeVocab(true)">I Know This (+10 XP)</button>
+  </div>
+
+  <div class="card">
+    <h3>weekly_review.py</h3>
+    <p class="muted">Prompts you through the weekly review and appends it to <code>weekly_reviews.md</code>.</p>
+    <div class="codewrap">
+      <pre id="script-review">#!/usr/bin/env python3
+"""Prompted weekly review logger. Appends to weekly_reviews.md."""
+from datetime import date
+from pathlib import Path
+
+LOG = Path("weekly_reviews.md")
+
+QUESTIONS = [
+    ("grammar",   "Which grammar topic did you study, and can you write 3 correct sentences?"),
+    ("vocab",     "How many new words did you drill this week?"),
+    ("listening", "What audio did you listen to, and what was the main idea?"),
+    ("writing",   "What did you write, and who corrected it?"),
+    ("speaking",  "How long did you record yourself, and what was the prompt?"),
+    ("easy",      "What felt easy this week?"),
+    ("hard",      "What felt hard this week?"),
+    ("change",    "What will you change next week?"),
+]
+
+
+def main():
+    entries = {"date": date.today().isoformat()}
+    print("Weekly Review\n" + "=" * 40)
+    for key, q in QUESTIONS:
+        print(f"\n{q}")
+        entries[key] = input("> ").strip()
+
+    lines = [f"\n## Week of {entries['date']}\n"]
+    for key, q in QUESTIONS:
+        lines.append(f"**{q}**\n{entries[key]}\n")
+
+    header = "# Weekly Reviews\n" if not LOG.exists() else ""
+    LOG.open("a", encoding="utf-8").write(header + "\n".join(lines))
+    print(f"\nSaved to {LOG.resolve()}")
+
+
+if __name__ == "__main__":
+    main()</pre>
+      <div class="code-actions">
+        <button onclick="copyBlock('script-review')">Copy</button>
+        <button onclick="downloadBlock('script-review','weekly_review.py')">Download</button>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- TAB 5: GOETHE EXAM WRITING & SPEAKING LAB -->
-<section id="exam" class="panel">
-  <div class="card">
-    <span class="badge">SCHREIBEN & SPRECHEN LAB</span>
-    <h2>Goethe B1 Prompt & High-Scoring Templates</h2>
-    <p id="exam-prompt" style="color:#fff; font-weight:600;"></p>
-    <button class="btn btn-outline btn-sm" onclick="newExamPrompt()">🔄 Switch Prompt</button>
+</main>
+</div>
+
+<script>
+/* ---------- THEME ---------- */
+const root = document.documentElement;
+root.dataset.theme = localStorage.getItem('theme') || 'light';
+document.getElementById('theme-toggle').textContent = root.dataset.theme === 'dark' ? '☀️' : '🌙';
+document.getElementById('theme-toggle').addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+  localStorage.setItem('theme', root.dataset.theme);
+  document.getElementById('theme-toggle').textContent = root.dataset.theme === 'dark' ? '☀️' : '🌙';
+});
+
+/* ---------- CHECKBOX PERSISTENCE ---------- */
+const PROGRESS_KEY = 'goethe-b1-progress';
+let progress = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}');
+const boxes = document.querySelectorAll('main input[type="checkbox"]');
+boxes.forEach((cb, i) => {
+  const section = cb.closest('section').id;
+  const key = section + '-' + i;
+  cb.dataset.key = key;
+  cb.checked = !!progress[key];
+  cb.addEventListener('change', () => {
+    progress[key] = cb.checked;
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
+    updateProgress();
+  });
+});
+function updateProgress() {
+  const total = boxes.length;
+  const done = document.querySelectorAll('main input[type="checkbox"]:checked').length;
+  const pct = total ? Math.round(done / total * 100) : 0;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = pct + '% (' + done + '/' + total + ')';
+}
+updateProgress();
+
+document.getElementById('reset-btn').addEventListener('click', () => {
+  if (!confirm('Reset all checkboxes, reviews, and mock logs? This cannot be undone.')) return;
+  localStorage.removeItem(PROGRESS_KEY);
+  localStorage.removeItem('goethe-b1-reviews');
+  localStorage.removeItem('goethe-b1-mocks');
+  location.reload();
+});
+
+/* ---------- NAV HIGHLIGHT ---------- */
+const navLinks = document.querySelectorAll('#nav a');
+const sections = document.querySelectorAll('main section');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+}, { passive: true });
+
+/* ---------- CODE COPY / DOWNLOAD ---------- */
+function copyBlock(id) {
+  const text = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btns = document.querySelectorAll('.code-actions button');
+    // brief visual feedback via generic toast
+    toast('Copied to clipboard');
+  }).catch(() => toast('Copy failed — select manually'));
+}
+function downloadBlock(id, filename) {
+  const text = document.getElementById(id).textContent;
+  const blob = new Blob([text], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function toast(msg) {
+  const t = document.createElement('div');
+  t.textContent = msg;
+  t.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1a1a1f;color:#fff;padding:10px 18px;border-radius:8px;font-size:14px;z-index:999;box-shadow:0 4px 16px rgba(0,0,0,.3);';
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 1800);
+}
+
+/* ---------- VOCAB DRILL ---------- */
+const VOCAB = [
+  { de: 'Hallo', en: 'Hello', ex: 'Hallo, ich bin Anna.' },
+  { de: 'Guten Morgen', en: 'Good morning', ex: 'Guten Morgen, Herr Müller.' },
+  { de: 'Guten Tag', en: 'Good day', ex: 'Guten Tag, wie geht es Ihnen?' },
+  { de: 'Guten Abend', en: 'Good evening', ex: 'Guten Abend, Frau Schmidt.' },
+  { de: 'Tschüss', en: 'Bye', ex: 'Tschüss, bis morgen!' },
+  { de: 'Auf Wiedersehen', en: 'Goodbye', ex: 'Auf Wiedersehen, Herr Weber.' },
+  { de: 'der Name', en: 'name', ex: 'Mein Name ist Leo.' },
+  { de: 'kommen aus', en: 'come from', ex: 'Ich komme aus Uganda.' },
+  { de: 'wohnen in', en: 'live in', ex: 'Ich wohne in Kampala.' },
+  { de: 'sprechen', en: 'speak', ex: 'Ich spreche Englisch.' },
+  { de: 'lernen', en: 'learn', ex: 'Ich lerne Deutsch.' },
+  { de: 'heißen', en: 'to be called', ex: 'Wie heißen Sie?' },
+  { de: 'die Sprache', en: 'language', ex: 'Deutsch ist eine schöne Sprache.' },
+  { de: 'das Land', en: 'country', ex: 'Deutschland ist ein Land in Europa.' },
+  { de: 'eins', en: 'one', ex: '1' },
+  { de: 'zwei', en: 'two', ex: '2' },
+  { de: 'drei', en: 'three', ex: '3' },
+  { de: 'vier', en: 'four', ex: '4' },
+  { de: 'fünf', en: 'five', ex: '5' },
+  { de: 'sechs', en: 'six', ex: '6' },
+  { de: 'sieben', en: 'seven', ex: '7' },
+  { de: 'acht', en: 'eight', ex: '8' },
+  { de: 'neun', en: 'nine', ex: '9' },
+  { de: 'zehn', en: 'ten', ex: '10' },
+  { de: 'elf', en: 'eleven', ex: '11' },
+  { de: 'zwölf', en: 'twelve', ex: '12' },
+  { de: 'zwanzig', en: 'twenty', ex: '20' },
+  { de: 'hundert', en: 'hundred', ex: '100' },
+  { de: 'das Wasser', en: 'water', ex: 'Ich möchte Wasser, bitte.' },
+  { de: 'das Brot', en: 'bread', ex: 'Das Brot ist frisch.' },
+  { de: 'der Apfel', en: 'apple', ex: 'Der Apfel ist rot.' },
+  { de: 'trinken', en: 'drink', ex: 'Ich trinke Kaffee.' },
+  { de: 'essen', en: 'eat', ex: 'Ich esse Reis.' },
+  { de: 'die Rechnung', en: 'bill', ex: 'Die Rechnung, bitte.' },
+  { de: 'der Kaffee', en: 'coffee', ex: 'Ich trinke Kaffee am Morgen.' },
+  { de: 'das Frühstück', en: 'breakfast', ex: 'Das Frühstück ist um acht.' },
+  { de: 'die Familie', en: 'family', ex: 'Meine Familie ist klein.' },
+  { de: 'die Mutter', en: 'mother', ex: 'Meine Mutter heißt Maria.' },
+  { de: 'der Vater', en: 'father', ex: 'Mein Vater arbeitet viel.' },
+  { de: 'das Kind', en: 'child', ex: 'Das Kind spielt.' },
+  { de: 'die Schwester', en: 'sister', ex: 'Ich habe eine Schwester.' },
+  { de: 'der Bruder', en: 'brother', ex: 'Mein Bruder ist zehn.' },
+  { de: 'die Eltern', en: 'parents', ex: 'Meine Eltern wohnen in Berlin.' },
+  { de: 'der Sohn', en: 'son', ex: 'Mein Sohn ist fünf.' },
+  { de: 'die Tochter', en: 'daughter', ex: 'Meine Tochter lernt Englisch.' }
+];
+document.getElementById('vocab-count').textContent = VOCAB.length;
+
+let deck = [], deckIndex = 0, deckCorrect = 0;
+
+function startDrill() {
+  deck = [...VOCAB].sort(() => Math.random() - 0.5);
+  deckIndex = 0; deckCorrect = 0;
+  document.getElementById('drill-start').classList.add('hidden');
+  document.getElementById('drill-summary').classList.add('hidden');
+  document.getElementById('drill-card').classList.remove('hidden');
+  showCard();
+}
+function showCard() {
+  if (deckIndex >= deck.length) return showSummary();
+  const card = deck[deckIndex];
+  document.getElementById('card-front').textContent = card.de;
+  const ans = document.getElementById('card-answer');
+  ans.innerHTML = '<div class="answer-en">' + card.en + '</div>' +
+    (card.ex ? '<div class="answer-ex">' + card.ex + '</div>' : '');
+  ans.classList.add('hidden');
+  document.getElementById('reveal-row').classList.remove('hidden');
+  document.getElementById('rate-row').classList.add('hidden');
+  document.getElementById('drill-progress').textContent =
+    'Card ' + (deckIndex + 1) + ' of ' + deck.length + ' · Correct so far: ' + deckCorrect;
+}
+function revealAnswer() {
+  document.getElementById('card-answer').classList.remove('hidden');
+  document.getElementById('reveal-row').classList.add('hidden');
+  document.getElementById('rate-row').classList.remove('hidden');
+}
+function rateCard(known) {
+  if (known) deckCorrect++;
+  deckIndex++;
+  showCard();
+}
+function showSummary() {
+  document.getElementById('drill-card').classList.add('hidden');
+  document.getElementById('drill-summary').classList.remove('hidden');
+  const pct = Math.round(deckCorrect / deck.length * 100);
+  document.getElementById('summary-text').textContent =
+    deckCorrect + ' / ' + deck.length + ' correct (' + pct + '%). ' +
+    (pct >= 80 ? 'Excellent — raise the bar.' : 'Review the missed words before tomorrow.');
+}
+
+/* ---------- MOCK LOG ---------- */
+const MOCK_KEY = 'goethe-b1-mocks';
+function getMocks() { return JSON.parse(localStorage.getItem(MOCK_KEY) || '[]'); }
+function setMocks(arr) { localStorage.setItem(MOCK_KEY, JSON.stringify(arr)); renderMocks(); }
+
+function addMock() {
+  const entry = {
+    date: document.getElementById('mock-date').value || new Date().toISOString().slice(0,10),
+    module: document.getElementById('mock-module').value,
+    score: document.getElementById('mock-score').value,
+    weak: document.getElementById('mock-weak').value,
+    action: document.getElementById('mock-action').value
+  };
+  if (!entry.score && !entry.weak) return toast('Enter at least a score or weakest part');
+  const arr = getMocks(); arr.unshift(entry); setMocks(arr);
+  ['mock-score','mock-weak','mock-action'].forEach(id => document.getElementById(id).value = '');
+  toast('Mock entry saved');
+}
+function renderMocks() {
+  const arr = getMocks();
+  const el = document.getElementById('mock-list');
+  if (!arr.length) { el.innerHTML = '<div class="empty">No mock exams logged yet.</div>'; return; }
+  el.innerHTML = arr.map(e =>
+    '<div class="entry-card"><h4>' + escapeHtml(e.date) + ' · ' + escapeHtml(e.module) + ' — ' + escapeHtml(e.score || '—') + '%</h4>' +
+    '<div class="kv"><b>Weakest:</b> ' + escapeHtml(e.weak || '—') + '</div>' +
+    '<div class="kv"><b>Action:</b> ' + escapeHtml(e.action || '—') + '</div></div>'
+  ).join('');
+}
+function exportMock() {
+  const arr = getMocks();
+  if (!arr.length) return toast('Nothing to export');
+  let md = '# Mock Exam Log\n\n| Date | Module | Score | Weakest Part | Action |\n|---|---|---|---|---|\n';
+  arr.slice().reverse().forEach(e => {
+    md += `| ${e.date} | ${e.module} | ${e.score || '—'} | ${e.weak || '—'} | ${e.action || '—'} |\n`;
+  });
+  download('mock_exam_log.md', md);
+}
+renderMocks();
+
+/* ---------- WEEKLY REVIEW ---------- */
+const REVIEW_KEY = 'goethe-b1-reviews';
+function getReviews() { return JSON.parse(localStorage.getItem(REVIEW_KEY) || '[]'); }
+function setReviews(arr) { localStorage.setItem(REVIEW_KEY, JSON.stringify(arr)); renderReviews(); }
+
+function saveReview() {
+  const entry = {
+    week: document.getElementById('rv-week').value,
+    phase: document.getElementById('rv-phase').value,
+    grammar: document.getElementById('rv-grammar').value,
+    vocab: document.getElementById('rv-vocab').value,
+    listen: document.getElementById('rv-listen').value,
+    write: document.getElementById('rv-write').value,
+    speak: document.getElementById('rv-speak').value,
+    easy: document.getElementById('rv-easy').value,
+    hard: document.getElementById('rv-hard').value,
+    change: document.getElementById('rv-change').value,
+    saved: new Date().toISOString()
+  };
+  if (!entry.week && !entry.grammar && !entry.speak) return toast('Fill in at least the week number');
+  const arr = getReviews(); arr.unshift(entry); setReviews(arr);
+  ['rv-week','rv-grammar','rv-vocab','rv-listen','rv-write','rv-speak','rv-easy','rv-hard','rv-change']
+    .forEach(id => document.getElementById(id).value = '');
+  toast('Weekly review saved');
+}
+function renderReviews() {
+  const arr = getReviews();
+  const el = document.getElementById('review-list');
+  if (!arr.length) { el.innerHTML = '<div class="empty">No weekly reviews yet. Your first Sunday will populate this.</div>'; return; }
+  el.innerHTML = arr.map(r =>
+    '<div class="entry-card">' +
+    '<h4>Week ' + escapeHtml(r.week || '?') + ' · ' + escapeHtml(r.phase) + '</h4>' +
+    (r.grammar ? '<div class="kv"><b>Grammar:</b> ' + escapeHtml(r.grammar) + '</div>' : '') +
+    (r.vocab ? '<div class="kv"><b>Words:</b> ' + escapeHtml(r.vocab) + '</div>' : '') +
+    (r.listen ? '<div class="kv"><b>Listening:</b> ' + escapeHtml(r.listen) + '</div>' : '') +
+    (r.write ? '<div class="kv"><b>Writing:</b> ' + escapeHtml(r.write) + '</div>' : '') +
+    (r.speak ? '<div class="kv"><b>Speaking:</b> ' + escapeHtml(r.speak) + '</div>' : '') +
+    (r.easy ? '<div class="kv"><b>Easy:</b> ' + escapeHtml(r.easy) + '</div>' : '') +
+    (r.hard ? '<div class="kv"><b>Hard:</b> ' + escapeHtml(r.hard) + '</div>' : '') +
+    (r.change ? '<div class="kv"><b>Change:</b> ' + escapeHtml(r.change) + '</div>' : '') +
+    '</div>'
+  ).join('');
+}
+function exportReviews() {
+  const arr = getReviews();
+  if (!arr.length) return toast('Nothing to export');
+  let md = '# Weekly Reviews\n';
+  arr.slice().reverse().forEach(r => {
+    md += `\n## Week ${r.week || '?'} (${r.phase})\n\n`;
+    if (r.grammar) md += `**Grammar:** ${r.grammar}\n\n`;
+    if (r.vocab) md += `**New words:** ${r.vocab}\n\n`;
+    if (r.listen) md += `**Listening:** ${r.listen}\n\n`;
+    if (r.write) md += `**Writing:** ${r.write}\n\n`;
+    if (r.speak) md += `**Speaking:** ${r.speak}\n\n`;
+    if (r.easy) md += `**Easy:** ${r.easy}\n\n`;
+    if (r.hard) md += `**Hard:** ${r.hard}\n\n`;
+    if (r.change) md += `**Change:** ${r.change}\n\n`;
+  });
+  download('weekly_reviews.md', md);
+}
+function clearReviews() {
+  if (!confirm('Clear all weekly reviews? This cannot be undone.')) return;
+  setReviews([]); toast('Reviews cleared');
+}
+renderReviews();
+
+/* ---------- HELPERS ---------- */
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function download(filename, text) {
+  const blob = new Blob([text], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+</script>
+
+</body>
+  </html>
