@@ -3,228 +3,343 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2,001 German Words — Interactive Learner</title>
+<title>Goethe B1 + 2,001 German Words — Complete Offline Program</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   :root{
-    --bg:#f7f7f9;--surface:#fff;--text:#1a1a1f;--muted:#5a5a66;
+    --bg:#f6f6f8;--surface:#ffffff;--text:#18181b;--muted:#5a5a66;
     --border:#e4e4e9;--accent:#c8102e;--accent-dark:#8b0a1f;
-    --gold:#ffce00;--green:#2e7d32;--shadow:0 1px 3px rgba(0,0,0,.08);
-    --card-bg:#fff;
+    --gold:#ffce00;--green:#2e7d32;--code-bg:#1e1e2e;--code-text:#cdd6f4;
+    --shadow:0 1px 3px rgba(0,0,0,.08);--card-bg:#ffffff;
   }
   [data-theme="dark"]{
-    --bg:#0f0f13;--surface:#1a1a1f;--text:#e8e8ec;--muted:#9a9aa5;
-    --border:#2a2a32;--shadow:0 1px 3px rgba(0,0,0,.4);
-    --card-bg:#1e1e24;
+    --bg:#0e0e12;--surface:#17171d;--text:#e8e8ec;--muted:#9a9aa5;
+    --border:#2a2a33;--shadow:0 1px 3px rgba(0,0,0,.45);--card-bg:#1c1c23;
   }
   html{scroll-behavior:smooth}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    background:var(--bg);color:var(--text);line-height:1.6;
+    background:var(--bg);color:var(--text);line-height:1.55;
     -webkit-font-smoothing:antialiased;min-height:100vh;
   }
-  button{font-family:inherit;cursor:pointer}
-  input,select,textarea{font-family:inherit}
+  button,input,select,textarea{font-family:inherit}
+  button{cursor:pointer}
 
   /* HEADER */
   header{
     position:sticky;top:0;z-index:100;background:var(--surface);
     border-bottom:1px solid var(--border);box-shadow:var(--shadow);
   }
-  .header-inner{
-    display:flex;align-items:center;gap:14px;padding:10px 18px;
-    max-width:1200px;margin:0 auto;
+  .header-top{
+    display:flex;align-items:center;gap:10px;padding:8px 14px;
+    max-width:1280px;margin:0 auto;
   }
-  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;white-space:nowrap}
-  .flag{width:22px;height:15px;border-radius:2px;overflow:hidden;display:inline-flex;flex-direction:column}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;white-space:nowrap}
+  .flag{width:22px;height:15px;border-radius:2px;overflow:hidden;display:inline-flex;flex-direction:column;flex-shrink:0}
   .flag span{flex:1}
   .flag .b{background:#000}.flag .r{background:var(--accent)}.flag .g{background:var(--gold)}
-  .nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
-  .nav button{
-    background:transparent;border:1px solid transparent;color:var(--muted);
-    padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;
-  }
-  .nav button:hover{background:var(--bg);color:var(--text)}
-  .nav button.active{background:var(--accent);color:#fff}
+  .prog-wrap{flex:1;display:flex;align-items:center;gap:8px;max-width:280px;margin-left:auto}
+  .prog-track{flex:1;height:7px;background:var(--border);border-radius:99px;overflow:hidden}
+  #prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .25s}
+  #prog-txt{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:64px;text-align:right}
   .hbtn{
     background:var(--bg);border:1px solid var(--border);color:var(--text);
-    border-radius:8px;padding:6px 11px;font-size:13px;
+    border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;
   }
   .hbtn:hover{border-color:var(--accent)}
+  .nav-bar{
+    display:flex;gap:4px;padding:6px 12px 8px;overflow-x:auto;
+    max-width:1280px;margin:0 auto;scrollbar-width:none;
+  }
+  .nav-bar::-webkit-scrollbar{display:none}
+  .nav-bar button{
+    background:transparent;border:1px solid transparent;color:var(--muted);
+    padding:7px 12px;border-radius:8px;font-size:12.5px;font-weight:700;
+    white-space:nowrap;flex-shrink:0;
+  }
+  .nav-bar button:hover{background:var(--bg);color:var(--text)}
+  .nav-bar button.active{background:var(--accent);color:#fff}
 
-  /* LAYOUT */
-  main{max-width:1100px;margin:0 auto;padding:28px 18px 100px}
-  .view{display:none;animation:fade .25s ease}
+  /* MAIN */
+  main{max-width:1150px;margin:0 auto;padding:20px 14px 90px}
+  .view{display:none;animation:fade .2s ease}
   .view.active{display:block}
-  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  @keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+  h1{font-size:24px;margin-bottom:6px;letter-spacing:-.01em}
+  h2{font-size:19px;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--border)}
+  h3{font-size:15px;margin:14px 0 8px}
+  h4{font-size:13.5px;margin:12px 0 6px}
+  p{margin-bottom:10px;font-size:14.5px}
+  ul,ol{margin:0 0 12px 20px;font-size:14.5px}
+  li{margin-bottom:4px}
+  .subtitle{color:var(--muted);font-size:14px;margin-bottom:16px}
+  .card{
+    background:var(--surface);border:1px solid var(--border);border-radius:12px;
+    padding:18px 20px;margin-bottom:14px;box-shadow:var(--shadow);
+  }
+  .muted{color:var(--muted);font-size:13px}
+  .warn{background:rgba(200,16,46,.08);border-left:4px solid var(--accent);padding:12px 14px;border-radius:8px;margin:12px 0;font-size:13.5px}
+  .tip{background:rgba(255,206,0,.13);border-left:4px solid var(--gold);padding:12px 14px;border-radius:8px;margin:12px 0;font-size:13.5px}
+  .ok{background:rgba(46,125,50,.1);border-left:4px solid var(--green);padding:12px 14px;border-radius:8px;margin:12px 0;font-size:13.5px}
+
+  /* TABLES */
+  .tbl-wrap{overflow-x:auto;margin:10px 0 14px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:420px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{background:var(--bg);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+
+  /* CHECKLISTS */
+  .checklist{list-style:none;margin-left:0;columns:2;column-gap:22px}
+  .checklist li{margin-bottom:8px;break-inside:avoid}
+  @media(max-width:720px){.checklist{columns:1}}
+  label.check{display:flex;gap:9px;align-items:flex-start;cursor:pointer;font-size:13.5px}
+  label.check input{margin-top:3px;accent-color:var(--accent);width:16px;height:16px;flex-shrink:0}
+  label.check input:checked + span{color:var(--muted);text-decoration:line-through}
 
   /* STUDY CARD */
-  .study-wrap{max-width:680px;margin:0 auto}
+  .study-wrap{max-width:700px;margin:0 auto}
   .study-card{
     background:var(--card-bg);border:1px solid var(--border);border-radius:16px;
-    padding:36px 32px;box-shadow:var(--shadow);min-height:300px;
-    display:flex;flex-direction:column;gap:16px;
+    padding:22px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;
   }
-  .word-line{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-  .word{font-size:36px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
-  .meta{font-size:14px;color:var(--muted);font-weight:600}
+  .word-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .word{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.15;cursor:pointer}
+  .meta{font-size:13px;color:var(--muted);font-weight:600}
+  .spk-btn{
+    background:var(--bg);border:1px solid var(--border);color:var(--text);
+    border-radius:8px;padding:5px 9px;font-size:14px;flex-shrink:0;
+  }
+  .spk-btn:hover{border-color:var(--accent);background:rgba(200,16,46,.08)}
+  .part-box{
+    padding:10px 12px;border-radius:10px;cursor:pointer;transition:background .15s;
+    display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  }
+  .part-box:hover{background:rgba(128,128,140,.08)}
   .translation{
-    font-size:20px;color:var(--accent);font-weight:600;
-    padding-bottom:12px;border-bottom:1px dashed var(--border);
-  }
-  .translation.blurred,.sentence.english.blurred{
-    filter:blur(7px);user-select:none;cursor:pointer;transition:filter .2s;
-  }
-  .translation.blurred:hover,.sentence.english.blurred:hover{filter:blur(3px)}
-  .sentence{
-    font-size:16px;line-height:1.55;padding:11px 14px;border-radius:9px;
+    font-size:18px;color:var(--accent);font-weight:700;
+    border-bottom:1px dashed var(--border);padding-bottom:8px;
   }
   .sentence.german{
     background:rgba(200,16,46,.06);border-left:3px solid var(--accent);
+    font-size:15.5px;line-height:1.5;
   }
   .sentence.english{
-    background:var(--bg);color:var(--muted);font-style:italic;
+    background:var(--bg);color:var(--muted);font-style:italic;font-size:14.5px;
   }
-  .sentence:empty{display:none}
-
-  /* CONTROLS */
-  .controls{
-    display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap;
-  }
+  .part-text{flex:1}
+  .blurred .part-text{filter:blur(6px);user-select:none;transition:filter .2s}
+  .blurred.revealed .part-text{filter:none}
+  .controls{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
   .btn{
-    background:var(--accent);color:#fff;border:none;padding:12px 24px;
-    border-radius:10px;font-size:15px;font-weight:700;
+    background:var(--accent);color:#fff;border:none;padding:11px 18px;
+    border-radius:10px;font-size:14px;font-weight:700;
   }
   .btn:hover{background:var(--accent-dark)}
   .btn:disabled{opacity:.4;cursor:not-allowed}
   .btn.secondary{background:var(--surface);color:var(--text);border:1px solid var(--border)}
   .btn.secondary:hover{border-color:var(--accent);background:var(--bg)}
-  .btn.icon{padding:12px 16px;font-size:16px}
+  .btn.sm{padding:7px 12px;font-size:12.5px;border-radius:8px}
+  .btn.green{background:var(--green)}
+  .btn.green:hover{background:#1b5e20}
 
-  .progress-row{display:flex;align-items:center;gap:12px;margin-top:18px}
+  .progress-row{display:flex;align-items:center;gap:10px;margin-top:12px}
   .progress-row input[type=range]{flex:1;accent-color:var(--accent)}
-  #progress-label{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:90px;text-align:right}
-
-  .study-options{
-    display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--muted)
+  #progress-label{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:78px;text-align:right}
+  .options-row{
+    display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+    margin-top:12px;font-size:12.5px;color:var(--muted);
   }
-  .study-options label{display:flex;align-items:center;gap:6px;cursor:pointer}
-  .study-options input{accent-color:var(--accent)}
+  .options-row label{display:flex;align-items:center;gap:5px;cursor:pointer}
+  .options-row input{accent-color:var(--accent)}
 
-  /* BROWSE */
-  #search-input{
-    width:100%;max-width:460px;padding:11px 14px;border-radius:9px;
-    border:1px solid var(--border);background:var(--surface);color:var(--text);
-    font-size:14px;margin-bottom:14px;
+  .speaking-status{
+    text-align:center;font-size:12.5px;color:var(--muted);min-height:20px;margin-top:8px;
   }
-  #search-input:focus{outline:2px solid var(--accent);outline-offset:-1px}
+
+  /* READER VIEW */
+  .reader-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+  .reader-controls input[type=search]{
+    flex:1;min-width:180px;padding:9px 12px;border-radius:8px;
+    border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:14px;
+  }
+  .page-box{
+    background:var(--surface);border:1px solid var(--border);border-radius:10px;
+    padding:12px 14px;margin-bottom:10px;font-size:13.5px;white-space:pre-wrap;
+    line-height:1.55;max-height:260px;overflow-y:auto;
+  }
+  .page-head{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:6px;font-weight:700;color:var(--accent);font-size:12.5px;
+  }
+
+  /* CODE BLOCKS */
+  .codewrap{position:relative;margin:10px 0 16px}
+  .codewrap pre{
+    background:var(--code-bg);color:var(--code-text);padding:14px 16px;
+    border-radius:10px;overflow-x:auto;font-size:12px;line-height:1.5;
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+  }
+  .code-actions{position:absolute;top:8px;right:8px;display:flex;gap:5px}
+  .code-actions button{
+    background:rgba(255,255,255,.14);color:#fff;border:none;
+    padding:4px 8px;border-radius:6px;font-size:11px;
+  }
+  .code-actions button:hover{background:var(--accent)}
+
+  /* FLASHCARDS / BROWSE */
+  .flashcard{
+    background:var(--card-bg);border:1px solid var(--border);border-radius:16px;
+    padding:32px 20px;text-align:center;box-shadow:var(--shadow);min-height:190px;
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  .fc-front{font-size:28px;font-weight:800;margin-bottom:6px}
+  .fc-en{font-size:18px;color:var(--accent);margin-top:10px;font-weight:700}
+  .fc-ex{font-size:14px;color:var(--muted);margin-top:6px;font-style:italic}
+  .drill-bar{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+  .hidden{display:none !important}
   .browse-list{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
   .browse-item{
-    padding:11px 16px;border-bottom:1px solid var(--border);cursor:pointer;
-    display:grid;grid-template-columns:180px 1fr auto;gap:12px;align-items:center;font-size:14px;
+    padding:10px 14px;border-bottom:1px solid var(--border);cursor:pointer;
+    display:grid;grid-template-columns:180px 1fr auto;gap:10px;align-items:center;font-size:13.5px;
   }
   .browse-item:hover{background:var(--bg)}
   .browse-item:last-child{border-bottom:none}
-  .browse-item .bw{font-weight:700}
-  .browse-item .bt{color:var(--muted)}
-  .browse-item .blearned{font-size:11px;color:var(--green);font-weight:700}
-  @media(max-width:640px){.browse-item{grid-template-columns:1fr;gap:4px}}
+  @media(max-width:640px){.browse-item{grid-template-columns:1fr;gap:3px}}
+
+  /* FORMS */
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .form-grid .full{grid-column:1/-1}
+  @media(max-width:640px){.form-grid{grid-template-columns:1fr}}
+  .field{display:flex;flex-direction:column;gap:4px}
+  .field label{font-size:12px;font-weight:700;color:var(--muted)}
+  .field input,.field textarea,.field select{
+    background:var(--bg);border:1px solid var(--border);color:var(--text);
+    padding:8px 10px;border-radius:8px;font-size:13.5px;
+  }
+  .field textarea{resize:vertical;min-height:54px}
+  .entry-card{
+    background:var(--bg);border:1px solid var(--border);border-radius:10px;
+    padding:12px 14px;margin-bottom:8px;font-size:13.5px;
+  }
+  .entry-card h4{font-size:14px;margin-bottom:4px;color:var(--accent)}
+  .kv{margin:2px 0}
+  .kv b{color:var(--muted)}
+  .empty{color:var(--muted);font-style:italic;font-size:13.5px;padding:12px 0}
 
   /* IMPORT */
-  .import-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
-  @media(max-width:860px){.import-grid{grid-template-columns:1fr}}
+  .import-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:780px){.import-grid{grid-template-columns:1fr}}
   .import-box{
     background:var(--surface);border:1px solid var(--border);border-radius:12px;
-    padding:18px;box-shadow:var(--shadow);
+    padding:16px;box-shadow:var(--shadow);
   }
-  .import-box h3{font-size:15px;margin-bottom:10px}
   .dropzone{
-    border:2px dashed var(--border);border-radius:10px;padding:28px 18px;
-    text-align:center;color:var(--muted);font-size:14px;cursor:pointer;
+    border:2px dashed var(--border);border-radius:10px;padding:24px 14px;
+    text-align:center;color:var(--muted);font-size:13.5px;cursor:pointer;
     transition:all .15s;background:var(--bg);
   }
   .dropzone:hover,.dropzone.drag{border-color:var(--accent);color:var(--accent);background:rgba(200,16,46,.05)}
   #text-paste{
-    width:100%;min-height:120px;padding:10px;border-radius:8px;
+    width:100%;min-height:110px;padding:9px;border-radius:8px;
     border:1px solid var(--border);background:var(--bg);color:var(--text);
-    font-size:13px;resize:vertical;font-family:monospace;
+    font-size:12px;resize:vertical;font-family:monospace;
   }
-  .note{font-size:12px;color:var(--muted);margin-top:8px}
-  .import-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .note{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.4}
   #import-status{
-    margin-top:14px;padding:11px 14px;border-radius:9px;font-size:13px;
+    margin-top:12px;padding:10px 12px;border-radius:9px;font-size:13px;
     background:var(--bg);border-left:3px solid var(--accent);display:none;
   }
   #import-status.show{display:block}
-  #import-status.success{border-left-color:var(--green);background:rgba(46,125,50,.08)}
-  #import-status.error{border-left-color:var(--accent);background:rgba(200,16,46,.08)}
+  #import-status.success{border-left-color:var(--green);background:rgba(46,125,50,.1)}
+  #import-status.error{border-left-color:var(--accent);background:rgba(200,16,46,.1)}
+  .extract-bar{height:8px;background:var(--border);border-radius:99px;overflow:hidden;margin:10px 0}
+  #extract-fill{height:100%;width:0%;background:var(--accent);transition:width .15s}
 
   /* SETTINGS */
   .settings-grid{
     background:var(--surface);border:1px solid var(--border);border-radius:12px;
-    padding:22px;display:grid;gap:18px;max-width:640px;
+    padding:18px;display:grid;gap:14px;max-width:640px;
   }
-  .settings-grid label{display:flex;flex-direction:column;gap:6px;font-size:14px}
-  .settings-grid label span{font-weight:600;color:var(--muted);font-size:13px}
+  .settings-grid label{display:flex;flex-direction:column;gap:4px;font-size:13.5px}
+  .settings-grid label span{font-weight:700;color:var(--muted);font-size:12px}
   .settings-grid select,.settings-grid input{
-    padding:9px 12px;border-radius:8px;border:1px solid var(--border);
-    background:var(--bg);color:var(--text);font-size:14px;
+    padding:8px 10px;border-radius:8px;border:1px solid var(--border);
+    background:var(--bg);color:var(--text);font-size:13.5px;
   }
   .voice-row{display:flex;gap:8px;align-items:flex-end}
-  .voice-row select{flex:1}
+  .voice-row label{flex:1}
 
-  /* TOAST */
   .toast{
-    position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
-    background:#1a1a1f;color:#fff;padding:11px 20px;border-radius:10px;
-    font-size:14px;z-index:999;box-shadow:0 4px 16px rgba(0,0,0,.3);
-    animation:toastIn .2s ease;
-  }
-  @keyframes toastIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
-
-  /* EMPTY STATE */
-  .empty-state{
-    text-align:center;padding:44px 20px;color:var(--muted);font-size:15px;
+    position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+    background:#18181b;color:#fff;padding:10px 18px;border-radius:9px;
+    font-size:13px;z-index:999;box-shadow:0 4px 16px rgba(0,0,0,.35);
+    max-width:90vw;text-align:center;
   }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="header-inner">
+  <div class="header-top">
     <div class="brand">
       <span class="flag"><span class="b"></span><span class="r"></span><span class="g"></span></span>
-      <span>2,001 German Words</span>
+      <span>Goethe B1 + 2,001 Words</span>
     </div>
-    <nav class="nav">
-      <button data-view="study" class="active">Study</button>
-      <button data-view="browse">Browse</button>
-      <button data-view="import">Import</button>
-      <button data-view="settings">Settings</button>
-    </nav>
-    <button class="hbtn" id="theme-btn" title="Toggle theme">🌙</button>
+    <div class="prog-wrap">
+      <div class="prog-track"><div id="prog-fill"></div></div>
+      <span id="prog-txt">0%</span>
+    </div>
+    <button class="hbtn" id="theme-btn" title="Theme">🌙</button>
+  </div>
+  <div class="nav-bar" id="nav-bar">
+    <button data-view="study" class="active">📖 Study Words</button>
+    <button data-view="reader">📚 Book Reader</button>
+    <button data-view="curriculum">🎓 A1–B1 Curriculum</button>
+    <button data-view="weekly">🗓️ Weekly &amp; Exam</button>
+    <button data-view="flashcards">⚡ Flashcards &amp; Browse</button>
+    <button data-view="import">📥 Import PDF</button>
+    <button data-view="settings">⚙️ Voice Settings</button>
   </div>
 </header>
 
 <main>
 
-<!-- STUDY VIEW -->
+<!-- ==================== STUDY WORDS ==================== -->
 <section id="view-study" class="view active">
   <div class="study-wrap">
+    <div id="voice-banner" class="warn hidden"></div>
+
     <div class="study-card" id="study-card">
-      <div class="word-line">
-        <span class="word" id="card-word">—</span>
+      <div class="word-row">
+        <span class="word" id="card-word" title="Tap to hear German word">—</span>
         <span class="meta" id="card-meta"></span>
+        <button class="spk-btn" id="spk-word" title="Hear German word">🔊</button>
       </div>
-      <div class="translation" id="card-translation">Loading…</div>
-      <div class="sentence german" id="card-german"></div>
-      <div class="sentence english" id="card-english"></div>
+
+      <div class="part-box translation" id="box-translation">
+        <div class="part-text" id="card-translation">Loading…</div>
+        <button class="spk-btn" id="spk-trans" title="Hear English translation">🔊</button>
+      </div>
+
+      <div class="part-box sentence german" id="box-german">
+        <div class="part-text" id="card-german"></div>
+        <button class="spk-btn" id="spk-german" title="Hear German sentence">🔊</button>
+      </div>
+
+      <div class="part-box sentence english" id="box-english">
+        <div class="part-text" id="card-english"></div>
+        <button class="spk-btn" id="spk-english" title="Hear English sentence">🔊</button>
+      </div>
     </div>
 
+    <div class="speaking-status" id="speaking-status">Tap any line or press Play to hear it narrated.</div>
+
     <div class="controls">
-      <button class="btn secondary icon" id="prev-btn" title="Previous">◀</button>
-      <button class="btn" id="play-btn">▶ Play</button>
-      <button class="btn secondary icon" id="next-btn" title="Next">▶</button>
+      <button class="btn secondary" id="prev-btn">◀ Prev</button>
+      <button class="btn" id="play-btn">▶ Play All</button>
+      <button class="btn secondary" id="play-word-btn">Word Only</button>
+      <button class="btn secondary" id="play-sent-btn">Sentence Only</button>
+      <button class="btn secondary" id="next-btn">Next ▶</button>
     </div>
 
     <div class="progress-row">
@@ -232,77 +347,541 @@
       <span id="progress-label">0 / 0</span>
     </div>
 
-    <div class="study-options">
+    <div class="options-row">
       <label><input type="checkbox" id="shuffle-toggle"> Shuffle</label>
       <label><input type="checkbox" id="autoplay-toggle"> Auto-advance</label>
-      <label><input type="checkbox" id="hide-english-toggle"> Hide English</label>
-      <label><input type="checkbox" id="learned-toggle"> Mark as learned</label>
+      <label><input type="checkbox" id="hide-english-toggle"> Hide English (active recall)</label>
+      <label><input type="checkbox" id="learned-toggle"> Learned ✓</label>
+      <label><input type="checkbox" id="slow-toggle"> Slow German (0.7×)</label>
     </div>
   </div>
 </section>
 
-<!-- BROWSE VIEW -->
-<section id="view-browse" class="view">
-  <input type="search" id="search-input" placeholder="Search German or English…">
-  <div class="browse-list" id="browse-list"></div>
+<!-- ==================== BOOK READER ==================== -->
+<section id="view-reader" class="view">
+  <h1>Book Text Reader</h1>
+  <p class="subtitle">Read the extracted pages of <i>2,001 Most Useful German Words</i> directly in the app, search phrases, or hear any page narrated.</p>
+
+  <div class="card">
+    <div class="reader-controls">
+      <input type="search" id="reader-search" placeholder="Search book text or German/English words…">
+      <select id="reader-page-select" style="padding:9px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)">
+        <option value="all">All pages</option>
+      </select>
+      <button class="btn sm secondary" id="reader-speak-btn">🔊 Read Visible Text</button>
+      <button class="btn sm secondary" id="reader-stop-btn">■ Stop</button>
+    </div>
+    <div id="reader-content"></div>
+  </div>
 </section>
 
-<!-- IMPORT VIEW -->
+<!-- ==================== CURRICULUM ==================== -->
+<section id="view-curriculum" class="view">
+  <h1>Goethe B1 Curriculum (A1 → B1)</h1>
+  <p class="subtitle">12-month structured path. Tick grammar boxes as you master them — progress is saved automatically.</p>
+
+  <div class="card">
+    <h2>Overview &amp; Non-Negotiables</h2>
+    <ul>
+      <li><b>Speak in Week 1.</b> Record yourself for 30 seconds. Fluency is a motor skill.</li>
+      <li><b>Get writing corrected.</b> Every B1 writing task must be reviewed by a tutor, tandem partner, or strict AI prompt.</li>
+      <li><b>Do not skip grammar foundations.</b> B1 exam texts assume you own the cases, conjugation, and clause structure.</li>
+    </ul>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Phase</th><th>Months</th><th>Daily Study</th><th>Weekly Speaking</th><th>Word Target</th></tr></thead>
+        <tbody>
+          <tr><td>A1</td><td>1–3</td><td>45 min</td><td>1 × 30 min</td><td>800</td></tr>
+          <tr><td>A2</td><td>4–8</td><td>45–60 min</td><td>1 × 30 min</td><td>1,500</td></tr>
+          <tr><td>B1</td><td>9–12</td><td>60 min</td><td>2 × 30 min</td><td>2,400</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip"><b>Reality check:</b> Goethe estimates 350–650 lessons from beginner to B1. At one hour a day, that is roughly one year. Daily short sessions beat weekend cramming.</div>
+  </div>
+
+  <div class="card" id="cur-a1">
+    <h2>Phase 1 — A1 Foundations (Months 1–3)</h2>
+    <p class="subtitle">Goal: build the grammatical skeleton and survive everyday situations.</p>
+    <h3>Grammar Checklist</h3>
+    <ul class="checklist">
+      <li><label class="check"><input type="checkbox"><span>Noun gender and definite/indefinite articles</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Nominative and Accusative cases</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Present tense conjugation (regular, irregular, sein, haben)</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Verb-second word order in main clauses</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Yes/No questions and W-questions</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Negation with nicht and kein</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Plural forms of nouns</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Modal verbs (können, müssen, wollen, dürfen)</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Dative case (mir, dir, ihm, ihr)</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Possessive articles in Nominative and Accusative</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Prepositions of time and place (in, an, auf, um, am)</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Imperative (informal and formal)</span></label></li>
+    </ul>
+    <h3>12-Week Focus Map</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Week</th><th>Grammar Focus</th><th>Vocabulary Theme</th><th>Output Task</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Alphabet, sounds, sein</td><td>Greetings, countries</td><td>Record a 30-sec self-intro</td></tr>
+          <tr><td>2</td><td>Regular present tense</td><td>Family, numbers 1–100</td><td>Write 5 sentences about family</td></tr>
+          <tr><td>3</td><td>Noun gender, articles</td><td>Food and drink</td><td>Label 10 kitchen items in German</td></tr>
+          <tr><td>4</td><td>Accusative case</td><td>Shopping, prices</td><td>Write a simple shopping list</td></tr>
+          <tr><td>5</td><td>haben, es gibt</td><td>Home and furniture</td><td>Describe your room in 4 sentences</td></tr>
+          <tr><td>6</td><td>W-questions</td><td>Daily routine, time</td><td>Write your daily schedule</td></tr>
+          <tr><td>7</td><td>Modal verbs</td><td>Hobbies, free time</td><td>Write what you can/cannot do</td></tr>
+          <tr><td>8</td><td>Separable verbs</td><td>Transport, directions</td><td>Write directions to the station</td></tr>
+          <tr><td>9</td><td>Dative (intro)</td><td>People, relationships</td><td>Write 3 sentences with mir/dir</td></tr>
+          <tr><td>10</td><td>Possessives</td><td>Body, health</td><td>Describe a minor ailment</td></tr>
+          <tr><td>11</td><td>Perfect tense (intro)</td><td>Weekend activities</td><td>Write 5 sentences about last weekend</td></tr>
+          <tr><td>12</td><td>Review + mini-test</td><td>All A1 themes</td><td>10-min self-recorded monologue</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Pronunciation Drills (daily, 5 min)</h3>
+    <ul>
+      <li><b>Umlauts:</b> ä (like e in "bed"), ö (lips round, say e), ü (lips round, say ee)</li>
+      <li><b>ch:</b> soft after i/e (like h in "hue"), hard after a/o/u (like ch in "loch")</li>
+      <li><b>r:</b> gargle at the back of the throat</li>
+      <li><b>Final devoicing:</b> Tag sounds like "tak", und like "unt"</li>
+    </ul>
+  </div>
+
+  <div class="card" id="cur-a2">
+    <h2>Phase 2 — A2 Expansion (Months 4–8)</h2>
+    <p class="subtitle">Goal: connect sentences, narrate past events, and handle routine transactions.</p>
+    <h3>Grammar Checklist</h3>
+    <ul class="checklist">
+      <li><label class="check"><input type="checkbox"><span>Perfect tense (Perfekt) with haben and sein</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Simple past (Präteritum) of sein, haben, modal verbs</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Dative case fully (verbs with dative, dative prepositions)</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Two-way prepositions (Wechselpräpositionen)</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Subordinate clauses with weil, dass, wenn, ob</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Comparative and superlative adjectives</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Reflexive verbs and reflexive pronouns</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Future tense with werden + infinitive</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Relative clauses (introduction)</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Genitive case (recognition and basic production)</span></label></li>
+    </ul>
+    <h3>Weekly Rhythm (20 Weeks)</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Day</th><th>Task</th></tr></thead>
+        <tbody>
+          <tr><td>Mon</td><td>Vocabulary (15 new words) + 1 grammar exercise</td></tr>
+          <tr><td>Tue</td><td>Listening (10 min podcast) + transcript reading</td></tr>
+          <tr><td>Wed</td><td>Writing (5–8 sentences, past tense)</td></tr>
+          <tr><td>Thu</td><td>Vocabulary review + 1 grammar exercise</td></tr>
+          <tr><td>Fri</td><td>Speaking (record 2 min on a weekly topic)</td></tr>
+          <tr><td>Sat</td><td>Reading (short article, underline unknown words)</td></tr>
+          <tr><td>Sun</td><td>Review week: redo missed exercises, update word list</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><b>Weekly Topics (rotate every 2 weeks):</b> Work and professions · Health and doctor visits · Travel and booking · Housing and neighborhood · Media and technology · Environment and weather · Celebrations and traditions · Shopping and services · Education and learning · Feelings and opinions</p>
+  </div>
+
+  <div class="card" id="cur-b1">
+    <h2>Phase 3 — B1 Independence &amp; Exam Mastery (Months 9–12)</h2>
+    <p class="subtitle">Goal: express opinions, justify positions, and execute all four Goethe B1 modules under time pressure.</p>
+    <h3>B1 Grammar Priorities</h3>
+    <ul class="checklist">
+      <li><label class="check"><input type="checkbox"><span>Passive voice (werden + past participle)</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Konjunktiv II for polite requests and hypotheticals</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Relative clauses with prepositions</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Connectors: trotzdem, deshalb, einerseits…andererseits, obwohl, während</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Genitive prepositions (wegen, trotz, während)</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Infinitive clauses with zu, um…zu, ohne…zu</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Adjective declension (all cases)</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Temporal clauses: als, wenn, nachdem, bevor, seit</span></label></li>
+    </ul>
+
+    <h3>Exam Module Breakdown</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Module</th><th>Time</th><th>Parts</th><th>Weight</th><th>Pass Mark</th></tr></thead>
+        <tbody>
+          <tr><td>Lesen</td><td>65 min</td><td>5</td><td>25%</td><td>60%</td></tr>
+          <tr><td>Hören</td><td>40 min</td><td>4</td><td>25%</td><td>60%</td></tr>
+          <tr><td>Schreiben</td><td>60 min</td><td>3</td><td>25%</td><td>60%</td></tr>
+          <tr><td>Sprechen</td><td>ca. 15 min</td><td>3</td><td>25%</td><td>60%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn"><b>Pass mark:</b> 60% in each module individually. A strong Lesen score cannot compensate for a failed Sprechen.</div>
+
+    <h4>Lesen Strategy</h4>
+    <ul>
+      <li>Teil 1: Match headlines to short texts — skim for topic, do not read every word.</li>
+      <li>Teil 2: Multiple choice on long article — read questions first, then scan.</li>
+      <li>Teil 3: Match advertisements to situations — identify keywords; ignore distractors.</li>
+      <li>Teil 4: Opinion texts — track each person's position.</li>
+      <li>Teil 5: Instructions and rules — look for müssen, dürfen, nicht.</li>
+    </ul>
+
+    <h4>Hören Strategy</h4>
+    <ul>
+      <li>Teil 1: Short announcements — predict context from the question.</li>
+      <li>Teil 2: Monologue — take notes on names, numbers, reasons.</li>
+      <li>Teil 3: Conversation — listen for agreement/disagreement.</li>
+      <li>Teil 4: Interview — track speaker turns; answer in order.</li>
+    </ul>
+
+    <h4>Schreiben Tasks</h4>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Task</th><th>Format</th><th>Length</th><th>Time</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Informal email to a friend</td><td>80–100 words</td><td>15 min</td></tr>
+          <tr><td>2</td><td>Formal email/letter</td><td>80–100 words</td><td>15 min</td></tr>
+          <tr><td>3</td><td>Opinion post on a forum</td><td>100–120 words</td><td>30 min</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip"><b>Opinion post formula:</b> (1) state opinion, (2) give one reason, (3) personal example, (4) acknowledge other side, (5) restate position.</div>
+
+    <h4>Sprechen (Paired)</h4>
+    <ul>
+      <li>Teil 1: Introduce yourself and ask partner questions — prepare 5 personal topics.</li>
+      <li>Teil 2: Present a topic (picture/keyword) — structure: what, why, example, opinion.</li>
+      <li>Teil 3: Plan something with partner — suggest, agree, disagree, compromise.</li>
+    </ul>
+
+    <h3>12-Week Exam Sprint</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Week</th><th>Focus</th><th>Mock Exam?</th></tr></thead>
+        <tbody>
+          <tr><td>1–2</td><td>Passive voice + Lesen Teil 1–2</td><td>No</td></tr>
+          <tr><td>3–4</td><td>Konjunktiv II + Hören Teil 1–2</td><td>Yes (Lesen + Hören only)</td></tr>
+          <tr><td>5–6</td><td>Connectors + Schreiben Task 1</td><td>Yes (Schreiben Task 1)</td></tr>
+          <tr><td>7–8</td><td>Relative clauses + Sprechen Teil 1–2</td><td>Yes (full Sprechen)</td></tr>
+          <tr><td>9–10</td><td>Genitive + full Lesen/Hören mock</td><td>Yes (full exam, timed)</td></tr>
+          <tr><td>11</td><td>Weakness repair</td><td>Redo worst module</td></tr>
+          <tr><td>12</td><td>Full mock exam under real conditions</td><td>Yes (all four modules)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== WEEKLY & EXAM ==================== -->
+<section id="view-weekly" class="view">
+  <h1>Weekly Engine, Exam Log &amp; Scripts</h1>
+
+  <div class="card">
+    <h2>Weekly Template (copy every Monday)</h2>
+    <div class="codewrap">
+      <pre id="weekly-template"># Week [N] — [Date Range]
+
+## Phase: [A1 / A2 / B1]
+
+## This Week's Grammar Focus
+- [ ] Topic:
+- [ ] Exercise completed:
+- [ ] Three self-written sentences using the rule:
+  1.
+  2.
+  3.
+
+## Vocabulary Target
+- New words this week: [target: 15–20]
+- Anki/Quizlet drill: [ ] Mon [ ] Tue [ ] Wed [ ] Thu [ ] Fri [ ] Sat [ ] Sun
+
+## Listening
+- Audio source:
+- Gist understood? [ ] Yes [ ] No
+- Detail understood? [ ] Yes [ ] No
+- New words heard:
+
+## Writing (one task this week)
+- Prompt:
+- Word count:
+- Correction received from:
+- Top 3 mistakes:
+  1.
+  2.
+  3.
+
+## Speaking (non-negotiable)
+- Recording length: [target: 2–3 min]
+- Prompt:
+- Self-critique: fluency / pronunciation / grammar
+- Partner or tutor feedback:
+
+## Weekly Review
+- What was easy?
+- What was hard?
+- What will I change next week?
+- Am I on track for my phase exit date? [ ] Yes [ ] No</pre>
+      <div class="code-actions">
+        <button onclick="copyBlock('weekly-template')">Copy</button>
+        <button onclick="downloadBlock('weekly-template','week_template.md')">Download</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Weekly Review Logger</h2>
+    <p class="subtitle">Fill every Sunday. Saved in browser + IndexedDB. Export as Markdown anytime.</p>
+    <div class="form-grid">
+      <div class="field"><label>Week Number</label><input type="number" id="rv-week" min="1" placeholder="e.g. 1"></div>
+      <div class="field"><label>Phase</label>
+        <select id="rv-phase"><option>A1</option><option>A2</option><option>B1</option></select>
+      </div>
+      <div class="field full"><label>Grammar topic &amp; 3 sentences</label><textarea id="rv-grammar" placeholder="Topic: ...&#10;1. ...&#10;2. ...&#10;3. ..."></textarea></div>
+      <div class="field"><label>New words drilled</label><input type="number" id="rv-vocab" min="0" placeholder="20"></div>
+      <div class="field"><label>Audio listened to</label><input type="text" id="rv-listen" placeholder="Coffee Break German L1"></div>
+      <div class="field full"><label>Writing task &amp; who corrected it</label><textarea id="rv-write" placeholder="Prompt: ... / Corrected by: ..."></textarea></div>
+      <div class="field full"><label>Speaking recording (length + prompt)</label><textarea id="rv-speak" placeholder="2 min — Introduce yourself"></textarea></div>
+      <div class="field"><label>What felt easy?</label><input type="text" id="rv-easy"></div>
+      <div class="field"><label>What felt hard?</label><input type="text" id="rv-hard"></div>
+      <div class="field full"><label>What will you change next week?</label><input type="text" id="rv-change"></div>
+    </div>
+    <div class="drill-bar" style="justify-content:flex-start;margin-top:12px">
+      <button class="btn" onclick="saveReview()">Save Review</button>
+      <button class="btn secondary" onclick="exportReviews()">Export Markdown</button>
+      <button class="btn secondary" onclick="clearReviews()">Clear All</button>
+    </div>
+    <div id="review-list" style="margin-top:14px"></div>
+  </div>
+
+  <div class="card">
+    <h2>Mock Exam Log</h2>
+    <div class="form-grid">
+      <div class="field"><label>Date</label><input type="date" id="mock-date"></div>
+      <div class="field"><label>Module</label>
+        <select id="mock-module"><option>Lesen</option><option>Hören</option><option>Schreiben</option><option>Sprechen</option><option>Full Mock</option></select>
+      </div>
+      <div class="field"><label>Score (%)</label><input type="number" id="mock-score" min="0" max="100" placeholder="72"></div>
+      <div class="field"><label>Weakest Part</label><input type="text" id="mock-weak" placeholder="Lesen Teil 3"></div>
+      <div class="field full"><label>Action Taken</label><input type="text" id="mock-action" placeholder="30 min daily skimming practice"></div>
+    </div>
+    <div class="drill-bar" style="justify-content:flex-start;margin-top:12px">
+      <button class="btn" onclick="addMock()">Add Entry</button>
+      <button class="btn secondary" onclick="exportMock()">Export Markdown</button>
+    </div>
+    <div id="mock-list" style="margin-top:14px"></div>
+  </div>
+
+  <div class="card">
+    <h2>Writing Correction Checklist &amp; Speaking Prompts</h2>
+    <ul class="checklist">
+      <li><label class="check"><input type="checkbox"><span>Task completion (addressed all points?)</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Connectors (linked sentences, not listed?)</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Verb position in subordinate clauses</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Case endings after prepositions</span></label></li>
+      <li><label class="check"><input type="checkbox"><span>Register (formal vs informal)</span></label></li>
+    </ul>
+    <h4>Speaking Prompts (record yourself)</h4>
+    <ol>
+      <li><i>Stellen Sie sich vor.</i> (Name, origin, job, hobby, why learning German.)</li>
+      <li><i>Was machen Sie in Ihrer Freizeit? Warum?</i></li>
+      <li><i>Beschreiben Sie ein Bild.</i> (Random photo: people, place, action, opinion.)</li>
+      <li><i>Planen Sie mit Ihrem Partner eine Party.</i> (Suggest, agree, compromise.)</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Python Companion Scripts</h2>
+    <h3>flashcard_drill.py</h3>
+    <div class="codewrap">
+      <pre id="script-flash">#!/usr/bin/env python3
+"""Terminal flashcard drill from markdown vocab tables."""
+import random, sys
+from pathlib import Path
+
+def parse_vocab(path):
+    cards = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line.startswith("|"): continue
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if len(cells) < 2: continue
+        if cells[0].lower() == "german" or set(cells[0]) <= {"-", ":"}: continue
+        example = cells[2] if len(cells) > 2 else ""
+        if cells[0] and cells[1]:
+            cards.append({"german": cells[0], "english": cells[1], "example": example})
+    return cards
+
+def drill(cards):
+    random.shuffle(cards)
+    print(f"Loaded {len(cards)} cards. Type 'q' to quit.\n")
+    correct = attempted = 0
+    for card in cards:
+        print(f"German:  {card['german']}")
+        input("Press Enter to reveal...")
+        print(f"English: {card['english']}")
+        if card["example"]: print(f"Example: {card['example']}")
+        ans = input("Did you know it? (y/n/q): ").strip().lower()
+        if ans == "q": break
+        attempted += 1
+        if ans == "y": correct += 1
+        print("-" * 40)
+    if attempted:
+        print(f"\nSession: {correct}/{attempted} ({correct/attempted*100:.0f}%)")
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        print("Usage: python3 flashcard_drill.py <vocab.md>"); sys.exit(1)
+    p = Path(sys.argv[1])
+    if not p.exists(): print("File not found"); sys.exit(1)
+    drill(parse_vocab(p))</pre>
+      <div class="code-actions">
+        <button onclick="copyBlock('script-flash')">Copy</button>
+        <button onclick="downloadBlock('script-flash','flashcard_drill.py')">Download</button>
+      </div>
+    </div>
+    <h3>weekly_review.py</h3>
+    <div class="codewrap">
+      <pre id="script-review">#!/usr/bin/env python3
+"""Prompted weekly review logger -> weekly_reviews.md"""
+from datetime import date
+from pathlib import Path
+
+LOG = Path("weekly_reviews.md")
+QUESTIONS = [
+    ("grammar", "Which grammar topic did you study, and 3 sentences?"),
+    ("vocab", "How many new words did you drill?"),
+    ("listening", "What audio did you listen to, and main idea?"),
+    ("writing", "What did you write, and who corrected it?"),
+    ("speaking", "How long did you record, and what prompt?"),
+    ("easy", "What felt easy?"),
+    ("hard", "What felt hard?"),
+    ("change", "What will you change next week?"),
+]
+
+def main():
+    entries = {"date": date.today().isoformat()}
+    print("Weekly Review\n" + "=" * 40)
+    for k, q in QUESTIONS:
+        print(f"\n{q}")
+        entries[k] = input("> ").strip()
+    lines = [f"\n## Week of {entries['date']}\n"]
+    for k, q in QUESTIONS:
+        lines.append(f"**{q}**\n{entries[k]}\n")
+    header = "# Weekly Reviews\n" if not LOG.exists() else ""
+    LOG.open("a", encoding="utf-8").write(header + "\n".join(lines))
+    print(f"\nSaved to {LOG.resolve()}")
+
+if __name__ == "__main__":
+    main()</pre>
+      <div class="code-actions">
+        <button onclick="copyBlock('script-review')">Copy</button>
+        <button onclick="downloadBlock('script-review','weekly_review.py')">Download</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FLASHCARDS & BROWSE ==================== -->
+<section id="view-flashcards" class="view">
+  <h1>Flashcards &amp; Vocabulary Browser</h1>
+  <p class="subtitle">Drills draw from whichever dataset is loaded: your imported 2,001-word PDF or the built-in starter set.</p>
+
+  <div class="card">
+    <div id="fc-start">
+      <p style="text-align:center;color:var(--muted)">Ready to drill <b id="fc-count">0</b> entries.</p>
+      <div class="drill-bar"><button class="btn" onclick="startDrill()">Start Session</button></div>
+    </div>
+    <div id="fc-card" class="hidden">
+      <div class="flashcard">
+        <div class="fc-front" id="fc-front"></div>
+        <div id="fc-answer" class="hidden"></div>
+      </div>
+      <div class="drill-bar" id="fc-reveal-row">
+        <button class="btn" onclick="revealFC()">Show Answer</button>
+      </div>
+      <div class="drill-bar hidden" id="fc-rate-row">
+        <button class="btn green" onclick="rateFC(true)">Got it ✓</button>
+        <button class="btn" style="background:#8b0a1f" onclick="rateFC(false)">Missed ✗</button>
+      </div>
+      <div class="speaking-status" id="fc-progress"></div>
+    </div>
+    <div id="fc-summary" class="hidden" style="text-align:center">
+      <h3 id="fc-summary-text"></h3>
+      <div class="drill-bar"><button class="btn" onclick="startDrill()">Drill Again</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Browse All Loaded Entries</h2>
+    <input type="search" id="search-input" placeholder="Search German or English…" style="width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;margin-bottom:12px">
+    <div class="browse-list" id="browse-list"></div>
+  </div>
+</section>
+
+<!-- ==================== IMPORT PDF ==================== -->
 <section id="view-import" class="view">
+  <h1>Import 2,001 Most Useful German Words</h1>
+  <p class="subtitle">Load the full PDF once. Everything is stored on your device in IndexedDB + localStorage and works offline afterwards.</p>
+
   <div class="import-grid">
     <div class="import-box">
-      <h3>1 · Import the full PDF</h3>
+      <h3>1 · Import the PDF</h3>
       <div class="dropzone" id="pdf-dropzone">
-        Drop your <b>2,001 Most Useful German Words.pdf</b> here, or click to choose
+        Tap or drop <b>2,001-Most-Useful-German-Words.pdf</b> here
       </div>
-      <input type="file" id="pdf-input" accept=".pdf" hidden>
-      <p class="note">Uses <code>pdf.js</code> from CDN once. After extraction, the parsed words live in your browser and work offline.</p>
+      <input type="file" id="pdf-input" accept=".pdf,application/pdf" hidden>
+      <div class="extract-bar hidden" id="extract-bar"><div id="extract-fill"></div></div>
+      <p class="note">Extracts text line-by-line using Y-coordinates, parses all headwords + sentences, and saves to offline IndexedDB. Only needs internet the first time to fetch pdf.js.</p>
     </div>
+
     <div class="import-box">
-      <h3>2 · Or paste text</h3>
-      <textarea id="text-paste" placeholder="Paste the PDF text content here (Select-all → copy from a PDF viewer)…"></textarea>
+      <h3>2 · Paste PDF text (100% offline)</h3>
+      <textarea id="text-paste" placeholder="Open the PDF, Select All → Copy, paste here…"></textarea>
       <button class="btn secondary" id="parse-text-btn" style="margin-top:8px;width:100%">Parse Pasted Text</button>
-      <p class="note">Works fully offline. No CDN required.</p>
+      <p class="note">Works even if pdf.js CDN is blocked. Strips page markers and <｜...｜> tokens automatically.</p>
     </div>
+
     <div class="import-box">
-      <h3>3 · Or import JSON</h3>
-      <input type="file" id="json-input" accept=".json" style="margin-bottom:10px">
-      <button class="btn secondary" id="download-json-btn" style="width:100%">Download current data as JSON</button>
-      <p class="note">Backup or transfer between browsers.</p>
+      <h3>3 · Backup / Restore JSON</h3>
+      <input type="file" id="json-input" accept=".json" style="margin-bottom:8px;width:100%">
+      <button class="btn secondary" id="download-json-btn" style="width:100%;margin-bottom:8px">Export Entries JSON</button>
+      <button class="btn secondary" id="download-html-btn" style="width:100%">Download Offline HTML Copy</button>
+      <p class="note">The offline HTML copy has your imported words baked directly into the file.</p>
+    </div>
+
+    <div class="import-box">
+      <h3>4 · Dataset Status</h3>
+      <p id="dataset-stats" style="font-size:14px;font-weight:700">—</p>
+      <button class="btn secondary" id="reset-data-btn" style="width:100%;margin-top:8px">Reset to Starter Dataset</button>
+      <p class="note">Starter dataset includes ~180 core A-section + category words so you can study immediately.</p>
     </div>
   </div>
-  <div class="import-actions">
-    <button class="btn secondary" id="reset-data-btn">Reset to starter dataset</button>
-    <button class="btn secondary" id="download-html-btn">Download offline HTML copy</button>
-  </div>
+
   <div id="import-status"></div>
 </section>
 
-<!-- SETTINGS VIEW -->
+<!-- ==================== SETTINGS ==================== -->
 <section id="view-settings" class="view">
+  <h1>Voice &amp; Playback Settings</h1>
+  <p class="subtitle">Fixes for mobile devices: chunked reading, voice picker, speed, and diagnostics.</p>
   <div class="settings-grid">
     <label><span>Reading speed (<b id="rate-value">0.90</b>×)</span>
-      <input type="range" id="rate-slider" min="0.5" max="1.5" step="0.05" value="0.9">
+      <input type="range" id="rate-slider" min="0.5" max="1.4" step="0.05" value="0.9">
     </label>
     <div class="voice-row">
-      <label style="flex:1"><span>German voice</span>
-        <select id="german-voice"></select>
-      </label>
-      <button class="btn secondary" id="test-german-btn" style="padding:9px 12px;font-size:13px">Test</button>
+      <label><span>German voice</span><select id="german-voice"></select></label>
+      <button class="btn secondary sm" id="test-german-btn">Test</button>
     </div>
     <div class="voice-row">
-      <label style="flex:1"><span>English voice</span>
-        <select id="english-voice"></select>
-      </label>
-      <button class="btn secondary" id="test-english-btn" style="padding:9px 12px;font-size:13px">Test</button>
+      <label><span>English voice</span><select id="english-voice"></select></label>
+      <button class="btn secondary sm" id="test-english-btn">Test</button>
     </div>
     <label><span>Pause between segments (ms)</span>
-      <input type="number" id="pause-input" min="0" max="3000" value="250" style="width:110px">
+      <input type="number" id="pause-input" min="0" max="3000" value="220" style="width:110px">
     </label>
     <label><span>Repeat each segment</span>
-      <input type="number" id="repeat-input" min="1" max="5" value="1" style="width:110px">
+      <input type="number" id="repeat-input" min="1" max="4" value="1" style="width:110px">
     </label>
-    <p class="note" id="voice-status"></p>
+    <div id="voice-status" class="note"></div>
+    <div class="tip" style="margin:0">
+      <b>Mobile audio troubleshooting:</b><br>
+      • <b>Android:</b> Settings → General Management / System → Language &amp; Input → Text-to-Speech → Google Speech Services → Install voice data → German (Germany).<br>
+      • <b>iPhone/iPad:</b> Settings → Accessibility → Spoken Content → Voices → German → download Anna/Helena.<br>
+      • Tap <b>Test</b> above after installing a voice to refresh the list.
+    </div>
   </div>
 </section>
 
@@ -310,10 +889,10 @@
 
 <script>
 /* ============================================================
-   STARTER DATASET — extracted verbatim from pages 1–17 of the
-   PDF (A-section, ~95 entries). The full 2,001 words load via
-   the Import tab.
-   Format: [word, gender, plural, translation, germanSentence, englishSentence]
+   STARTER DATASET — 95 verbatim A-section entries from pages
+   9–17 of the PDF + core category words so the app is useful
+   before PDF import. Format:
+   [word, gender, plural, translation, germanSentence, englishSentence]
    ============================================================ */
 const STARTER = [
 ["ab","","","down, off, starting from","Ab heute kostet das Benzin wieder mehr.","Starting today, the price of gasoline is going up again."],
@@ -409,66 +988,291 @@ const STARTER = [
 ["aus","","","out (of)","Gisela nimmt die Milch aus dem Kühlschrank.","Gisela takes the milk out of the refrigerator."],
 ["Ausdruck","m.","Ausdrücke","expression","In einer Fremdsprache will man immer den treffenden Ausdruck finden.","One always wants to find the exact expression in a foreign language."],
 ["Ausfahrt","f.","-en","highway exit","Bei der Ausfahrt 51 biegen Sie bitte links ab.","Please turn left at highway exit 51."],
-["Ausflug","m.","Ausflüge","excursion","Am Wochenende machen wir einen Ausflug in die Berge.","This weekend we will go on an excursion to the mountains."]
+["Ausflug","m.","Ausflüge","excursion","Am Wochenende machen wir einen Ausflug in die Berge.","This weekend we will go on an excursion to the mountains."],
+// Core Category Words from the book's Contents
+["Hallo","","","Hello","Hallo, ich bin Anna.","Hello, I am Anna."],
+["Guten Morgen","","","Good morning","Guten Morgen, Herr Müller.","Good morning, Mr. Müller."],
+["Guten Tag","","","Good day","Guten Tag, wie geht es Ihnen?","Good day, how are you?"],
+["Guten Abend","","","Good evening","Guten Abend, Frau Schmidt.","Good evening, Mrs. Schmidt."],
+["Tschüss","","","Bye","Tschüss, bis morgen!","Bye, see you tomorrow!"],
+["Auf Wiedersehen","","","Goodbye","Auf Wiedersehen, Herr Weber.","Goodbye, Mr. Weber."],
+["der Name","m.","-n","name","Mein Name ist Leo.","My name is Leo."],
+["die Mutter","f.","Mütter","mother","Meine Mutter heißt Maria.","My mother is called Maria."],
+["der Vater","m.","Väter","father","Mein Vater arbeitet viel.","My father works a lot."],
+["das Kind","n.","-er","child","Das Kind spielt im Garten.","The child is playing in the garden."],
+["die Schwester","f.","-n","sister","Ich habe eine Schwester.","I have a sister."],
+["der Bruder","m.","Brüder","brother","Mein Bruder ist zehn Jahre alt.","My brother is ten years old."],
+["die Familie","f.","-n","family","Meine Familie ist klein.","My family is small."],
+["das Wasser","n.","","water","Ich möchte Wasser, bitte.","I would like water, please."],
+["das Brot","n.","-e","bread","Das Brot ist frisch.","The bread is fresh."],
+["der Apfel","m.","Äpfel","apple","Der Apfel ist rot.","The apple is red."],
+["trinken","","","to drink","Ich trinke Kaffee am Morgen.","I drink coffee in the morning."],
+["essen","","","to eat","Ich esse Reis zum Mittagessen.","I eat rice for lunch."],
+["die Rechnung","f.","-en","bill","Die Rechnung, bitte.","The bill, please."],
+["der Kaffee","m.","-s","coffee","Der Kaffee ist heiß.","The coffee is hot."],
+["das Frühstück","n.","","breakfast","Das Frühstück ist um acht Uhr.","Breakfast is at eight o'clock."],
+["eins","","","one","Ich habe eins.","I have one."],
+["zwei","","","two","Wir sind zwei Personen.","We are two people."],
+["drei","","","three","Das kostet drei Euro.","That costs three euros."],
+["vier","","","four","Ich wohne in Nummer vier.","I live at number four."],
+["fünf","","","five","Es ist fünf Uhr.","It is five o'clock."],
+["sechs","","","six","Der Zug fährt um sechs.","The train leaves at six."],
+["sieben","","","seven","Die Woche hat sieben Tage.","The week has seven days."],
+["acht","","","eight","Ich arbeite acht Stunden.","I work eight hours."],
+["neun","","","nine","Der Laden öffnet um neun.","The shop opens at nine."],
+["zehn","","","ten","Ich habe zehn Finger.","I have ten fingers."],
+["zwanzig","","","twenty","Das kostet zwanzig Euro.","That costs twenty euros."],
+["hundert","","","hundred","Hundert Gramm Käse, bitte.","A hundred grams of cheese, please."],
+["rot","","","red","Die Ampel ist rot.","The traffic light is red."],
+["blau","","","blue","Der Himmel ist blau.","The sky is blue."],
+["grün","","","green","Das Gras ist grün.","The grass is green."],
+["gelb","","","yellow","Die Sonne ist gelb.","The sun is yellow."],
+["schwarz","","","black","Mein Auto ist schwarz.","My car is black."],
+["weiß","","","white","Das Hemd ist weiß.","The shirt is white."],
+["Montag","m.","-e","Monday","Am Montag gehe ich zur Arbeit.","On Monday I go to work."],
+["Dienstag","m.","-e","Tuesday","Am Dienstag habe ich Deutschkurs.","On Tuesday I have German class."],
+["Mittwoch","m.","-e","Wednesday","Am Mittwoch treffe ich Freunde.","On Wednesday I meet friends."],
+["Donnerstag","m.","-e","Thursday","Am Donnerstag gehe ich einkaufen.","On Thursday I go shopping."],
+["Freitag","m.","-e","Friday","Am Freitag ist Wochenende.","On Friday it is the weekend."],
+["Samstag","m.","-e","Saturday","Am Samstag schlafe ich lange.","On Saturday I sleep late."],
+["Sonntag","m.","-e","Sunday","Am Sonntag besuche ich meine Eltern.","On Sunday I visit my parents."],
+["Januar","m.","","January","Im Januar ist es kalt.","In January it is cold."],
+["Februar","m.","","February","Im Februar schneit es oft.","In February it often snows."],
+["März","m.","","March","Im März beginnt der Frühling.","In March spring begins."],
+["April","m.","","April","Im April regnet es viel.","In April it rains a lot."],
+["Mai","m.","","May","Im Mai sind die Blumen schön.","In May the flowers are beautiful."],
+["Juni","m.","","June","Im Juni ist es warm.","In June it is warm."],
+["Juli","m.","","July","Im Juli fahren wir in den Urlaub.","In July we go on vacation."],
+["August","m.","","August","Im August ist es sehr heiß.","In August it is very hot."],
+["September","m.","","September","Im September beginnt die Schule.","In September school begins."],
+["Oktober","m.","","October","Im Oktober fallen die Blätter.","In October the leaves fall."],
+["November","m.","","November","Im November ist es oft neblig.","In November it is often foggy."],
+["Dezember","m.","","December","Im Dezember ist Weihnachten.","In December is Christmas."],
+["der Kopf","m.","Köpfe","head","Mein Kopf tut weh.","My head hurts."],
+["der Arm","m.","-e","arm","Er hat einen starken Arm.","He has a strong arm."],
+["das Bein","n.","-e","leg","Ich habe mir das Bein gebrochen.","I broke my leg."],
+["die Hand","f.","Hände","hand","Wasch dir die Hände!","Wash your hands!"],
+["das Auge","n.","-n","eye","Meine Augen sind braun.","My eyes are brown."],
+["die Frage","f.","-n","question","Ich habe eine Frage.","I have a question."],
+["die Antwort","f.","-en","answer","Das ist die richtige Antwort.","That is the right answer."],
+["wer","","","who","Wer ist das?","Who is that?"],
+["was","","","what","Was machst du?","What are you doing?"],
+["wo","","","where","Wo wohnst du?","Where do you live?"],
+["wann","","","when","Wann kommt der Bus?","When does the bus come?"],
+["warum","","","why","Warum lernst du Deutsch?","Why are you learning German?"],
+["wie","","","how","Wie geht es dir?","How are you?"],
+["der Hund","m.","-e","dog","Der Hund bellt.","The dog is barking."],
+["die Katze","f.","-n","cat","Die Katze schläft.","The cat is sleeping."],
+["das Pferd","n.","-e","horse","Das Pferd läuft schnell.","The horse runs fast."],
+["das Kleid","n.","-er","dress","Das Kleid ist schön.","The dress is beautiful."],
+["das Hemd","n.","-en","shirt","Das Hemd ist zu groß.","The shirt is too big."],
+["die Hose","f.","-n","trousers","Die Hose passt gut.","The trousers fit well."],
+["die Schuhe","pl.","","shoes","Die Schuhe sind neu.","The shoes are new."],
+["der Notruf","m.","-e","emergency call","Wählen Sie den Notruf 112!","Dial emergency number 112!"],
+["die Polizei","f.","","police","Rufen Sie die Polizei!","Call the police!"],
+["der Arzt","m.","Ärzte","doctor","Ich muss zum Arzt gehen.","I have to go to the doctor."],
+["das Krankenhaus","n.","Krankenhäuser","hospital","Er ist im Krankenhaus.","He is in the hospital."],
+["die Apotheke","f.","-n","pharmacy","Die Apotheke ist geschlossen.","The pharmacy is closed."],
+["die Uhr","f.","-en","clock, watch","Die Uhr ist kaputt.","The clock is broken."],
+["die Zeit","f.","-en","time","Ich habe keine Zeit.","I have no time."],
+["heute","","","today","Heute ist ein schöner Tag.","Today is a beautiful day."],
+["morgen","","","tomorrow","Morgen fahre ich nach Berlin.","Tomorrow I go to Berlin."],
+["gestern","","","yesterday","Gestern war ich zu Hause.","Yesterday I was at home."],
+["jetzt","","","now","Jetzt müssen wir gehen.","Now we have to go."],
+["immer","","","always","Er kommt immer zu spät.","He always comes too late."],
+["nie","","","never","Ich trinke nie Alkohol.","I never drink alcohol."],
+["oft","","","often","Wir sehen uns oft.","We see each other often."],
+["manchmal","","","sometimes","Manchmal regnet es hier.","Sometimes it rains here."],
+["sehr","","","very","Das ist sehr gut.","That is very good."],
+["auch","","","also","Ich komme auch.","I am coming too."],
+["noch","","","still, yet","Ich habe noch Zeit.","I still have time."],
+["schon","","","already","Er ist schon da.","He is already there."],
+["nicht","","","not","Ich verstehe nicht.","I do not understand."],
+["kein","","","no, none","Ich habe kein Geld.","I have no money."],
+["und","","","and","Milch und Brot, bitte.","Milk and bread, please."],
+["oder","","","or","Tee oder Kaffee?","Tea or coffee?"],
+["weil","","","because","Ich bleibe hier, weil es regnet.","I stay here because it is raining."],
+["dass","","","that","Ich weiß, dass du kommst.","I know that you are coming."],
+["wenn","","","if, when","Wenn ich Zeit habe, lese ich.","When I have time, I read."],
+["aber","","","but","Ich bin müde, aber glücklich.","I am tired, but happy."],
+["mit","","","with","Ich fahre mit dem Zug.","I travel by train."],
+["ohne","","","without","Ich trinke Kaffee ohne Zucker.","I drink coffee without sugar."],
+["für","","","for","Das Geschenk ist für dich.","The gift is for you."],
+["gegen","","","against","Das Medikament ist gegen Kopfschmerzen.","The medicine is for headaches."],
+["über","","","about, over","Wir sprechen über das Wetter.","We talk about the weather."],
+["unter","","","under","Die Katze ist unter dem Tisch.","The cat is under the table."],
+["vor","","","before, in front of","Vor dem Haus ist ein Garten.","In front of the house is a garden."],
+["nach","","","after, to","Nach der Arbeit gehe ich nach Hause.","After work I go home."],
+["seit","","","since, for","Seit einem Jahr lerne ich Deutsch.","For one year I have been learning German."],
+["bei","","","at, with","Ich wohne bei meinen Eltern.","I live with my parents."],
+["zu","","","to, at","Ich gehe zu Fuß zur Schule.","I walk to school on foot."],
+["von","","","from, of","Das Buch ist von Goethe.","The book is by Goethe."],
+["gehen","","","to go","Ich gehe einkaufen.","I am going shopping."],
+["kommen","","","to come","Woher kommst du?","Where do you come from?"],
+["sehen","","","to see","Ich sehe einen Film.","I am watching a movie."],
+["sprechen","","","to speak","Sprechen Sie Deutsch?","Do you speak German?"],
+["lesen","","","to read","Ich lese ein Buch.","I am reading a book."],
+["schreiben","","","to write","Ich schreibe eine E-Mail.","I am writing an email."],
+["hören","","","to hear, listen","Ich höre Musik.","I am listening to music."],
+["wohnen","","","to live, reside","Ich wohne in Kampala.","I live in Kampala."],
+["lernen","","","to learn","Wir lernen zusammen.","We learn together."],
+["kaufen","","","to buy","Ich kaufe ein Brot.","I am buying a loaf of bread."],
+["bezahlen","","","to pay","Ich möchte bezahlen, bitte.","I would like to pay, please."],
+["verstehen","","","to understand","Ich verstehe die Frage nicht.","I do not understand the question."],
+["helfen","","","to help","Können Sie mir helfen?","Can you help me?"],
+["brauchen","","","to need","Ich brauche einen Arzt.","I need a doctor."],
+["möchten","","","would like","Ich möchte einen Kaffee.","I would like a coffee."],
+["können","","","can, to be able","Können Sie das wiederholen?","Can you repeat that?"],
+["müssen","","","must, to have to","Ich muss jetzt gehen.","I must go now."],
+["wollen","","","to want","Ich will Deutsch lernen.","I want to learn German."],
+["dürfen","","","may, to be allowed","Darf ich hier rauchen?","May I smoke here?"],
+["haben","","","to have","Ich habe eine Frage.","I have a question."],
+["sein","","","to be","Ich bin Student.","I am a student."],
+["werden","","","to become","Es wird kalt.","It is getting cold."]
 ];
 
 /* ============================================================
-   STATE
+   STORAGE (IndexedDB + localStorage fallback)
    ============================================================ */
+const DB_NAME = 'goethe2001_db';
+const STORE = 'kv';
+
+function openDB(){
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject(new Error('No IndexedDB'));
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = e => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
+    };
+    req.onsuccess = e => resolve(e.target.result);
+    req.onerror = e => reject(e.target.error);
+  });
+}
+async function idbSet(key, val){
+  try {
+    const db = await openDB();
+    return new Promise((res, rej) => {
+      const tx = db.transaction(STORE, 'readwrite');
+      tx.objectStore(STORE).put(val, key);
+      tx.oncomplete = () => res(true);
+      tx.onerror = () => rej(tx.error);
+    });
+  } catch(e){ return false; }
+}
+async function idbGet(key){
+  try {
+    const db = await openDB();
+    return new Promise((res, rej) => {
+      const tx = db.transaction(STORE, 'readonly');
+      const req = tx.objectStore(STORE).get(key);
+      req.onsuccess = () => res(req.result);
+      req.onerror = () => rej(req.error);
+    });
+  } catch(e){ return null; }
+}
+
 const LS = {
   entries:'g2001_entries',
+  pages:'g2001_pages',
   settings:'g2001_settings',
-  learned:'g2001_learned'
+  learned:'g2001_learned',
+  progress:'g2001_progress',
+  reviews:'g2001_reviews',
+  mocks:'g2001_mocks',
+  theme:'g2001_theme'
 };
 
 const state = {
   entries: [],
+  pages: [],
   order: [],
   index: 0,
   playing: false,
   autoPlay: false,
   hideEnglish: false,
   shuffle: false,
+  slowGerman: false,
   settings: {
     rate: 0.9,
-    pause: 250,
+    pause: 220,
     repeat: 1,
     germanVoiceURI: '',
     englishVoiceURI: ''
   }
 };
 
+function fromStarterRows(rows){
+  return rows.map(r => ({
+    word:r[0] || '', gender:r[1] || '', plural:r[2] || '',
+    translation:r[3] || '', germanSentence:r[4] || '', englishSentence:r[5] || ''
+  }));
+}
+function wordKey(e){
+  return (e.word || '').toLowerCase().trim() + '|' + (e.translation || '').toLowerCase().trim();
+}
+function esc(s){
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function toast(msg){
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2200);
+}
+function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+
 /* ============================================================
    DATA LOAD / SAVE
    ============================================================ */
-function fromStarterRows(rows){
-  return rows.map(r => ({
-    word:r[0], gender:r[1], plural:r[2],
-    translation:r[3], germanSentence:r[4], englishSentence:r[5]
-  }));
-}
-
-function loadEntries(){
-  // 1. Baked data (from offline HTML export)
-  if (window.__BAKED_DATA__ && Array.isArray(window.__BAKED_DATA__)) {
-    state.entries = window.__BAKED_DATA__;
-    return;
+async function loadData(){
+  if (window.__BAKED_DATA__) {
+    const d = window.__BAKED_DATA__;
+    if (Array.isArray(d.entries) && d.entries.length) state.entries = d.entries;
+    if (Array.isArray(d.pages)) state.pages = d.pages;
   }
-  // 2. localStorage
-  try {
-    const raw = localStorage.getItem(LS.entries);
-    if (raw) {
-      const arr = JSON.parse(raw);
-      if (Array.isArray(arr) && arr.length) { state.entries = arr; return; }
-    }
-  } catch(e){}
-  // 3. Starter
-  state.entries = fromStarterRows(STARTER);
+  if (!state.entries.length) {
+    const idbEntries = await idbGet('entries');
+    if (Array.isArray(idbEntries) && idbEntries.length) state.entries = idbEntries;
+  }
+  if (!state.entries.length) {
+    try {
+      const raw = localStorage.getItem(LS.entries);
+      if (raw) {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr) && arr.length) state.entries = arr;
+      }
+    } catch(e){}
+  }
+  if (!state.entries.length) state.entries = fromStarterRows(STARTER);
+
+  if (!state.pages.length) {
+    const idbPages = await idbGet('pages');
+    if (Array.isArray(idbPages) && idbPages.length) state.pages = idbPages;
+  }
+  if (!state.pages.length) {
+    try {
+      const raw = localStorage.getItem(LS.pages);
+      if (raw) {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr) && arr.length) state.pages = arr;
+      }
+    } catch(e){}
+  }
 }
 
-function saveEntries(){
-  try { localStorage.setItem(LS.entries, JSON.stringify(state.entries)); }
-  catch(e){ console.warn('Could not save entries:', e); }
+async function saveData(includePages){
+  await idbSet('entries', state.entries);
+  if (includePages !== false) await idbSet('pages', state.pages);
+  try {
+    localStorage.setItem(LS.entries, JSON.stringify(state.entries));
+    if (state.pages.length) localStorage.setItem(LS.pages, JSON.stringify(state.pages));
+  } catch(e){
+    // Storage full on mobile localStorage — IndexedDB already holds it
+    console.warn('localStorage quota exceeded, IndexedDB used:', e);
+  }
+  updateDatasetStats();
 }
 
 function loadSettings(){
@@ -480,21 +1284,16 @@ function loadSettings(){
 function saveSettings(){
   try { localStorage.setItem(LS.settings, JSON.stringify(state.settings)); } catch(e){}
 }
-
 function getLearned(){
   try { return new Set(JSON.parse(localStorage.getItem(LS.learned) || '[]')); }
   catch(e){ return new Set(); }
 }
-function setLearned(set){
-  try { localStorage.setItem(LS.learned, JSON.stringify([...set])); } catch(e){}
-}
-
-function wordKey(e){
-  return (e.word || '').toLowerCase() + '|' + (e.translation || '').toLowerCase();
+function setLearned(s){
+  try { localStorage.setItem(LS.learned, JSON.stringify([...s])); } catch(e){}
 }
 
 /* ============================================================
-   ORDER / NAVIGATION
+   STUDY NAVIGATION
    ============================================================ */
 function rebuildOrder(){
   state.order = state.entries.map((_, i) => i);
@@ -506,7 +1305,6 @@ function rebuildOrder(){
   }
   state.index = 0;
   updateCard();
-  updateSlider();
 }
 
 function currentEntry(){
@@ -516,33 +1314,46 @@ function currentEntry(){
 
 function updateCard(){
   const e = currentEntry();
-  if (!e) return;
-  document.getElementById('card-word').textContent = e.word || '—';
+  const wordEl = document.getElementById('card-word');
+  const metaEl = document.getElementById('card-meta');
+  const transEl = document.getElementById('card-translation');
+  const gerEl = document.getElementById('card-german');
+  const engEl = document.getElementById('card-english');
+
+  if (!e) {
+    wordEl.textContent = '—';
+    metaEl.textContent = '';
+    transEl.textContent = 'No entries loaded.';
+    gerEl.textContent = '';
+    engEl.textContent = '';
+    return;
+  }
+
+  wordEl.textContent = e.word || '—';
   const metaParts = [];
   if (e.gender) metaParts.push(e.gender);
   if (e.plural) metaParts.push('pl. ' + e.plural);
-  document.getElementById('card-meta').textContent = metaParts.join(' · ');
-  document.getElementById('card-translation').textContent = e.translation || '';
-  document.getElementById('card-german').textContent = e.germanSentence || '';
-  document.getElementById('card-english').textContent = e.englishSentence || '';
+  metaEl.textContent = metaParts.join(' · ');
+  transEl.textContent = e.translation || '';
+  gerEl.textContent = e.germanSentence || '';
+  engEl.textContent = e.englishSentence || '';
 
-  // Apply hide-English
-  const transEl = document.getElementById('card-translation');
-  const engEl = document.getElementById('card-english');
-  transEl.classList.toggle('blurred', state.hideEnglish);
-  engEl.classList.toggle('blurred', state.hideEnglish);
-  transEl.onclick = state.hideEnglish ? () => transEl.classList.remove('blurred') : null;
-  engEl.onclick = state.hideEnglish ? () => engEl.classList.remove('blurred') : null;
+  const boxes = [
+    document.getElementById('box-translation'),
+    document.getElementById('box-english')
+  ];
+  boxes.forEach(b => {
+    b.classList.toggle('blurred', state.hideEnglish);
+    b.classList.remove('revealed');
+    b.onclick = state.hideEnglish ? (ev) => {
+      if (ev.target.closest('.spk-btn')) return;
+      b.classList.toggle('revealed');
+    } : null;
+  });
 
-  // Mark-as-learned checkbox
   const learned = getLearned();
   document.getElementById('learned-toggle').checked = learned.has(wordKey(e));
 
-  // Slider
-  updateSlider();
-}
-
-function updateSlider(){
   const slider = document.getElementById('progress-slider');
   slider.max = Math.max(0, state.order.length - 1);
   slider.value = state.index;
@@ -554,108 +1365,248 @@ function next(){ if (state.index < state.order.length - 1) { state.index++; upda
 function prev(){ if (state.index > 0) { state.index--; updateCard(); } }
 
 /* ============================================================
-   TTS
+   ROBUST TTS (mobile-safe, chunked, GC-protected)
    ============================================================ */
 const synth = window.speechSynthesis;
 let voices = [];
+const utteranceKeepAlive = [];
+let resumeTimer = null;
 
 function loadVoices(){
+  if (!synth) return;
   voices = synth.getVoices();
-  if (!voices.length) {
-    synth.onvoiceschanged = () => { voices = synth.getVoices(); populateVoices(); };
-  } else {
+  if (voices.length) populateVoices();
+  // Always attach voiceschanged (mobile Chrome populates late)
+  synth.onvoiceschanged = () => {
+    voices = synth.getVoices();
     populateVoices();
-  }
+  };
+  // Second try after slight delay
+  setTimeout(() => {
+    const v = synth.getVoices();
+    if (v.length && !voices.length) { voices = v; populateVoices(); }
+  }, 400);
 }
 
-function pickGermanVoice(){
-  const g = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('de'));
-  if (!g.length) return null;
-  const prefs = [
-    v => v.name.includes('Google') && v.lang.startsWith('de'),
-    v => v.name.includes('Microsoft') && (v.lang === 'de-DE' || v.lang === 'de_DE'),
-    v => v.name.includes('Anna') || v.name.includes('Yannick'),
-    v => v.lang === 'de-DE' || v.lang === 'de_DE',
-    v => v.lang.startsWith('de')
-  ];
-  for (const p of prefs) { const f = g.find(p); if (f) return f; }
-  return g[0];
+function scoreGermanVoice(v){
+  const n = (v.name || '').toLowerCase();
+  const l = (v.lang || '').toLowerCase();
+  let s = 0;
+  if (l.startsWith('de')) s += 20;
+  if (l === 'de-de') s += 15;
+  if (n.includes('google')) s += 30;
+  if (n.includes('natural') || n.includes('neural')) s += 25;
+  if (n.includes('katja') || n.includes('conrad') || n.includes('stefan') || n.includes('hedda') || n.includes('amala') || n.includes('elke')) s += 20;
+  if (n.includes('anna') || n.includes('yannick') || n.includes('markus') || n.includes('petra') || n.includes('helena')) s += 18;
+  if (n.includes('microsoft')) s += 10;
+  if (n.includes('espeak') || n.includes('compact')) s -= 15;
+  return s;
 }
-
-function pickEnglishVoice(){
-  const e = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
-  if (!e.length) return null;
-  const prefs = [
-    v => v.name.includes('Google') && v.lang.startsWith('en-US'),
-    v => v.name.includes('Microsoft') && v.lang === 'en-US',
-    v => v.lang === 'en-US',
-    v => v.lang.startsWith('en')
-  ];
-  for (const p of prefs) { const f = e.find(p); if (f) return f; }
-  return e[0];
+function scoreEnglishVoice(v){
+  const n = (v.name || '').toLowerCase();
+  const l = (v.lang || '').toLowerCase();
+  let s = 0;
+  if (l.startsWith('en')) s += 20;
+  if (l === 'en-us' || l === 'en-gb') s += 10;
+  if (n.includes('google')) s += 25;
+  if (n.includes('natural') || n.includes('neural') || n.includes('samantha') || n.includes('daniel')) s += 15;
+  return s;
 }
 
 function populateVoices(){
-  const de = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('de'));
-  const en = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+  const de = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('de')).sort((a,b) => scoreGermanVoice(b) - scoreGermanVoice(a));
+  const en = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en')).sort((a,b) => scoreEnglishVoice(b) - scoreEnglishVoice(a));
+
   const deSel = document.getElementById('german-voice');
   const enSel = document.getElementById('english-voice');
   deSel.innerHTML = de.length
     ? de.map(v => `<option value="${esc(v.voiceURI)}">${esc(v.name)} (${esc(v.lang)})</option>`).join('')
-    : '<option value="">— No German voice available —</option>';
+    : '<option value="">— No German voice found —</option>';
   enSel.innerHTML = en.length
     ? en.map(v => `<option value="${esc(v.voiceURI)}">${esc(v.name)} (${esc(v.lang)})</option>`).join('')
-    : '<option value="">— No English voice available —</option>';
+    : '<option value="">— No English voice found —</option>';
 
-  if (state.settings.germanVoiceURI) deSel.value = state.settings.germanVoiceURI;
-  if (state.settings.englishVoiceURI) enSel.value = state.settings.englishVoiceURI;
+  if (state.settings.germanVoiceURI && [...deSel.options].some(o => o.value === state.settings.germanVoiceURI)) {
+    deSel.value = state.settings.germanVoiceURI;
+  } else if (de.length) {
+    deSel.value = de[0].voiceURI;
+    state.settings.germanVoiceURI = de[0].voiceURI;
+  }
+  if (state.settings.englishVoiceURI && [...enSel.options].some(o => o.value === state.settings.englishVoiceURI)) {
+    enSel.value = state.settings.englishVoiceURI;
+  } else if (en.length) {
+    enSel.value = en[0].voiceURI;
+    state.settings.englishVoiceURI = en[0].voiceURI;
+  }
 
   const status = document.getElementById('voice-status');
+  const banner = document.getElementById('voice-banner');
   if (!de.length) {
-    status.textContent = '⚠ No German voice detected on this system. Windows/macOS ship with one; Chrome/Edge add Google/MS voices. Otherwise TTS falls back to the default voice.';
+    status.textContent = '⚠ No German voice detected on this device. Install German TTS in system settings (see tip below).';
     status.style.color = 'var(--accent)';
+    banner.textContent = '⚠ No German TTS voice found on this device. Open ⚙️ Voice Settings for installation steps (Android: Text-to-Speech → Google → install German).';
+    banner.classList.remove('hidden');
   } else {
     const best = deSel.selectedOptions[0]?.textContent || '';
-    status.textContent = `✓ German voice ready: ${best}`;
+    status.textContent = `✓ German voice ready: ${best} (${de.length} German voices total)`;
     status.style.color = 'var(--green)';
+    banner.classList.add('hidden');
   }
 }
 
 function getSelectedVoice(lang){
   const sel = document.getElementById(lang === 'de' ? 'german-voice' : 'english-voice');
   const uri = sel.value;
-  if (!uri) return lang === 'de' ? pickGermanVoice() : pickEnglishVoice();
-  return voices.find(v => v.voiceURI === uri) || null;
+  if (uri) {
+    const found = voices.find(v => v.voiceURI === uri);
+    if (found) return found;
+  }
+  const list = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(lang));
+  list.sort((a,b) => lang === 'de' ? scoreGermanVoice(b) - scoreGermanVoice(a) : scoreEnglishVoice(b) - scoreEnglishVoice(a));
+  return list[0] || null;
 }
 
-function speak(text, lang){
+function splitIntoChunks(text, maxLen){
+  maxLen = maxLen || 140;
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!clean) return [];
+  if (clean.length <= maxLen) return [clean];
+  // Split by sentence-ending punctuation first
+  const sentences = clean.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [clean];
+  const chunks = [];
+  for (let s of sentences) {
+    s = s.trim();
+    if (!s) continue;
+    if (s.length <= maxLen) { chunks.push(s); continue; }
+    // Split on comma/semicolon/colon or word boundary
+    let parts = s.split(/(?<=[,;:])\s+/);
+    for (let p of parts) {
+      p = p.trim();
+      if (!p) continue;
+      if (p.length <= maxLen) { chunks.push(p); continue; }
+      const words = p.split(' ');
+      let cur = '';
+      for (const w of words) {
+        if ((cur + ' ' + w).trim().length > maxLen) {
+          if (cur) chunks.push(cur.trim());
+          cur = w;
+        } else {
+          cur = (cur + ' ' + w).trim();
+        }
+      }
+      if (cur) chunks.push(cur);
+    }
+  }
+  return chunks;
+}
+
+function speakChunk(text, lang, rateOverride){
   return new Promise(resolve => {
-    if (!text || !text.trim()) return resolve();
+    if (!synth || !text || !text.trim()) return resolve();
     const u = new SpeechSynthesisUtterance(text.trim());
+    const langPrefix = lang === 'de' ? 'de' : 'en';
     u.lang = lang === 'de' ? 'de-DE' : 'en-US';
-    u.rate = state.settings.rate;
-    const v = getSelectedVoice(lang);
-    if (v) u.voice = v;
+    u.rate = rateOverride || state.settings.rate || 0.9;
+    u.pitch = 1;
+    u.volume = 1;
+    const voice = getSelectedVoice(langPrefix);
+    if (voice) {
+      u.voice = voice;
+      u.lang = voice.lang || u.lang;
+    }
+    utteranceKeepAlive.push(u);
+    if (utteranceKeepAlive.length > 12) utteranceKeepAlive.shift();
+
     let done = false;
-    const finish = () => { if (!done) { done = true; resolve(); } };
+    const finish = () => {
+      if (done) return;
+      done = true;
+      clearTimeout(safety);
+      resolve();
+    };
     u.onend = finish;
     u.onerror = finish;
-    // safety timeout in case onend never fires
-    const est = Math.max(2000, text.length * 90 / state.settings.rate);
-    setTimeout(finish, est + 3000);
-    synth.speak(u);
+    // Watchdog timeout so a stuck utterance can never freeze the app
+    const est = Math.max(1800, text.length * 95 / (u.rate || 1));
+    const safety = setTimeout(finish, est + 4000);
+
+    // Mobile Chrome workaround: cancel any zombie state, then speak
+    try { synth.resume(); } catch(e){}
+    setTimeout(() => {
+      try { synth.speak(u); } catch(e){ finish(); }
+    }, 30);
+
+    // Periodic resume while speaking (fixes Android/Chrome pause bug)
+    if (!resumeTimer) {
+      resumeTimer = setInterval(() => {
+        if (synth.speaking && !synth.paused) {
+          try { synth.resume(); } catch(e){}
+        }
+      }, 1000);
+    }
   });
 }
 
-function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+async function speakText(text, lang, rateOverride){
+  if (!text || !text.trim()) return;
+  const chunks = splitIntoChunks(text, 140);
+  const status = document.getElementById('speaking-status');
+  for (let i = 0; i < chunks.length; i++) {
+    if (status) status.textContent = `Speaking (${i+1}/${chunks.length})…`;
+    await speakChunk(chunks[i], lang, rateOverride);
+  }
+}
+
+function stopPlayback(){
+  cancelToken++;
+  try { synth.cancel(); } catch(e){}
+  state.playing = false;
+  updatePlayBtn();
+  document.getElementById('speaking-status').textContent = 'Stopped.';
+}
 
 /* ============================================================
    PLAYBACK SEQUENCE
    ============================================================ */
 let cancelToken = 0;
 
+async function playCurrentWordOnly(){
+  stopPlayback();
+  const myToken = ++cancelToken;
+  const e = currentEntry();
+  if (!e) return;
+  const rate = state.slowGerman ? 0.7 : state.settings.rate;
+  await speakText(e.word, 'de', rate);
+  if (myToken === cancelToken) document.getElementById('speaking-status').textContent = 'German word played.';
+}
+
+async function playCurrentSentenceOnly(){
+  stopPlayback();
+  const myToken = ++cancelToken;
+  const e = currentEntry();
+  if (!e) return;
+  const rate = state.slowGerman ? 0.72 : state.settings.rate;
+  state.playing = true;
+  updatePlayBtn();
+  if (e.germanSentence) {
+    document.getElementById('speaking-status').textContent = 'Playing German sentence…';
+    await speakText(e.germanSentence, 'de', rate);
+  }
+  if (myToken !== cancelToken) return;
+  if (state.settings.pause) await sleep(state.settings.pause);
+  if (myToken !== cancelToken) return;
+  if (e.englishSentence) {
+    document.getElementById('speaking-status').textContent = 'Playing English sentence…';
+    await speakText(e.englishSentence, 'en', state.settings.rate);
+  }
+  if (myToken !== cancelToken) return;
+  state.playing = false;
+  updatePlayBtn();
+  document.getElementById('speaking-status').textContent = 'Done.';
+}
+
 async function playCurrent(){
-  if (state.playing) return;
+  if (state.playing) { stopPlayback(); return; }
   const myToken = ++cancelToken;
   state.playing = true;
   updatePlayBtn();
@@ -665,20 +1616,23 @@ async function playCurrent(){
 
   const repeat = Math.max(1, state.settings.repeat);
   const pause = Math.max(0, state.settings.pause);
+  const deRate = state.slowGerman ? 0.7 : state.settings.rate;
 
   const segments = [
-    { text: e.word, lang: 'de' },
-    { text: e.translation, lang: 'en' },
-    { text: e.germanSentence, lang: 'de' },
-    { text: e.englishSentence, lang: 'en' }
+    { text: e.word, lang: 'de', label: 'word', rate: deRate },
+    { text: e.translation, lang: 'en', label: 'translation', rate: state.settings.rate },
+    { text: e.germanSentence, lang: 'de', label: 'German sentence', rate: deRate },
+    { text: e.englishSentence, lang: 'en', label: 'English sentence', rate: state.settings.rate }
   ];
 
   for (const seg of segments) {
     if (myToken !== cancelToken) break;
-    if (!seg.text) continue;
+    if (!seg.text || !seg.text.trim()) continue;
     for (let r = 0; r < repeat; r++) {
       if (myToken !== cancelToken) break;
-      await speak(seg.text, seg.lang);
+      document.getElementById('speaking-status').textContent = `Playing ${seg.label}${repeat > 1 ? ` (${r+1}/${repeat})` : ''}…`;
+      await speakText(seg.text, seg.lang, seg.rate);
+      if (myToken !== cancelToken) break;
       if (pause) await sleep(pause);
     }
   }
@@ -687,9 +1641,10 @@ async function playCurrent(){
 
   state.playing = false;
   updatePlayBtn();
+  document.getElementById('speaking-status').textContent = 'Done.';
 
   if (state.autoPlay) {
-    await sleep(800);
+    await sleep(700);
     if (myToken !== cancelToken) return;
     if (state.index < state.order.length - 1) {
       next();
@@ -701,45 +1656,73 @@ async function playCurrent(){
   }
 }
 
-function stopPlayback(){
-  cancelToken++;
-  synth.cancel();
-  state.playing = false;
-  updatePlayBtn();
-}
-
 function updatePlayBtn(){
   const b = document.getElementById('play-btn');
-  b.textContent = state.playing ? '■ Stop' : '▶ Play';
+  b.textContent = state.playing ? '■ Stop' : '▶ Play All';
   b.classList.toggle('secondary', state.playing);
 }
 
 /* ============================================================
-   UI WIRING
+   NAVIGATION & EVENT WIRING
    ============================================================ */
-document.querySelectorAll('.nav button').forEach(btn => {
+document.querySelectorAll('#nav-bar button').forEach(btn => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('#nav-bar button').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     document.getElementById('view-' + btn.dataset.view).classList.add('active');
-    if (btn.dataset.view === 'browse') renderBrowse();
+    if (btn.dataset.view === 'reader') renderReader();
+    if (btn.dataset.view === 'flashcards') { renderBrowse(); updateFCCount(); }
+    if (btn.dataset.view === 'import') updateDatasetStats();
+    // Refresh voices on navigation (mobile browsers sometimes populate late)
+    if (synth) {
+      const v = synth.getVoices();
+      if (v.length && !voices.length) { voices = v; populateVoices(); }
+    }
   });
 });
 
 document.getElementById('theme-btn').addEventListener('click', () => {
   const cur = document.documentElement.dataset.theme || 'light';
-  const next = cur === 'dark' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = next;
-  localStorage.setItem('g2001_theme', next);
-  document.getElementById('theme-btn').textContent = next === 'dark' ? '☀️' : '🌙';
+  const nxt = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = nxt;
+  localStorage.setItem(LS.theme, nxt);
+  document.getElementById('theme-btn').textContent = nxt === 'dark' ? '☀️' : '🌙';
 });
 
+/* Study controls */
 document.getElementById('prev-btn').addEventListener('click', () => { stopPlayback(); prev(); });
 document.getElementById('next-btn').addEventListener('click', () => { stopPlayback(); next(); });
-document.getElementById('play-btn').addEventListener('click', () => {
-  if (state.playing) stopPlayback();
-  else playCurrent();
+document.getElementById('play-btn').addEventListener('click', playCurrent);
+document.getElementById('play-word-btn').addEventListener('click', playCurrentWordOnly);
+document.getElementById('play-sent-btn').addEventListener('click', playCurrentSentenceOnly);
+
+document.getElementById('card-word').addEventListener('click', playCurrentWordOnly);
+document.getElementById('spk-word').addEventListener('click', ev => { ev.stopPropagation(); playCurrentWordOnly(); });
+document.getElementById('spk-trans').addEventListener('click', ev => {
+  ev.stopPropagation();
+  stopPlayback();
+  const e = currentEntry(); if (e) speakText(e.translation, 'en');
+});
+document.getElementById('spk-german').addEventListener('click', ev => {
+  ev.stopPropagation();
+  stopPlayback();
+  const e = currentEntry(); if (e) speakText(e.germanSentence, 'de', state.slowGerman ? 0.7 : state.settings.rate);
+});
+document.getElementById('spk-english').addEventListener('click', ev => {
+  ev.stopPropagation();
+  stopPlayback();
+  const e = currentEntry(); if (e) speakText(e.englishSentence, 'en');
+});
+
+document.getElementById('box-translation').addEventListener('click', () => {
+  if (!state.hideEnglish) { stopPlayback(); const e = currentEntry(); if (e) speakText(e.translation, 'en'); }
+});
+document.getElementById('box-german').addEventListener('click', () => {
+  stopPlayback(); const e = currentEntry(); if (e) speakText(e.germanSentence, 'de', state.slowGerman ? 0.7 : state.settings.rate);
+});
+document.getElementById('box-english').addEventListener('click', () => {
+  if (!state.hideEnglish) { stopPlayback(); const e = currentEntry(); if (e) speakText(e.englishSentence, 'en'); }
 });
 
 document.getElementById('progress-slider').addEventListener('input', e => {
@@ -752,26 +1735,48 @@ document.getElementById('shuffle-toggle').addEventListener('change', e => {
   state.shuffle = e.target.checked;
   rebuildOrder();
 });
-
 document.getElementById('autoplay-toggle').addEventListener('change', e => {
   state.autoPlay = e.target.checked;
 });
-
 document.getElementById('hide-english-toggle').addEventListener('change', e => {
   state.hideEnglish = e.target.checked;
   updateCard();
 });
-
+document.getElementById('slow-toggle').addEventListener('change', e => {
+  state.slowGerman = e.target.checked;
+});
 document.getElementById('learned-toggle').addEventListener('change', e => {
   const learned = getLearned();
-  const k = wordKey(currentEntry());
-  if (e.target.checked) learned.add(k); else learned.delete(k);
+  const e0 = currentEntry();
+  if (!e0) return;
+  const k = wordKey(e0);
+  if (e.target.checked) { learned.add(k); toast('Marked as learned ✓'); }
+  else learned.delete(k);
   setLearned(learned);
-  if (e.target.checked) {
-    // brief confirmation
-    toast('Marked as learned');
-  }
 });
+
+/* Grammar checklist persistence + progress bar */
+const progKey = LS.progress;
+let grammarProgress = {};
+try { grammarProgress = JSON.parse(localStorage.getItem(progKey) || '{}'); } catch(e){}
+const grammarBoxes = document.querySelectorAll('#view-curriculum input[type="checkbox"]');
+grammarBoxes.forEach((cb, i) => {
+  const k = 'cur-' + i;
+  cb.checked = !!grammarProgress[k];
+  cb.addEventListener('change', () => {
+    grammarProgress[k] = cb.checked;
+    try { localStorage.setItem(progKey, JSON.stringify(grammarProgress)); } catch(e){}
+    updateGrammarProgress();
+  });
+});
+function updateGrammarProgress(){
+  const total = grammarBoxes.length;
+  const done = document.querySelectorAll('#view-curriculum input[type="checkbox"]:checked').length;
+  const pct = total ? Math.round(done / total * 100) : 0;
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-txt').textContent = pct + '% (' + done + '/' + total + ')';
+}
+updateGrammarProgress();
 
 /* ============================================================
    SETTINGS WIRING
@@ -797,187 +1802,303 @@ document.getElementById('english-voice').addEventListener('change', e => {
   state.settings.englishVoiceURI = e.target.value;
   saveSettings();
 });
-document.getElementById('test-german-btn').addEventListener('click', () => speak('Guten Tag. Wie geht es Ihnen?', 'de'));
-document.getElementById('test-english-btn').addEventListener('click', () => speak('Good day. How are you?', 'en'));
+document.getElementById('test-german-btn').addEventListener('click', () => {
+  speakText('Guten Tag. Das ist ein Beispielsatz auf Deutsch.', 'de');
+});
+document.getElementById('test-english-btn').addEventListener('click', () => {
+  speakText('Good day. This is an example sentence in English.', 'en');
+});
 
 /* ============================================================
-   BROWSE
+   BOOK READER
    ============================================================ */
-function renderBrowse(){
-  const q = document.getElementById('search-input').value.trim().toLowerCase();
-  const learned = getLearned();
-  const list = document.getElementById('browse-list');
-  const filtered = state.entries.filter(e => {
-    if (!q) return true;
-    return (e.word || '').toLowerCase().includes(q) ||
-           (e.translation || '').toLowerCase().includes(q) ||
-           (e.germanSentence || '').toLowerCase().includes(q);
-  });
+function renderReader(){
+  const search = (document.getElementById('reader-search').value || '').trim().toLowerCase();
+  const pageSel = document.getElementById('reader-page-select');
+  const content = document.getElementById('reader-content');
 
-  if (!filtered.length) {
-    list.innerHTML = '<div class="empty-state">No matches.</div>';
-    return;
+  // Populate page selector if pages exist
+  if (state.pages.length) {
+    const curVal = pageSel.value;
+    if (pageSel.options.length !== state.pages.length + 1) {
+      pageSel.innerHTML = '<option value="all">All pages (' + state.pages.length + ')</option>' +
+        state.pages.map(p => `<option value="${p.page}">Page ${p.page}</option>`).join('');
+      if (curVal && [...pageSel.options].some(o => o.value === curVal)) pageSel.value = curVal;
+    }
+  } else {
+    pageSel.innerHTML = '<option value="all">Starter dataset (no PDF pages yet)</option>';
   }
 
-  list.innerHTML = filtered.map(e => {
-    const idx = state.entries.indexOf(e);
-    const isLearned = learned.has(wordKey(e));
-    return `<div class="browse-item" data-idx="${idx}">
-      <div class="bw">${esc(e.word)} ${e.gender ? `<span style="color:var(--muted);font-weight:400;font-size:12px">${esc(e.gender)}</span>` : ''}</div>
-      <div class="bt">${esc(e.translation)}</div>
-      <div class="blearned">${isLearned ? '✓' : ''}</div>
-    </div>`;
-  }).join('');
-
-  list.querySelectorAll('.browse-item').forEach(el => {
-    el.addEventListener('click', () => {
-      const idx = parseInt(el.dataset.idx, 10);
-      // find position in current order
-      const pos = state.order.indexOf(idx);
-      if (pos >= 0) {
-        state.index = pos;
-        updateCard();
-        // switch to study
-        document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
-        document.querySelector('.nav button[data-view="study"]').classList.add('active');
-        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-        document.getElementById('view-study').classList.add('active');
-      }
-    });
-  });
+  if (state.pages.length) {
+    const chosen = pageSel.value;
+    let pages = chosen === 'all' ? state.pages : state.pages.filter(p => String(p.page) === chosen);
+    if (search) {
+      pages = pages.filter(p => p.text.toLowerCase().includes(search));
+    }
+    if (!pages.length) {
+      content.innerHTML = '<div class="empty">No matching pages found.</div>';
+      return;
+    }
+    content.innerHTML = pages.slice(0, 100).map(p =>
+      `<div class="page-box" data-page="${p.page}">
+        <div class="page-head"><span>Page ${p.page}</span><button class="btn sm secondary" onclick="speakPage(${p.page})">🔊 Read page</button></div>
+        ${esc(p.text)}
+      </div>`
+    ).join('');
+    if (pages.length > 100) {
+      content.innerHTML += `<div class="muted" style="padding:10px">Showing first 100 of ${pages.length} pages. Use page selector or search to narrow down.</div>`;
+    }
+  } else {
+    // No PDF pages imported yet — show parsed entries as text
+    let list = state.entries;
+    if (search) {
+      list = list.filter(e =>
+        (e.word || '').toLowerCase().includes(search) ||
+        (e.translation || '').toLowerCase().includes(search) ||
+        (e.germanSentence || '').toLowerCase().includes(search) ||
+        (e.englishSentence || '').toLowerCase().includes(search)
+      );
+    }
+    if (!list.length) {
+      content.innerHTML = '<div class="empty">No matches. Import your PDF in 📥 Import PDF to load the full book pages.</div>';
+      return;
+    }
+    content.innerHTML = '<div class="note" style="margin-bottom:8px">Showing parsed word entries (import the PDF to see full page-by-page book text too):</div>' +
+      list.slice(0, 200).map(e =>
+        `<div class="page-box">
+          <div class="page-head"><span>${esc(e.word)} ${e.gender ? '(' + esc(e.gender) + ')' : ''}</span>
+          <button class="btn sm secondary" onclick="speakEntryWord('${esc(e.word)}')">🔊</button></div>
+          <b>${esc(e.translation)}</b><br>
+          ${esc(e.germanSentence)}<br>
+          <i style="color:var(--muted)">${esc(e.englishSentence)}</i>
+        </div>`
+      ).join('') +
+      (list.length > 200 ? `<div class="muted" style="padding:8px">Showing 200 of ${list.length} entries. Use search to narrow.</div>` : '');
+  }
 }
-document.getElementById('search-input').addEventListener('input', renderBrowse);
+
+document.getElementById('reader-search').addEventListener('input', renderReader);
+document.getElementById('reader-page-select').addEventListener('change', renderReader);
+document.getElementById('reader-speak-btn').addEventListener('click', () => {
+  const boxes = document.querySelectorAll('#reader-content .page-box');
+  if (!boxes.length) return;
+  const text = boxes[0].textContent.replace(/^Page \d+.*Read page/i, '').trim();
+  stopPlayback();
+  speakText(text, 'de');
+});
+document.getElementById('reader-stop-btn').addEventListener('click', stopPlayback);
+
+function speakPage(pageNum){
+  const p = state.pages.find(x => x.page === pageNum);
+  if (!p) return;
+  stopPlayback();
+  speakText(p.text, 'de');
+}
+function speakEntryWord(w){
+  stopPlayback();
+  speakText(w, 'de');
+}
 
 /* ============================================================
-   IMPORT — PDF via pdf.js
+   PDF EXTRACTION (Y-coordinate line reconstruction!)
    ============================================================ */
 let pdfjsLoaded = false;
+
 function loadPdfJs(){
   return new Promise((resolve, reject) => {
     if (pdfjsLoaded) return resolve();
-    const s = document.createElement('script');
-    s.src = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';
-    s.onload = () => {
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-        'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
-      pdfjsLoaded = true;
-      resolve();
+    const urls = [
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+      'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
+      'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js'
+    ];
+    let idx = 0;
+    const tryNext = () => {
+      if (idx >= urls.length) return reject(new Error('Could not load pdf.js from any CDN. Use the Paste Text option instead (works offline).'));
+      const s = document.createElement('script');
+      s.src = urls[idx++];
+      s.onload = () => {
+        try {
+          const workerUrls = [
+            'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
+            'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js',
+            'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js'
+          ];
+          if (window.pdfjsLib) {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrls[Math.max(0, idx - 1)] || workerUrls[0];
+            pdfjsLoaded = true;
+            resolve();
+          } else {
+            tryNext();
+          }
+        } catch(e){ tryNext(); }
+      };
+      s.onerror = tryNext;
+      document.head.appendChild(s);
     };
-    s.onerror = () => reject(new Error('Could not load pdf.js. Are you online?'));
-    document.head.appendChild(s);
+    tryNext();
   });
 }
 
-async function extractPdfText(file){
+async function extractPdfPages(file, onProgress){
   await loadPdfJs();
   const buf = await file.arrayBuffer();
   const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
-  let all = '';
+  const pages = [];
   for (let i = 1; i <= pdf.numPages; i++) {
     const page = await pdf.getPage(i);
     const content = await page.getTextContent();
-    const lines = content.items.map(it => it.str).join(' ');
-    all += lines + '\n';
+    const rows = [];
+    for (const item of content.items) {
+      if (!item.str || !item.str.trim()) continue;
+      const y = Math.round(item.transform[5]);
+      const x = item.transform[4];
+      let row = rows.find(r => Math.abs(r.y - y) <= 2.5);
+      if (!row) { row = { y, items: [] }; rows.push(row); }
+      row.items.push({ x, str: item.str });
+    }
+    rows.sort((a, b) => b.y - a.y);
+    const pageText = rows.map(r => {
+      r.items.sort((a, b) => a.x - b.x);
+      return r.items.map(it => it.str).join(' ').replace(/\s+/g, ' ').trim();
+    }).filter(Boolean).join('\n');
+    pages.push({ page: i, text: pageText });
+    if (onProgress) onProgress(i, pdf.numPages);
+    if (i % 5 === 0) await new Promise(r => setTimeout(r, 0));
   }
-  return all;
+  return pages;
 }
 
 /* ============================================================
-   IMPORT — text parsing
+   TEXT / PDF PARSER
    ============================================================ */
-function endsSentence(line){ return /[.!?]\s*$/.test(line); }
+function endsSentence(line){ return /[.!?]["'»«”’)]*\s*$/.test(line); }
+
+function cleanLines(rawText){
+  return rawText
+    .replace(/<｜[^｜]*｜>/g, ' ')
+    .split(/\r?\n/)
+    .map(l => l.replace(/\s+/g, ' ').trim())
+    .filter(l => l.length > 0)
+    .filter(l => !/^=+\s*Page\s+\d+\s*=+$/i.test(l))
+    .filter(l => !/^\d{1,3}$/.test(l)) // bare page numbers
+    .filter(l => !/^(Alphabetical Section|Category Section|Introduction|Contents|Dover Language Guides)$/i.test(l))
+    .filter(l => !/^(Greetings|Occupations|Food and Drink|Family|Colors|Questions|Stores|Internet and Computers|Seasons|Clothing|Communication and Media|Body|Months|Emergencies|Numbers|Days|Animals|Time)$/i.test(l));
+}
 
 function tryParseHeadword(line){
-  if (!line || line.length > 110) return null;
+  if (!line || line.length > 120) return null;
   if (!/^[A-Za-zÄÖÜäöüß]/.test(line)) return null;
   if (endsSentence(line)) return null;
   if (!/\s/.test(line)) return null;
 
-  // Extract gender/plural markers
+  // Skip obvious English-only lines or German sentence starters
+  const firstWord = line.split(/\s+/)[0];
+  const sentenceStarters = ['Ich','Du','Er','Sie','Es','Wir','Ihr','Die','Der','Das','Ein','Eine','Mein','Meine','Dein','Deine','Sein','Seine','Ihre','Unser','Unsere','Heute','Gestern','Morgen','Wenn','Als','Aber','Und','Denn','Weil','Dass','Ob','Hier','Dort','Jetzt','Immer','Nie','Oft','Manchmal','Vielen','Bitte','Danke'];
+  if (sentenceStarters.includes(firstWord) && !/\b(m\.|f\.|n\.|pl\.)\b/.test(line)) return null;
+
   const markerRe = /\b(m\.|f\.|n\.|pl\.)\s+/g;
   const markers = [...line.matchAll(markerRe)];
 
-  let word, gender, plural, translation;
+  let word, gender = '', plural = '', translation = '';
 
   if (markers.length) {
     const last = markers[markers.length - 1];
     const cut = last.index + last[0].length;
-    let germanPart = line.substring(0, last.index).trim();
-    // gender from last marker
+    const germanPart = line.substring(0, last.index).trim();
     gender = last[1];
-    // plural in parens
     const pluralM = germanPart.match(/\(([^)]+)\)/);
     plural = pluralM ? pluralM[1] : '';
-    // base word = first word without markers
-    const cleaned = germanPart.replace(/\b(?:m\.|f\.|n\.|pl\.)/g, '').replace(/\([^)]*\)/g, '');
-    const firstWord = cleaned.split(/[\s,]+/).filter(Boolean)[0];
-    if (!firstWord) return null;
-    word = firstWord;
+    const cleaned = germanPart.replace(/\b(?:m\.|f\.|n\.|pl\.)/g, '').replace(/\([^)]*\)/g, '').trim();
+    word = cleaned.split(/[\s,]+/).filter(Boolean)[0] || '';
     translation = line.substring(cut).trim();
+    // Handle Amerikaner m. Amerikanerin(-nen) f. American person
+    const extra = line.substring(cut).match(/^([A-Za-zÄÖÜäöüß]+)\s*\([^)]*\)\s*(m\.|f\.|n\.)\s+(.+)$/);
+    if (extra) translation = extra[3].trim();
   } else {
-    // No gender marker: split on first space
     const m = line.match(/^(\S+)\s+(.+)$/);
     if (!m) return null;
     word = m[1];
-    gender = '';
-    plural = '';
     translation = m[2].trim();
+    // Avoid treating random two-word German lines as headwords
+    if (translation.split(' ').length > 10) return null;
   }
 
-  if (!translation) return null;
-  // Translation shouldn't look like a sentence fragment
-  if (translation.length > 90) return null;
+  if (!word || !translation) return null;
+  if (translation.length > 100) return null;
+  if (!/^[A-Za-zÄÖÜäöüß]/.test(translation)) return null;
 
   return { word, gender, plural, translation };
 }
 
 function parseTextToEntries(rawText){
-  // Normalize: split into lines, drop empties, strip page noise
-  let lines = rawText
-    .split(/\r?\n/)
-    .map(l => l.replace(/\s+/g, ' ').trim())
-    .filter(l => l.length > 0);
-
-  // Remove page markers like "===== Page 9 ====="
-  lines = lines.filter(l => !/^=+\s*Page\s+\d+\s*=+$/i.test(l));
-
+  const lines = cleanLines(rawText);
   const entries = [];
-  const seen = new Set();
-  let i = 0;
+  const seen = new Map();
 
+  let i = 0;
   while (i < lines.length) {
     const line = lines[i];
     const hw = tryParseHeadword(line);
     if (!hw) { i++; continue; }
 
-    // Collect following lines until next headword or 4 lines max
+    // Collect following lines until next clear headword or we have sentences
     const follow = [];
     let j = i + 1;
-    while (j < lines.length && follow.length < 4) {
-      if (tryParseHeadword(lines[j]) && follow.length >= 1) break;
+    while (j < lines.length && follow.length < 5) {
+      // If next line is a headword and we already have at least 1 sentence-ending line, stop
+      if (follow.length >= 1 && endsSentence(follow[follow.length - 1])) {
+        const maybeNext = tryParseHeadword(lines[j]);
+        if (maybeNext) break;
+      }
+      // If next line starts a clear new headword with gender marker, stop
+      if (/\b(m\.|f\.|n\.|pl\.)\s+[a-z]/.test(lines[j]) && follow.length >= 1) {
+        const maybeNext = tryParseHeadword(lines[j]);
+        if (maybeNext) break;
+      }
       follow.push(lines[j]);
       j++;
-      // Stop after we have 2 sentence-ending lines
       if (follow.length >= 2 && endsSentence(follow[follow.length-1]) && endsSentence(follow[follow.length-2])) break;
     }
 
-    // Join and split sentences
     const joined = follow.join(' ').trim();
-    const sentences = joined.split(/(?<=[.!?])\s+/).filter(s => s.trim().length > 3);
+    // Split into German sentence and English sentence
+    let sentences = joined.split(/(?<=[.!?])\s+/).filter(s => s.trim().length > 2);
+    let germanSentence = '';
+    let englishSentence = '';
+
+    if (sentences.length >= 2) {
+      germanSentence = sentences[0].trim();
+      englishSentence = sentences.slice(1).join(' ').trim();
+    } else if (sentences.length === 1) {
+      // Guess whether German or English by common German words/chars
+      const s = sentences[0];
+      if (/[äöüßÄÖÜ]|\b(der|die|das|ich|du|er|sie|wir|ist|sind|nicht|und|mit|für|auf|ein|eine)\b/i.test(s)) {
+        germanSentence = s;
+      } else {
+        englishSentence = s;
+      }
+    }
 
     const entry = {
       word: hw.word,
       gender: hw.gender,
       plural: hw.plural,
       translation: hw.translation,
-      germanSentence: sentences[0] || '',
-      englishSentence: sentences[1] || ''
+      germanSentence,
+      englishSentence
     };
 
     const key = wordKey(entry);
     if (!seen.has(key)) {
-      seen.add(key);
+      seen.set(key, entries.length);
       entries.push(entry);
+    } else {
+      // If duplicate has sentences and existing doesn't, upgrade
+      const idx = seen.get(key);
+      if (!entries[idx].germanSentence && entry.germanSentence) {
+        entries[idx] = entry;
+      }
     }
 
     i = j;
@@ -987,10 +2108,12 @@ function parseTextToEntries(rawText){
 }
 
 /* ============================================================
-   IMPORT — UI handlers
+   IMPORT UI HANDLERS
    ============================================================ */
 const dropzone = document.getElementById('pdf-dropzone');
 const pdfInput = document.getElementById('pdf-input');
+const extractBar = document.getElementById('extract-bar');
+const extractFill = document.getElementById('extract-fill');
 
 dropzone.addEventListener('click', () => pdfInput.click());
 dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('drag'); });
@@ -1003,49 +2126,91 @@ dropzone.addEventListener('drop', e => {
 });
 pdfInput.addEventListener('change', e => {
   const file = e.target.files[0];
-  if (file) handlePdfFile(file);
+  if (file) { handlePdfFile(file); pdfInput.value = ''; }
 });
 
 async function handlePdfFile(file){
   if (!file.name.toLowerCase().endsWith('.pdf')) {
-    setImportStatus('Please drop a .pdf file.', 'error');
+    setImportStatus('Please select a .pdf file.', 'error');
     return;
   }
-  setImportStatus('Loading pdf.js and extracting text…', '');
+  setImportStatus('Loading pdf.js and extracting pages…', '');
+  extractBar.classList.remove('hidden');
+  extractFill.style.width = '0%';
+
   try {
-    const text = await extractPdfText(file);
-    if (!text || text.length < 200) {
-      setImportStatus('Extracted text is too short. The PDF may be image-based (OCR required).', 'error');
+    const pages = await extractPdfPages(file, (cur, total) => {
+      const pct = Math.round(cur / total * 100);
+      extractFill.style.width = pct + '%';
+      setImportStatus(`Extracting page ${cur} / ${total} (${pct}%)…`, '');
+    });
+
+    if (!pages.length || pages.every(p => p.text.length < 20)) {
+      setImportStatus('Extracted text is empty. This PDF may be scanned images (needs OCR). Use the Paste Text option if you have selectable text.', 'error');
       return;
     }
-    const entries = parseTextToEntries(text);
-    if (entries.length < 10) {
-      setImportStatus(`Only found ${entries.length} entries. The text format may differ. Try the paste option to inspect.`, 'error');
-      return;
+
+    const fullText = pages.map(p => p.text).join('\n');
+    const entries = parseTextToEntries(fullText);
+
+    state.pages = pages;
+    if (entries.length >= 5) {
+      state.entries = entries;
+    } else {
+      // Keep starter if parser found too few
+      setImportStatus(`Extracted ${pages.length} pages, but only found ${entries.length} structured entries. Raw book text is still saved in the 📚 Book Reader tab!`, 'error');
     }
-    state.entries = entries;
-    saveEntries();
+
+    await saveData(true);
     rebuildOrder();
+    renderReader();
+    updateFCCount();
     renderBrowse();
-    setImportStatus(`✓ Imported ${entries.length} entries from "${file.name}". Reload the Study tab to see them.`, 'success');
+
+    if (entries.length >= 5) {
+      setImportStatus(`✓ Imported ${entries.length} words from ${pages.length} pages! Stored offline in IndexedDB. Open 📖 Study Words or 📚 Book Reader.`, 'success');
+      toast(`Loaded ${entries.length} words!`);
+    }
   } catch (err) {
-    setImportStatus('PDF extraction failed: ' + err.message + ' — try the text paste option instead.', 'error');
+    setImportStatus('PDF extraction failed: ' + err.message, 'error');
+  } finally {
+    extractBar.classList.add('hidden');
   }
 }
 
-document.getElementById('parse-text-btn').addEventListener('click', () => {
+document.getElementById('parse-text-btn').addEventListener('click', async () => {
   const txt = document.getElementById('text-paste').value;
   if (!txt.trim()) { setImportStatus('Paste text first.', 'error'); return; }
+  const lines = cleanLines(txt);
   const entries = parseTextToEntries(txt);
-  if (entries.length < 3) {
-    setImportStatus(`Only found ${entries.length} entries. Check that the text follows the "headword line / German sentence / English sentence" format.`, 'error');
-    return;
+
+  // Also save pages by splitting on page markers if present, else chunks
+  const rawPages = [];
+  const parts = txt.split(/=+\s*Page\s+(\d+)\s*=+/i);
+  if (parts.length > 1) {
+    for (let i = 1; i < parts.length; i += 2) {
+      rawPages.push({ page: parseInt(parts[i], 10) || rawPages.length + 1, text: (parts[i+1] || '').trim() });
+    }
+  } else {
+    // Split into chunks of 40 lines
+    for (let i = 0; i < lines.length; i += 40) {
+      rawPages.push({ page: Math.floor(i / 40) + 1, text: lines.slice(i, i + 40).join('\n') });
+    }
   }
-  state.entries = entries;
-  saveEntries();
-  rebuildOrder();
-  renderBrowse();
-  setImportStatus(`✓ Parsed ${entries.length} entries from pasted text.`, 'success');
+
+  if (entries.length < 3) {
+    setImportStatus(`Only found ${entries.length} entries. Check the text format. Raw text was saved to Book Reader if pages were detected.`, 'error');
+  } else {
+    state.entries = entries;
+    state.pages = rawPages;
+    await saveData(true);
+    rebuildOrder();
+    renderReader();
+    updateFCCount();
+    renderBrowse();
+    setImportStatus(`✓ Parsed ${entries.length} words from pasted text.`, 'success');
+    toast(`Parsed ${entries.length} words`);
+  }
 });
 
 document.getElementById('json-input').addEventListener('change', async e => {
@@ -1053,48 +2218,71 @@ document.getElementById('json-input').addEventListener('change', async e => {
   if (!file) return;
   try {
     const text = await file.text();
-    const arr = JSON.parse(text);
-    if (!Array.isArray(arr)) throw new Error('Expected a JSON array');
-    state.entries = arr;
-    saveEntries();
+    const data = JSON.parse(text);
+    if (Array.isArray(data)) {
+      state.entries = data;
+    } else if (data.entries) {
+      state.entries = data.entries;
+      if (data.pages) state.pages = data.pages;
+    } else {
+      throw new Error('Expected array or {entries, pages}');
+    }
+    await saveData(true);
     rebuildOrder();
+    renderReader();
+    updateFCCount();
     renderBrowse();
-    setImportStatus(`✓ Imported ${arr.length} entries from JSON.`, 'success');
+    setImportStatus(`✓ Imported ${state.entries.length} entries from JSON.`, 'success');
   } catch (err) {
     setImportStatus('JSON import failed: ' + err.message, 'error');
   }
 });
 
 document.getElementById('download-json-btn').addEventListener('click', () => {
-  const blob = new Blob([JSON.stringify(state.entries, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ entries: state.entries, pages: state.pages }, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'german-2001-entries.json';
+  a.download = 'german-2001-data.json';
   a.click();
   URL.revokeObjectURL(a.href);
-});
-
-document.getElementById('reset-data-btn').addEventListener('click', () => {
-  if (!confirm('Reset to the starter dataset? Your imported entries will be lost.')) return;
-  state.entries = fromStarterRows(STARTER);
-  saveEntries();
-  rebuildOrder();
-  renderBrowse();
-  setImportStatus('Reset to starter dataset.', 'success');
+  toast('Exported JSON backup');
 });
 
 document.getElementById('download-html-btn').addEventListener('click', () => {
-  // Bake data into a copy of the current HTML
-  const html = document.documentElement.outerHTML;
-  const dataTag = `<script>window.__BAKED_DATA__=${JSON.stringify(state.entries)};<\/script>`;
-  const out = html.replace('</body>', dataTag + '</body>');
-  const blob = new Blob([out], { type: 'text/html' });
+  // Clean offline copy with data baked
+  const clone = document.documentElement.cloneNode(true);
+  // Reset transient states
+  clone.querySelector('#import-status')?.classList.remove('show','success','error');
+  const dataObj = { entries: state.entries, pages: state.pages };
+  const dataScript = document.createElement('script');
+  dataScript.textContent = 'window.__BAKED_DATA__=' + JSON.stringify(dataObj) + ';';
+  clone.querySelector('body').appendChild(dataScript);
+  const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+  const blob = new Blob([html], { type: 'text/html' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'german-2001-offline.html';
+  a.download = 'goethe-b1-offline.html';
   a.click();
   URL.revokeObjectURL(a.href);
-  toast('Downloaded offline copy with ' + state.entries.length + ' entries baked in');
+  toast('Downloaded offline copy with ' + state.entries.length + ' words');
+});
+
+document.getElementById('reset-data-btn').addEventListener('click', async () => {
+  if (!confirm('Reset to the starter dataset? Imported PDF words and pages will be removed from this device.')) return;
+  state.entries = fromStarterRows(STARTER);
+  state.pages = [];
+  await idbSet('entries', state.entries);
+  await idbSet('pages', []);
+  try {
+    localStorage.removeItem(LS.entries);
+    localStorage.removeItem(LS.pages);
+  } catch(e){}
+  rebuildOrder();
+  renderReader();
+  updateFCCount();
+  renderBrowse();
+  updateDatasetStats();
+  setImportStatus('Reset to starter dataset (' + state.entries.length + ' entries).', 'success');
 });
 
 function setImportStatus(msg, kind){
@@ -1102,58 +2290,271 @@ function setImportStatus(msg, kind){
   el.textContent = msg;
   el.className = 'show ' + (kind || '');
 }
+function updateDatasetStats(){
+  const el = document.getElementById('dataset-stats');
+  if (!el) return;
+  const src = state.entries.length > STARTER.length ? 'Imported PDF / custom' : 'Starter dataset';
+  el.textContent = `${state.entries.length} words · ${state.pages.length} book pages · Source: ${src}`;
+  const fcCount = document.getElementById('fc-count');
+  if (fcCount) fcCount.textContent = state.entries.length;
+}
 
 /* ============================================================
-   HELPERS
+   FLASHCARDS & BROWSE
    ============================================================ */
-function esc(s){
-  return String(s ?? '').replace(/[&<>"']/g, c =>
-    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let fcDeck = [], fcIdx = 0, fcCorrect = 0;
+
+function updateFCCount(){
+  const el = document.getElementById('fc-count');
+  if (el) el.textContent = state.entries.length;
 }
-function toast(msg){
-  const t = document.createElement('div');
-  t.className = 'toast';
-  t.textContent = msg;
-  document.body.appendChild(t);
-  setTimeout(() => t.remove(), 1800);
+function startDrill(){
+  fcDeck = [...state.entries].sort(() => Math.random() - 0.5);
+  fcIdx = 0; fcCorrect = 0;
+  document.getElementById('fc-start').classList.add('hidden');
+  document.getElementById('fc-summary').classList.add('hidden');
+  document.getElementById('fc-card').classList.remove('hidden');
+  showFC();
+}
+function showFC(){
+  if (fcIdx >= fcDeck.length) return finishFC();
+  const e = fcDeck[fcIdx];
+  document.getElementById('fc-front').textContent = e.word + (e.gender ? ` (${e.gender})` : '');
+  const ans = document.getElementById('fc-answer');
+  ans.innerHTML = `<div class="fc-en">${esc(e.translation)}</div>` +
+    (e.germanSentence ? `<div class="fc-ex">${esc(e.germanSentence)}</div>` : '') +
+    (e.englishSentence ? `<div class="fc-ex">${esc(e.englishSentence)}</div>` : '');
+  ans.classList.add('hidden');
+  document.getElementById('fc-reveal-row').classList.remove('hidden');
+  document.getElementById('fc-rate-row').classList.add('hidden');
+  document.getElementById('fc-progress').textContent = `Card ${fcIdx+1} of ${fcDeck.length} · Correct: ${fcCorrect}`;
+}
+function revealFC(){
+  document.getElementById('fc-answer').classList.remove('hidden');
+  document.getElementById('fc-reveal-row').classList.add('hidden');
+  document.getElementById('fc-rate-row').classList.remove('hidden');
+  const e = fcDeck[fcIdx];
+  if (e) speakText(e.word, 'de', state.slowGerman ? 0.7 : state.settings.rate);
+}
+function rateFC(ok){
+  if (ok) fcCorrect++;
+  fcIdx++;
+  showFC();
+}
+function finishFC(){
+  document.getElementById('fc-card').classList.add('hidden');
+  document.getElementById('fc-summary').classList.remove('hidden');
+  const pct = fcDeck.length ? Math.round(fcCorrect / fcDeck.length * 100) : 0;
+  document.getElementById('fc-summary-text').textContent =
+    `${fcCorrect} / ${fcDeck.length} correct (${pct}%). ` +
+    (pct >= 80 ? 'Excellent — raise the bar.' : 'Review missed words before tomorrow.');
+}
+
+function renderBrowse(){
+  const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+  const learned = getLearned();
+  const list = document.getElementById('browse-list');
+  const filtered = state.entries.filter(e => {
+    if (!q) return true;
+    return (e.word || '').toLowerCase().includes(q) ||
+           (e.translation || '').toLowerCase().includes(q) ||
+           (e.germanSentence || '').toLowerCase().includes(q) ||
+           (e.englishSentence || '').toLowerCase().includes(q);
+  });
+  if (!filtered.length) {
+    list.innerHTML = '<div class="empty">No matches.</div>';
+    return;
+  }
+  list.innerHTML = filtered.slice(0, 300).map(e => {
+    const idx = state.entries.indexOf(e);
+    const isLearned = learned.has(wordKey(e));
+    return `<div class="browse-item" data-idx="${idx}">
+      <div><b>${esc(e.word)}</b> ${e.gender ? `<span class="muted" style="font-weight:400;font-size:12px">${esc(e.gender)}</span>` : ''}</div>
+      <div class="muted">${esc(e.translation)}</div>
+      <div style="color:var(--green);font-weight:700">${isLearned ? '✓' : ''}</div>
+    </div>`;
+  }).join('') + (filtered.length > 300 ? `<div class="muted" style="padding:10px">Showing 300 of ${filtered.length} — refine search.</div>` : '');
+
+  list.querySelectorAll('.browse-item').forEach(el => {
+    el.addEventListener('click', () => {
+      const idx = parseInt(el.dataset.idx, 10);
+      const pos = state.order.indexOf(idx);
+      if (pos >= 0) {
+        state.index = pos;
+        updateCard();
+        document.querySelectorAll('#nav-bar button').forEach(b => b.classList.remove('active'));
+        document.querySelector('#nav-bar button[data-view="study"]').classList.add('active');
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.getElementById('view-study').classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  });
+}
+document.getElementById('search-input').addEventListener('input', renderBrowse);
+
+/* ============================================================
+   WEEKLY REVIEW & MOCK LOG
+   ============================================================ */
+function getReviews(){ try { return JSON.parse(localStorage.getItem(LS.reviews) || '[]'); } catch(e){ return []; } }
+function setReviews(a){ try { localStorage.setItem(LS.reviews, JSON.stringify(a)); } catch(e){} renderReviews(); }
+
+function saveReview(){
+  const entry = {
+    week: document.getElementById('rv-week').value,
+    phase: document.getElementById('rv-phase').value,
+    grammar: document.getElementById('rv-grammar').value,
+    vocab: document.getElementById('rv-vocab').value,
+    listen: document.getElementById('rv-listen').value,
+    write: document.getElementById('rv-write').value,
+    speak: document.getElementById('rv-speak').value,
+    easy: document.getElementById('rv-easy').value,
+    hard: document.getElementById('rv-hard').value,
+    change: document.getElementById('rv-change').value,
+    saved: new Date().toISOString()
+  };
+  if (!entry.week && !entry.grammar && !entry.speak) return toast('Fill in at least week number or grammar/speaking');
+  const arr = getReviews(); arr.unshift(entry); setReviews(arr);
+  ['rv-week','rv-grammar','rv-vocab','rv-listen','rv-write','rv-speak','rv-easy','rv-hard','rv-change']
+    .forEach(id => document.getElementById(id).value = '');
+  toast('Weekly review saved');
+}
+function renderReviews(){
+  const arr = getReviews();
+  const el = document.getElementById('review-list');
+  if (!arr.length) { el.innerHTML = '<div class="empty">No weekly reviews yet. Your first Sunday will populate this.</div>'; return; }
+  el.innerHTML = arr.map(r =>
+    '<div class="entry-card">' +
+    '<h4>Week ' + esc(r.week || '?') + ' · ' + esc(r.phase) + '</h4>' +
+    (r.grammar ? '<div class="kv"><b>Grammar:</b> ' + esc(r.grammar) + '</div>' : '') +
+    (r.vocab ? '<div class="kv"><b>Words:</b> ' + esc(r.vocab) + '</div>' : '') +
+    (r.listen ? '<div class="kv"><b>Listening:</b> ' + esc(r.listen) + '</div>' : '') +
+    (r.write ? '<div class="kv"><b>Writing:</b> ' + esc(r.write) + '</div>' : '') +
+    (r.speak ? '<div class="kv"><b>Speaking:</b> ' + esc(r.speak) + '</div>' : '') +
+    (r.easy ? '<div class="kv"><b>Easy:</b> ' + esc(r.easy) + '</div>' : '') +
+    (r.hard ? '<div class="kv"><b>Hard:</b> ' + esc(r.hard) + '</div>' : '') +
+    (r.change ? '<div class="kv"><b>Change:</b> ' + esc(r.change) + '</div>' : '') +
+    '</div>'
+  ).join('');
+}
+function exportReviews(){
+  const arr = getReviews();
+  if (!arr.length) return toast('Nothing to export');
+  let md = '# Weekly Reviews\n';
+  arr.slice().reverse().forEach(r => {
+    md += `\n## Week ${r.week || '?'} (${r.phase})\n\n`;
+    if (r.grammar) md += `**Grammar:** ${r.grammar}\n\n`;
+    if (r.vocab) md += `**New words:** ${r.vocab}\n\n`;
+    if (r.listen) md += `**Listening:** ${r.listen}\n\n`;
+    if (r.write) md += `**Writing:** ${r.write}\n\n`;
+    if (r.speak) md += `**Speaking:** ${r.speak}\n\n`;
+    if (r.easy) md += `**Easy:** ${r.easy}\n\n`;
+    if (r.hard) md += `**Hard:** ${r.hard}\n\n`;
+    if (r.change) md += `**Change:** ${r.change}\n\n`;
+  });
+  downloadFile('weekly_reviews.md', md);
+}
+function clearReviews(){
+  if (!confirm('Clear all weekly reviews?')) return;
+  setReviews([]); toast('Reviews cleared');
+}
+function renderMocks(){
+  let arr = [];
+  try { arr = JSON.parse(localStorage.getItem(LS.mocks) || '[]'); } catch(e){}
+  const el = document.getElementById('mock-list');
+  if (!arr.length) { el.innerHTML = '<div class="empty">No mock exams logged yet.</div>'; return; }
+  el.innerHTML = arr.map(e =>
+    '<div class="entry-card"><h4>' + esc(e.date) + ' · ' + esc(e.module) + ' — ' + esc(e.score || '—') + '%</h4>' +
+    '<div class="kv"><b>Weakest:</b> ' + esc(e.weak || '—') + '</div>' +
+    '<div class="kv"><b>Action:</b> ' + esc(e.action || '—') + '</div></div>'
+  ).join('');
+}
+function addMock(){
+  const entry = {
+    date: document.getElementById('mock-date').value || new Date().toISOString().slice(0,10),
+    module: document.getElementById('mock-module').value,
+    score: document.getElementById('mock-score').value,
+    weak: document.getElementById('mock-weak').value,
+    action: document.getElementById('mock-action').value
+  };
+  if (!entry.score && !entry.weak) return toast('Enter at least a score or weakest part');
+  let arr = [];
+  try { arr = JSON.parse(localStorage.getItem(LS.mocks) || '[]'); } catch(e){}
+  arr.unshift(entry);
+  try { localStorage.setItem(LS.mocks, JSON.stringify(arr)); } catch(e){}
+  ['mock-score','mock-weak','mock-action'].forEach(id => document.getElementById(id).value = '');
+  renderMocks();
+  toast('Mock entry saved');
+}
+function exportMock(){
+  let arr = [];
+  try { arr = JSON.parse(localStorage.getItem(LS.mocks) || '[]'); } catch(e){}
+  if (!arr.length) return toast('Nothing to export');
+  let md = '# Mock Exam Log\n\n| Date | Module | Score | Weakest Part | Action |\n|---|---|---|---|---|\n';
+  arr.slice().reverse().forEach(e => {
+    md += `| ${e.date} | ${e.module} | ${e.score || '—'} | ${e.weak || '—'} | ${e.action || '—'} |\n`;
+  });
+  downloadFile('mock_exam_log.md', md);
+}
+
+/* ============================================================
+   CODE COPY / DOWNLOAD HELPERS
+   ============================================================ */
+function copyBlock(id){
+  const text = document.getElementById(id).textContent;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => toast('Copied to clipboard')).catch(() => toast('Copy failed'));
+  } else {
+    toast('Clipboard not available');
+  }
+}
+function downloadBlock(id, filename){
+  downloadFile(filename, document.getElementById(id).textContent);
+}
+function downloadFile(filename, text){
+  const blob = new Blob([text], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
 }
 
 /* ============================================================
    INIT
    ============================================================ */
-(function init(){
+(async function init(){
   // Theme
-  const savedTheme = localStorage.getItem('g2001_theme') || 'light';
+  const savedTheme = localStorage.getItem(LS.theme) || 'light';
   document.documentElement.dataset.theme = savedTheme;
   document.getElementById('theme-btn').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
 
-  // Data
-  loadEntries();
   loadSettings();
-
   // Settings UI
   document.getElementById('rate-slider').value = state.settings.rate;
   document.getElementById('rate-value').textContent = state.settings.rate.toFixed(2);
   document.getElementById('pause-input').value = state.settings.pause;
   document.getElementById('repeat-input').value = state.settings.repeat;
 
-  // Voices
   loadVoices();
-  // Some browsers need a delay
-  setTimeout(() => { if (!voices.length) { voices = synth.getVoices(); populateVoices(); } }, 500);
+  // Mobile browsers require user gesture sometimes to populate voices
+  document.body.addEventListener('click', function once(){
+    if (synth && !voices.length) {
+      voices = synth.getVoices();
+      if (voices.length) populateVoices();
+    }
+    document.body.removeEventListener('click', once);
+  }, { once: true });
 
-  // Build order + card
+  await loadData();
+  await saveData(false); // ensure IndexedDB populated
+  updateDatasetStats();
   rebuildOrder();
-
-  // Banner about starter dataset
-  if (state.entries.length <= 100) {
-    const banner = document.createElement('div');
-    banner.className = 'import-box';
-    banner.style.cssText = 'margin-top:18px;border-left:4px solid var(--gold);background:rgba(255,206,0,.1)';
-    banner.innerHTML = '<b>Starter dataset loaded (' + state.entries.length + ' words from the A-section).</b> ' +
-      'Open the <b>Import</b> tab and drop the full PDF to load all 2,001 words. Everything stays on this device.';
-    document.getElementById('study-card').parentNode.insertBefore(banner, document.getElementById('study-card'));
-  }
+  renderReader();
+  updateFCCount();
+  renderBrowse();
+  renderReviews();
+  renderMocks();
 })();
 </script>
 </body>
